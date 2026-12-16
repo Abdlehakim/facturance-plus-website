@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ExternalLink, Globe, Info, Mail, MapPin, Phone } from "lucide-react";
+import { ExternalLink, Globe, Info, Mail, MapPin, Phone, SearchX } from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 import { DirectorySectorFilter } from "./directory-sector-filter";
 import { DirectoryCompanyLogo } from "./directory-company-logo";
 
@@ -220,9 +221,16 @@ export async function NosClientsPage({ page, sector }: { page: number; sector?: 
             </StateCard>
           ) : companies.length === 0 ? (
             sector ? (
-              <StateCard title="Aucune entreprise dans ce secteur sur cette page">
-                <Link href="/nos-clients" className="text-primary underline">Voir tous les secteurs</Link>
-              </StateCard>
+              <div className="mx-auto mt-4 w-full max-w-[320px] rounded-[10px] border border-blue-100 bg-white p-5 text-center shadow-sm">
+                <SearchX aria-hidden="true" className="mx-auto size-6 text-primary" />
+                <h2 role="status" className="mt-3 text-base font-semibold text-[#0b294d]">
+                  {safePage > 1 ? "Aucune entreprise sur cette page" : "Aucune entreprise dans ce secteur"}
+                </h2>
+                <Link href={safePage > 1 ? pageHref(1, sector) : "/nos-clients"} scroll={false}
+                  className={buttonVariants({ className: "mt-4 w-full" })}>
+                  {safePage > 1 ? "Revenir à la première page" : "Voir tous les secteurs"}
+                </Link>
+              </div>
             ) : safePage > 1 ? (
               <StateCard title="Aucune entreprise sur cette page">
                 <p>

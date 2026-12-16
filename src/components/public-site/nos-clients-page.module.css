@@ -11,6 +11,10 @@
   background: radial-gradient(ellipse at top, #e6f1ff, transparent 70%), #f7faff;
 }
 
+.directory:has(.filter) {
+  justify-content: flex-start;
+}
+
 .filter {
   position: relative;
   display: flex;
