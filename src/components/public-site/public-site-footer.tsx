@@ -1,7 +1,9 @@
 import Image from "next/image";
+import styles from "./homepage-footer.module.css";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
+  ArrowUp,
   BadgeDollarSign,
   ChevronRight,
   CircleHelp,
@@ -158,6 +160,24 @@ function FooterBrandMark() {
   );
 }
 
+function WhatsAppMark() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
+      <path
+        d="M3 21l1.3-4.6A9 9 0 1 1 7.6 20L3 21Z"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <path
+        fill="currentColor"
+        d="M8.4 7.1c.4-.4 1.3-.4 1.5 0l1 2.3c.2.4-.2.9-.9 1.6.8 1.5 1.8 2.4 3.4 3.1l1.1-1.3c.2-.2.5-.2.8-.1l2.1 1c.5.2.3 1.5-.3 2.1-.8.9-2.2 1.2-4.2.4-2.2-.8-4.7-3.2-5.5-5.4-.6-1.6-.1-2.9 1-3.7Z"
+      />
+    </svg>
+  );
+}
+
 function FacebookMark() {
   return (
     <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
@@ -165,6 +185,14 @@ function FacebookMark() {
         fill="currentColor"
         d="M13.7 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5H17V3.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.5-4 4.1V10H8v3h2.6v8h3.1Z"
       />
+    </svg>
+  );
+}
+
+function TikTokMark() {
+  return (
+    <svg viewBox="0 0 24 24" className="size-5" aria-hidden="true">
+      <path fill="currentColor" d="M13 2h3.5a5.5 5.5 0 0 0 5.4 5.4v3.5a9 9 0 0 1-5.4-1.8v6.5A6.5 6.5 0 1 1 10 9.1l1 .08v3.65a3 3 0 1 0 2 2.77Z" />
     </svg>
   );
 }
@@ -310,10 +338,10 @@ export function PublicSiteFooter() {
   ];
 
   return (
-    <footer className="border-t border-white/5 bg-[#071b32] px-5 py-10 text-slate-200 sm:px-8 lg:px-10 lg:py-12">
-      <div className="mx-auto w-full max-w-7xl">
-        <div className="grid gap-9 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.1fr_0.85fr_0.65fr_0.95fr_0.95fr] xl:gap-x-10">
-          <section>
+    <footer id="pied-de-page" className={`${styles.footer} border-t border-white/5 bg-[#071b32] px-5 py-10 text-slate-200 sm:px-8 lg:px-10 lg:py-12`}>
+      <div className={`${styles.inner} mx-auto w-full max-w-7xl`}>
+        <div className={`${styles.columns} grid gap-9 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-[1.1fr_0.85fr_0.65fr_0.95fr_0.95fr] xl:gap-x-10`}>
+          <section className={styles.brand}>
             <div className="flex items-center gap-3">
               <span className="grid size-12 shrink-0 place-items-center">
                 <FooterBrandMark />
@@ -376,7 +404,7 @@ export function PublicSiteFooter() {
 
         <div className="my-8 border-t border-[#28435e]/70" aria-hidden="true" />
 
-        <div className="grid items-center gap-6 lg:grid-cols-[1.15fr_1fr_auto] lg:gap-10">
+        <div className={`${styles.bottom} grid items-center gap-6 lg:grid-cols-[1.15fr_1fr_auto] lg:gap-10`}>
           <div className="text-sm font-normal leading-6 text-slate-300">
             <p>
               © {currentYear} {publicSiteConfig.brandName}. Tous droits réservés.
@@ -404,22 +432,27 @@ export function PublicSiteFooter() {
           </div>
 
           <div className="flex flex-wrap items-center gap-4 lg:justify-end">
-            <span className="whitespace-nowrap text-sm font-normal text-slate-300">
-              Suivez-nous
-            </span>
+            {(publicSiteConfig.facebookUrl || publicSiteConfig.tiktokUrl || publicSiteConfig.linkedInUrl || publicSiteConfig.youtubeUrl) && (
+              <span className="whitespace-nowrap text-sm font-normal text-slate-300">
+                Suivez-nous
+              </span>
+            )}
 
-            <div className="flex items-center gap-2">
-              {publicSiteConfig.facebookUrl && (
-                <a
-                  href={publicSiteConfig.facebookUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label="Facebook"
-                  className={socialButtonClassName}
-                >
-                  <FacebookMark />
+            <div className="flex flex-wrap items-center gap-2">
+              {[
+                { label: "Facebook", url: publicSiteConfig.facebookUrl, Mark: FacebookMark, style: styles.facebook },
+                { label: "TikTok", url: publicSiteConfig.tiktokUrl, Mark: TikTokMark, style: styles.tiktok },
+              ].map(({ label, url, Mark, style }) => url ? (
+                <a key={label} href={url} target="_blank" rel="noopener noreferrer"
+                  aria-label={label} title={label} className={style}>
+                  <Mark />
                 </a>
-              )}
+              ) : (
+                <span key={label} role="img" aria-label={`${label} · lien indisponible`}
+                  title={`${label} · lien indisponible`} className={style}>
+                  <Mark />
+                </span>
+              ))}
 
               {publicSiteConfig.linkedInUrl && (
                 <a
@@ -439,12 +472,25 @@ export function PublicSiteFooter() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="YouTube"
-                  className={socialButtonClassName}
+                  title="YouTube · @facturance"
+                  className={styles.youtube}
                 >
                   <YouTubeMark />
                 </a>
               )}
 
+              {whatsAppUrl && (
+                <a
+                  href={whatsAppUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Contacter Facturance Plus sur WhatsApp"
+                  title="WhatsApp"
+                  className={styles.whatsapp}
+                >
+                  <WhatsAppMark />
+                </a>
+              )}
               {supportEmail && (
                 <a
                   href={`mailto:${supportEmail}`}
@@ -454,6 +500,9 @@ export function PublicSiteFooter() {
                   <Mail className="size-[18px] stroke-[1.8]" aria-hidden="true" />
                 </a>
               )}
+              <a href="#accueil" className={styles.back} aria-label="Retour en haut de page" title="Retour en haut">
+                <ArrowUp size={19} aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>

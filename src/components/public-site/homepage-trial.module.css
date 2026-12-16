@@ -1,0 +1,127 @@
+.section {
+  display: flex;
+  align-items: center;
+  min-height: calc(100dvh - var(--home-header, 73px));
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  padding: clamp(1.5rem, 5svh, 4rem) 1.25rem;
+  text-align: center;
+  color: white;
+  background:
+    radial-gradient(ellipse at 50% 0%, #155ca4, transparent 72%),
+    linear-gradient(160deg, #092d5c, #061d3a);
+}
+
+.section::before,
+.section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-radial-gradient(ellipse 60% 85% at -18% 110%, transparent 0 25px, #a6dcff26 26px, transparent 27px);
+  mask-image: linear-gradient(65deg, black, transparent 40%);
+}
+
+.section::after {
+  transform: rotate(180deg);
+}
+
+.content {
+  width: min(100%, 48rem);
+  margin-inline: auto;
+  display: grid;
+  justify-items: center;
+  gap: clamp(1rem, 3svh, 1.75rem);
+}
+
+.content img {
+  width: clamp(3rem, 8svh, 4rem);
+  border-radius: 12%;
+  box-shadow: 0 0 0 1px #ffffff40, 0 8px 24px #03152f55;
+}
+
+.content h2 {
+  font-size: clamp(2rem, min(5.2vw, 8svh), 4.75rem);
+  line-height: 1.06;
+  letter-spacing: -.045em;
+  font-weight: 750;
+  text-wrap: balance;
+}
+
+.content h2 span {
+  display: block;
+  color: #96e3ff;
+}
+
+.content p {
+  max-width: 35rem;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.6;
+  color: #dfedff;
+  text-wrap: balance;
+}
+
+.actions, .help, .content a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .625rem;
+}
+
+.actions {
+  gap: .875rem;
+  margin-top: .5rem;
+}
+
+.actions a {
+  min-height: 3.25rem;
+  padding: .75rem 1.5rem;
+  border: 1px solid #ffffff66;
+  border-radius: .75rem;
+  background: #ffffff0d;
+  font-weight: 600;
+}
+
+.actions a:hover {
+  background: #ffffff20;
+}
+
+.actions a:first-child {
+  background: white;
+  color: #06468d;
+  box-shadow: 0 8px 24px #00162f40;
+}
+
+.actions a:first-child:hover {
+  background: #e0f3ff;
+}
+
+.help {
+  flex-wrap: wrap;
+  color: #c1d8f4;
+  font-size: .875rem;
+}
+
+.help a {
+  gap: .375rem;
+  color: white;
+  font-weight: 600;
+}
+
+.help a:hover {
+  text-decoration: underline;
+}
+
+.content a:focus-visible {
+  outline: 3px solid #96e3ff;
+  outline-offset: 4px;
+}
+
+@media (max-width: 36rem) {
+  .actions {
+    width: min(100%, 20rem);
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

@@ -1,0 +1,79 @@
+.section {
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - var(--home-header, 73px));
+  padding-block: clamp(1rem, 4svh, 3rem);
+  background: linear-gradient(160deg, #edf5ff, #f9fbfe 75%);
+}
+
+.title {
+  margin-bottom: clamp(1.25rem, 4svh, 2.75rem);
+  color: #0b294d;
+  font-size: clamp(1.5rem, 2.35vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.offers {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid #dbe8f7;
+  border-radius: 1.5rem;
+  background: white;
+  box-shadow: 0 20px 52px rgb(11 41 77 / 10%);
+}
+
+.offers > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.discount {
+  color: white;
+  background-color: #093c79;
+  background-image:
+    repeating-radial-gradient(circle at 100% 0%, transparent 0 28px, rgb(255 255 255 / 9%) 29px 30px, transparent 31px 36px),
+    linear-gradient(135deg, #08264c, #0757a7);
+}
+
+.rate {
+  margin-block: clamp(1rem, 3svh, 2rem) 0.5rem;
+  color: #78f0c6;
+  font-size: clamp(3.5rem, 6vw, 5.5rem);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+
+.features {
+  display: grid;
+  gap: 0.75rem;
+  margin-block: clamp(1rem, 3svh, 2rem);
+}
+
+@media (max-width: 47.99rem) {
+  .section {
+    padding-block: 1rem;
+  }
+
+  .features {
+    gap: 0.5rem;
+    margin-block: 1rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .offers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: min(54svh, 32rem);
+  }
+
+  .offers > div {
+    padding-block: clamp(1rem, 5svh, 3.5rem);
+  }
+}

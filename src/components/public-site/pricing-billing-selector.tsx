@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { CheckCircle2 } from "lucide-react";
+import { ArrowRight, Check, CheckCircle2 } from "lucide-react";
+import styles from "./homepage-pricing.module.css";
 
 import { plans, type Plan } from "@/components/public-site/pricing-data";
 import { Button } from "@/components/ui/button";
@@ -83,23 +84,12 @@ function PlanCard({
             <span className="text-4xl font-bold leading-none tracking-tight">
               {isAnnual ? plan.annualMonthlyEquivalent : plan.monthlyPrice}
             </span>
-            {isAnnual && (
-              <span className="text-sm font-semibold">/ mois</span>
-            )}
+            <span className="text-sm font-semibold">/ mois</span>
           </p>
 
-          {isAnnual ? (
-            <div className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1">
-              <p className="text-sm font-semibold text-[#0b294d]">
-                {plan.annualTotal} facturés par an
-              </p>
-              <p className="text-sm text-muted-foreground">
-                {plan.annualSuffix}
-              </p>
-            </div>
-          ) : (
+          {isAnnual && (
             <p className="mt-2 text-sm font-semibold text-[#0b294d]">
-              {plan.monthlySuffix}
+              {plan.annualTotal} facturés par an
             </p>
           )}
         </div>
@@ -127,15 +117,48 @@ function PlanCard({
   );
 }
 
-export function PricingBillingSelector() {
+function HomepagePlan({ plan, billingCycle }: { plan: Plan; billingCycle: BillingCycle }) {
+  const annual = billingCycle === "annual";
+  const Icon = plan.icon;
+  return (
+    <article className={styles.plan} data-highlighted={plan.highlighted}>
+      <h3><Icon size={21} aria-hidden="true" />{plan.name}</h3>
+      <p className={styles.description}>{plan.description}</p>
+      <div className={styles.price}>
+        <strong>{annual ? plan.annualMonthlyEquivalent : plan.monthlyPrice}</strong>
+        <span>/ mois</span>
+        {annual && (
+          <span className={styles.saving}>
+            <s>{plan.monthlyPrice}</s>
+            {plan.badge && <b>{plan.badge.label}</b>}
+          </span>
+        )}
+      </div>
+      <p className={styles.billing}>
+        {annual ? <b>{plan.annualTotal} facturés par an</b> : "Paiement mensuel"}
+      </p>
+      <ul>
+        {plan.features.map(feature => (
+          <li key={feature}><Check size={17} aria-hidden="true" />{feature}</li>
+        ))}
+      </ul>
+      <a href={CLIENT_SIGNUP_URL} aria-label={`Démarrer l’essai gratuit · ${plan.name}`}>
+        Démarrer l’essai gratuit <ArrowRight size={17} aria-hidden="true" />
+      </a>
+    </article>
+  );
+}
+
+export function PricingBillingSelector({ homepage = false }: { homepage?: boolean }) {
   const [billingCycle, setBillingCycle] = useState<BillingCycle>("annual");
+  const Card = homepage ? HomepagePlan : PlanCard;
 
   return (
     <div className="mx-auto w-full max-w-6xl">
       <div
         role="group"
         aria-label="Mode de paiement"
-        className="mx-auto mb-6 grid w-full max-w-72 grid-cols-2 gap-1 rounded-full border border-blue-200 bg-blue-50/70 p-1"
+        className="mx-auto mb-6 grid w-full max-w-72 grid-cols-2 gap-1 rounded-full border border-blue-200 bg-blue-50/70 p-1 lg:in-[.homepage-sections]:mb-4"
       >
         {billingOptions.map((option) => (
           <button
@@ -154,9 +177,9 @@ export function PricingBillingSelector() {
         ))}
       </div>
 
-      <div className="grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className={homepage ? styles.grid : "grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3"}>
         {plans.map((plan) => (
-          <PlanCard key={plan.name} plan={plan} billingCycle={billingCycle} />
+          <Card key={plan.name} plan={plan} billingCycle={billingCycle} />
         ))}
       </div>
     </div>

@@ -15,7 +15,6 @@ import {
   Check,
   CheckCircle2,
   CirclePlay,
-  Clock3,
   CreditCard,
   Download,
   ExternalLink,
@@ -24,14 +23,12 @@ import {
   HardDrive,
   Headphones,
   KeyRound,
-  LayoutGrid,
   Mail,
   MessageCircle,
   Package,
   PackageCheck,
   Phone,
   Printer,
-  ReceiptText,
   RefreshCw,
   Scale,
   ShieldCheck,
@@ -41,12 +38,14 @@ import {
   UserRoundCheck,
 } from "lucide-react"
 import Image from "next/image"
+import solutions from "./homepage-solutions.module.css"
+import trial from "./homepage-trial.module.css"
+import { SolutionIllustration, type SolutionKind } from "./solution-illustration"
 import Link from "next/link"
 
 import {
-  CustomPricingOfferSection,
-  MultiEnterprisePricingSection,
-  PricingOffers,
+  HomepageBusinessOffers,
+  PricingComparison,
 } from "@/components/public-site/pricing-offers"
 import { HeroVideoDemo } from "@/components/public-site/hero-video-demo"
 import { HomepageFeaturesExplorer } from "@/components/public-site/homepage-features-explorer"
@@ -309,34 +308,34 @@ const homepageSolutions: {
   points: string[]
   cta: string
   href: string
-  icon: typeof ReceiptText
+  illustration: SolutionKind
 }[] = [
   {
     title: "Facturation",
     description:
-      "Créez et organisez vos factures, devis et documents commerciaux depuis une interface centralisée.",
+      "Préparez vos devis et retrouvez toutes les factures de chaque client.",
     points: ["Factures et devis", "Documents commerciaux", "Gestion des clients"],
     cta: "Découvrir la facturation",
     href: "/logiciel-facturation-tunisie",
-    icon: ReceiptText,
+    illustration: "invoice",
   },
   {
     title: "Gestion commerciale",
     description:
-      "Centralisez clients, fournisseurs, articles, documents et paiements pour mieux organiser votre activité.",
+      "Suivez vos ventes et vos achats, de la commande au paiement.",
     points: ["Clients et fournisseurs", "Articles et services", "Suivi des paiements"],
     cta: "Découvrir la gestion commerciale",
     href: "/logiciel-gestion-commerciale-tunisie",
-    icon: LayoutGrid,
+    illustration: "sales",
   },
   {
     title: "Gestion de stock",
     description:
-      "Suivez vos articles et votre stock en lien avec vos opérations commerciales.",
+      "Consultez les quantités par dépôt et anticipez les ruptures de stock.",
     points: ["Articles et services", "Dépôts et magasins", "Seuils et alertes"],
     cta: "Découvrir la gestion de stock",
     href: "/logiciel-gestion-stock-tunisie",
-    icon: PackageCheck,
+    illustration: "stock",
   },
 ]
 
@@ -414,7 +413,7 @@ export function FacturancePlusPage() {
 
   return (
     <>
-      <section className="relative flex flex-col overflow-hidden bg-[#031b35] pb-10 text-white sm:pb-12 xl:block xl:pb-0 xl:min-h-[calc(100svh-4.5rem-1px)]">
+      <section id="accueil" className="relative flex flex-col overflow-hidden bg-[#031b35] pb-10 text-white sm:pb-12 xl:block xl:pb-0 xl:min-h-[calc(100svh-var(--home-header))]">
         {/*
           A box on the right whose aspect matches the photograph, so nothing is
           cropped and the monitor keeps a fixed share of the viewport at every
@@ -536,19 +535,19 @@ export function FacturancePlusPage() {
           />
 
           <HeroStockWidget
-            className="left-[49%] top-[62%]"
+            className="left-[49%] top-[62%] [@media(max-height:680px)]:hidden"
             width="w-[5.75rem]"
             delay="2.6s"
           />
 
           <HeroRapportsWidget
-            className="right-[2%] top-[10%]"
+            className="right-16 top-[10%] 2xl:right-20"
             width="min-h-[7.75rem] w-[7rem]"
             delay="3.4s"
           />
 
           <HeroPaiementsWidget
-            className="right-[1%] top-[42%]"
+            className="right-16 top-[42%] 2xl:right-20"
             width="min-h-[7.25rem] w-[7rem]"
             delay="2s"
           />
@@ -559,8 +558,8 @@ export function FacturancePlusPage() {
           max-width container pushed the copy too far inboard and left no room
           for the widgets between it and the monitor.
         */}
-        <div className="contents xl:pointer-events-none xl:relative xl:z-30 xl:mx-auto xl:flex xl:w-full xl:max-w-[120rem] xl:flex-col xl:justify-center xl:px-[4%] xl:py-14 xl:min-h-[calc(100svh-4.5rem-1px)]">
-          <div className="pointer-events-auto order-1 flex w-full min-w-0 max-w-xl flex-col gap-6 px-5 pt-10 sm:px-8 sm:pt-12 xl:order-none xl:max-w-[34rem] xl:flex-1 xl:justify-center xl:px-0 xl:pt-0 2xl:max-w-[38.75rem]">
+        <div className="contents xl:pointer-events-none xl:relative xl:z-30 xl:mx-auto xl:flex xl:w-full xl:max-w-[120rem] xl:flex-col xl:justify-center xl:px-[4%] xl:py-[clamp(1rem,3svh,3.5rem)] xl:min-h-[calc(100svh-var(--home-header))]">
+          <div className="pointer-events-auto order-1 flex w-full min-w-0 max-w-xl flex-col gap-6 px-5 pt-10 sm:px-8 sm:pt-12 xl:order-none xl:max-w-[min(43vw,34rem)] xl:gap-4 xl:flex-1 xl:justify-center xl:px-0 xl:pt-0 2xl:max-w-[38.75rem]">
             <div className="min-w-0">
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-blue-200">
                 LOGICIEL DE FACTURATION ET DE GESTION COMMERCIALE
@@ -573,12 +572,12 @@ export function FacturancePlusPage() {
                   dans une seule application.
                 </span>
               </h1>
-              <p className="mt-4 text-base leading-7 text-blue-50/85 sm:leading-7">
+              <p className="mt-4 text-base leading-7 text-blue-50/85 sm:leading-7 xl:leading-6">
                 Créez vos factures, devis, bons de commande et de livraison, puis gérez clients, fournisseurs, articles, stocks, paiements et entreprises depuis un seul espace.
               </p>
             </div>
 
-            <ul className="grid min-w-0 grid-cols-3 gap-3 sm:gap-5 lg:gap-5">
+            <ul className="grid min-w-0 grid-cols-3 gap-3 sm:gap-5 xl:gap-3">
               {heroBenefits.map(({ title, description, icon: Icon }) => (
                 <li
                   key={title}
@@ -655,23 +654,23 @@ export function FacturancePlusPage() {
             </div>
           </div>
 
-          <div className="pointer-events-auto order-3 mx-5 mt-8 overflow-hidden rounded-2xl border border-white/15 bg-[#06223f]/80 shadow-[0_18px_44px_rgba(2,12,26,0.4)] backdrop-blur-sm sm:mx-8 lg:mt-12 xl:order-none xl:mx-0">
+          <div className="pointer-events-auto order-3 mx-5 mt-8 overflow-hidden rounded-2xl border border-white/15 bg-[#06223f]/80 shadow-[0_18px_44px_rgba(2,12,26,0.4)] backdrop-blur-sm sm:mx-8 lg:mt-12 xl:order-none xl:mx-0 xl:mt-5">
             <ul className="grid grid-cols-2 lg:grid-cols-4">
               {heroCapabilities.map(
                 ({ title, detail, icon: Icon, iconClassName }, index) => (
                   <li
                     key={title}
-                    className="relative flex min-w-0 items-center gap-3 px-3 py-4 sm:gap-4 sm:px-6 sm:py-5 lg:px-7 lg:py-6"
+                    className="relative flex min-w-0 items-center gap-3 px-3 py-4 sm:gap-4 sm:px-6 sm:py-5 lg:px-7 lg:py-6 xl:gap-3 xl:px-4 xl:py-3 2xl:px-6"
                   >
                     {index > 0 ? (
                       <span
-                        className="pointer-events-none absolute bottom-5 left-0 top-5 hidden w-px bg-white/15 lg:block"
+                        className="pointer-events-none absolute bottom-3 left-0 top-3 hidden w-px bg-white/15 lg:block"
                         aria-hidden="true"
                       />
                     ) : null}
 
                     <span
-                      className={`grid size-11 shrink-0 place-items-center rounded-full sm:size-14 ${iconClassName}`}
+                      className={`grid size-11 shrink-0 place-items-center rounded-full sm:size-14 xl:size-11 2xl:size-12 ${iconClassName}`}
                     >
                       <Icon className="size-5 sm:size-4" aria-hidden="true" />
                     </span>
@@ -695,37 +694,11 @@ export function FacturancePlusPage() {
 
       <HomepageFeaturesExplorer />
 
-      <section
-        id="pricing"
-        className="scroll-mt-24 border-t bg-white lg:min-h-[calc(100svh-4.5rem)]"
-      >
-        <div className="mx-auto flex w-full max-w-[96rem] flex-col justify-center px-4 py-8 sm:px-6 lg:min-h-[calc(100svh-4.5rem)] lg:px-8 lg:py-5">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
-              TARIFICATION
-            </p>
+      <PricingComparison />
 
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0b294d] sm:text-3xl">
-              Choisissez votre mode de fonctionnement
-            </h2>
+      <HomepageBusinessOffers />
 
-            <p className="mx-auto mt-2 max-w-3xl text-sm leading-6 text-muted-foreground sm:text-base">
-              Local uniquement, Version web ou Local + serveur.
-              Choisissez ensuite votre mode de paiement.
-            </p>
-          </div>
-
-          <div className="mx-auto mt-6 w-full max-w-[96rem]">
-            <PricingOffers />
-          </div>
-        </div>
-      </section>
-
-      <MultiEnterprisePricingSection />
-
-      <CustomPricingOfferSection />
-
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#eef6ff] via-white to-[#edf5ff]">
+      <section id="demarrage" className="relative overflow-hidden bg-gradient-to-br from-[#eef6ff] via-white to-[#edf5ff]">
         <div
           className="pointer-events-none absolute -left-32 top-10 size-80 rounded-full bg-blue-200/30 blur-3xl"
           aria-hidden="true"
@@ -871,171 +844,67 @@ export function FacturancePlusPage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          <div className="mt-8 grid gap-4 rounded-2xl border border-blue-200 bg-white/75 p-5 shadow-sm backdrop-blur sm:p-6 md:grid-cols-3">
-            <div className="flex items-start gap-4 md:border-r md:border-blue-100 md:pr-5">
-              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-blue-100 text-primary">
-                <Clock3 className="size-5" aria-hidden="true" />
-              </span>
-
-              <div>
-                <h3 className="text-sm font-bold text-[#0b294d]">
-                  Installation rapide
-                </h3>
-
-                <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                  Suivez les étapes et devenez opérationnel rapidement.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4 md:border-r md:border-blue-100 md:px-5">
-              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-blue-100 text-primary">
-                <ShieldCheck className="size-5" aria-hidden="true" />
-              </span>
-
-              <div>
-                <h3 className="text-sm font-bold text-[#0b294d]">
-                  Accès sécurisé
-                </h3>
-
-                <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                  Votre compte et vos accès sont protégés par une authentification
-                  sécurisée.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-4 md:pl-5">
-              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-blue-100 text-primary">
-                <RefreshCw className="size-5" aria-hidden="true" />
-              </span>
-
-              <div>
-                <h3 className="text-sm font-bold text-[#0b294d]">
-                  Mises à jour simples
-                </h3>
-
-                <p className="mt-1 text-sm leading-6 text-muted-foreground">
-                  Accédez facilement aux nouvelles versions disponibles depuis votre
-                  espace client.
-                </p>
-              </div>
-            </div>
+      <section id="solutions" className={solutions.section} aria-labelledby="solutions-title">
+        <div className={solutions.container}>
+          <p className={solutions.eyebrow}>Solutions</p>
+          <h2 id="solutions-title">Que souhaitez-vous gérer ?</h2>
+          <div className={solutions.grid}>
+            {homepageSolutions.map(({ title, description, points, cta, href, illustration }) => (
+              <article key={href} className={solutions.card}>
+                <SolutionIllustration kind={illustration} />
+                <h3>{title}</h3>
+                <p>{description}</p>
+                <ul>
+                  {points.map((point) => (
+                    <li key={point}>
+                      <Check size={16} aria-hidden="true" />
+                      {point}
+                    </li>
+                  ))}
+                </ul>
+                <Link href={href}>
+                  {cta}
+                  <ArrowRight size={18} aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="border-t bg-white" aria-labelledby="solutions-title">
-        <PublicPageContainer>
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
-              SOLUTIONS
-            </p>
-
-            <h2
-              id="solutions-title"
-              className="mt-3 text-3xl font-bold tracking-tight text-[#0b294d]"
-            >
-              Une solution adaptée à votre gestion
-            </h2>
-
-            <p className="mt-4 text-base leading-7 text-muted-foreground">
-              Explorez les fonctionnalités de Facturance Plus selon vos besoins :
-              facturation, gestion commerciale ou suivi du stock.
-            </p>
+      <section id="essai" className={trial.section} aria-labelledby="trial-title">
+        <div className={trial.content}>
+          <Image src="/facturance-plus-icon.svg" width={64} height={64} alt="Facturance Plus" />
+          <h2 id="trial-title">
+            Prêt à simplifier <span>votre facturation ?</span>
+          </h2>
+          <p>
+            Créez votre compte d’essai, puis téléchargez Facturance Plus pour Windows depuis votre espace client.
+          </p>
+          <div className={trial.actions}>
+            <a href={CLIENT_SIGNUP_URL}>
+              Démarrer l’essai gratuit <ArrowRight size={19} aria-hidden="true" />
+            </a>
+            <a href={CLIENT_LOGIN_URL}>
+              <UserRound size={18} aria-hidden="true" /> Se connecter
+            </a>
           </div>
-
-          <div className="mt-10 grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
-            {homepageSolutions.map(
-              ({ title, description, points, cta, href, icon: Icon }) => (
-                /* `after:inset-0` on the link stretches it over the card, so the
-                   whole card is clickable while the anchor text stays the CTA
-                   rather than the card's entire contents. */
-                <div
-                  key={href}
-                  className="group relative flex h-full flex-col rounded-2xl border border-blue-100/80 bg-white p-6 shadow-[0_10px_30px_rgba(11,41,77,0.05)] transition duration-200 hover:-translate-y-0.5 hover:border-primary/30 hover:shadow-[0_18px_44px_rgba(11,41,77,0.10)] focus-within:border-primary/30 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:p-7"
-                >
-                  <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary transition-colors duration-200 group-hover:bg-primary/15">
-                    <Icon className="size-6" aria-hidden="true" />
-                  </span>
-
-                  <h3 className="mt-5 text-xl font-bold tracking-tight text-[#0b294d]">
-                    {title}
-                  </h3>
-
-                  <p className="mt-3 text-sm leading-6 text-muted-foreground">
-                    {description}
-                  </p>
-
-                  <ul className="mt-5 grid gap-2">
-                    {points.map((point) => (
-                      <li
-                        key={point}
-                        className="flex items-start gap-2 text-sm leading-6 text-muted-foreground"
-                      >
-                        <Check
-                          className="mt-1 size-4 shrink-0 text-primary"
-                          aria-hidden="true"
-                        />
-                        <span className="min-w-0">{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <Link
-                    href={href}
-                    className="mt-6 inline-flex w-fit items-center gap-2 pt-1 text-sm font-semibold text-primary after:absolute after:inset-0 after:rounded-2xl after:content-[''] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    {cta}
-                    <ArrowRight
-                      className="size-4 transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transform-none"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                </div>
-              ),
+          <div className={trial.help}>
+            Une question ?
+            {whatsAppUrl ? (
+              <a href={whatsAppUrl} target="_blank" rel="noreferrer">
+                <MessageCircle size={17} aria-hidden="true" /> Écrivez-nous sur WhatsApp
+              </a>
+            ) : (
+              <Link href="/support">
+                <Headphones size={17} aria-hidden="true" /> Consulter le centre d’aide
+              </Link>
             )}
           </div>
-        </PublicPageContainer>
-      </section>
-
-      <section>
-        <PublicPageContainer>
-          <div className="rounded-3xl bg-gradient-to-r from-[#0b294d] to-[#1764a4] px-6 py-10 text-white shadow-xl shadow-blue-950/10 sm:px-10 lg:flex lg:items-center lg:justify-between lg:gap-8">
-            <div className="min-w-0 lg:flex-1">
-              <h2 className="text-2xl font-bold sm:text-3xl">
-                Prêt à simplifier votre facturation ?
-              </h2>
-              <p className="mt-3 max-w-2xl text-sm leading-7 text-blue-100 sm:text-base">
-                Créez votre compte d’essai, connectez-vous, puis téléchargez Facturance Plus pour Windows.
-              </p>
-            </div>
-            <div className="mt-6 grid w-full grid-cols-1 gap-3 sm:grid-cols-[1.55fr_1fr_0.9fr] lg:mt-0 lg:w-[34rem] lg:shrink-0">
-              <Button asChild className="h-10 w-full bg-white text-[#0b294d] hover:bg-blue-50">
-                <a href={CLIENT_SIGNUP_URL}>Démarrer l’essai gratuit</a>
-              </Button>
-              <Button asChild variant="outline" className="h-10 w-full border-white/30 bg-white/5 text-white hover:bg-white/10 hover:text-white">
-                <a href={CLIENT_LOGIN_URL}>Se connecter</a>
-              </Button>
-              {whatsAppUrl ? (
-                <Button asChild variant="outline" className="h-10 w-full border-white/30 bg-white/5 text-white hover:bg-white/10 hover:text-white">
-                  <a
-                    href={whatsAppUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    WhatsApp
-                  </a>
-                </Button>
-              ) : (
-                <Button asChild variant="outline" className="h-10 w-full border-white/30 bg-white/5 text-white hover:bg-white/10 hover:text-white">
-                  <Link href="/support">Support</Link>
-                </Button>
-              )}
-            </div>
-          </div>
-        </PublicPageContainer>
+        </div>
       </section>
     </>
   )

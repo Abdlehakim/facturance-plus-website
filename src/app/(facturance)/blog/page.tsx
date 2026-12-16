@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Clock3, Newspaper } from "lucide-react";
 
+import { HomepageNavigation } from "@/components/public-site/homepage-navigation";
+import { SolutionIllustration } from "@/components/public-site/solution-illustration";
+import trial from "@/components/public-site/homepage-trial.module.css";
 import { Button } from "@/components/ui/button";
 import { getAllBlogPosts, getFeaturedBlogPost } from "@/lib/blog";
 import { buildPageMetadata } from "@/lib/seo";
@@ -30,123 +34,105 @@ export default function BlogPage() {
     ? posts.filter((post) => post.slug !== featured.slug)
     : posts;
 
+  const rowSize = 4;
+  const rows = Array.from({ length: Math.ceil(rest.length / rowSize) }, (_, index) =>
+    rest.slice(index * rowSize, (index + 1) * rowSize),
+  );
+
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 lg:px-10 lg:py-16">
-      <header className="max-w-3xl">
-        <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
-          BLOG FACTURANCE PLUS
-        </p>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#0b294d] sm:text-4xl lg:text-5xl">
-          Conseils et ressources pour mieux gérer votre entreprise
-        </h1>
-        <p className="mt-5 text-base leading-8 text-muted-foreground sm:text-lg">
-          Guides pratiques, conseils de gestion et nouveautés autour de
-          Facturance Plus.
-        </p>
-      </header>
-
-      {!featured ? (
-        <section className="mt-12 rounded-2xl border border-blue-100/80 bg-white px-6 py-16 text-center">
-          <span className="mx-auto grid size-14 place-items-center rounded-2xl bg-primary/10 text-primary">
-            <Newspaper className="size-7" aria-hidden="true" />
-          </span>
-          <h2 className="mt-5 text-xl font-bold text-[#0b294d]">
-            De nouveaux articles arrivent bientôt.
-          </h2>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-muted-foreground">
-            Nous préparons des guides pratiques autour de la facturation, de la
-            gestion commerciale et de Facturance Plus.
+    <div className="homepage-sections">
+      <HomepageNavigation blogRows={rows.length} />
+      <section id="accueil" aria-labelledby="blog-title" className="flex min-h-[calc(100svh-var(--home-header))] flex-col justify-center bg-linear-to-b from-blue-50 to-slate-50 px-5 py-8 lg:px-16">
+        <header className="mx-auto max-w-4xl text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">Blog Facturance Plus</p>
+          <h1 id="blog-title" className="mt-2 text-balance text-3xl font-bold tracking-tight text-[#0b294d] sm:text-4xl">
+            Conseils et ressources pour mieux gérer votre entreprise
+          </h1>
+          <p className="mt-3 text-balance text-sm leading-6 text-muted-foreground sm:text-base">
+            Guides pratiques, conseils de gestion et nouveautés autour de Facturance Plus.
           </p>
-        </section>
-      ) : (
-        <>
-          <section className="mt-12">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-              À LA UNE
-            </p>
+        </header>
 
-            <article className="mt-4 overflow-hidden rounded-2xl border border-blue-200 bg-white p-6 shadow-[0_18px_50px_rgba(11,41,77,0.09)] sm:p-8">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="inline-flex items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary">
-                  {featured.category}
+        {featured ? (
+          <article className="mx-auto mt-7 grid w-full max-w-6xl overflow-hidden rounded-xl border border-blue-100 bg-white shadow-[0_14px_42px_#0b294d0e] md:grid-cols-[1.6fr_1fr]">
+            <div className="p-5 sm:p-7 lg:p-9">
+              <div className="flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-wider text-primary">
+                <span className="inline-flex items-center gap-2 rounded-md bg-primary px-3 py-1.5 text-white">
+                  <Newspaper className="size-4" aria-hidden="true" /> À la une
                 </span>
-                <PostMeta post={featured} />
+                {featured.category}
               </div>
-
-              <h2 className="mt-4 text-2xl font-bold tracking-tight text-[#0b294d] sm:text-3xl">
-                <Link href={`/blog/${featured.slug}`}>{featured.title}</Link>
+              <h2 className="mt-4 text-balance text-xl font-bold tracking-tight text-[#0b294d] sm:text-2xl lg:text-3xl">
+                <Link href={"/blog/" + featured.slug} className="hover:text-primary">{featured.title}</Link>
               </h2>
-
-              <p className="mt-3 max-w-3xl text-base leading-7 text-muted-foreground">
-                {featured.description}
-              </p>
-
-              <Button asChild className="mt-6 h-11 px-6">
-                <Link href={`/blog/${featured.slug}`}>
-                  Lire l’article
-                  <ArrowRight />
-                </Link>
-              </Button>
-            </article>
-          </section>
-
-          {rest.length > 0 && (
-            <section className="mt-12">
-              <h2 className="text-2xl font-bold tracking-tight text-[#0b294d] sm:text-3xl">
-                Tous les articles
-              </h2>
-
-              <div className="mt-6 grid items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
-                {rest.map((post) => (
-                  <article
-                    key={post.slug}
-                    className="group flex h-full flex-col rounded-2xl border border-blue-100/80 bg-white p-5 transition-colors hover:border-primary/30"
-                  >
-                    <span className="inline-flex w-fit items-center rounded-full bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-primary">
-                      {post.category}
-                    </span>
-
-                    <h3 className="mt-4 text-lg font-bold leading-snug text-[#0b294d]">
-                      <Link href={`/blog/${post.slug}`}>{post.title}</Link>
-                    </h3>
-
-                    <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                      {post.description}
-                    </p>
-
-                    <div className="mt-4 flex flex-wrap items-center gap-3">
-                      <PostMeta post={post} />
-                    </div>
-
-                    <Link
-                      href={`/blog/${post.slug}`}
-                      className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-primary"
-                    >
-                      Lire l’article
-                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-                    </Link>
-                  </article>
-                ))}
+              <p className="mt-3 text-sm leading-6 text-muted-foreground">{featured.description}</p>
+              <div className="my-5 flex flex-wrap gap-4"><PostMeta post={featured} /></div>
+              <div className="flex flex-wrap items-center gap-5">
+                <Button asChild className="h-11 px-5">
+                  <Link href={"/blog/" + featured.slug}>Lire l’article <ArrowRight aria-hidden="true" /></Link>
+                </Button>
+                {rows.length > 0 && (
+                  <a href="#articles-1" className="text-sm font-semibold text-primary hover:underline">Parcourir les articles</a>
+                )}
               </div>
-            </section>
-          )}
-        </>
-      )}
+            </div>
+            <div className="hidden items-center justify-center bg-linear-to-br from-blue-50 to-blue-100 text-primary md:flex">
+              <div className="w-full max-w-md">
+                <SolutionIllustration kind={featured.category === "Stock" ? "stock" : featured.category.startsWith("Facturation") ? "invoice" : "sales"} />
+              </div>
+            </div>
+          </article>
+        ) : (
+          <p className="mt-10 text-center text-lg font-semibold text-[#0b294d]">De nouveaux articles arrivent bientôt.</p>
+        )}
+      </section>
 
-      <section className="mt-14 overflow-hidden rounded-2xl bg-[#0b294d] px-6 py-10 text-center sm:px-10">
-        <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-          Découvrez Facturance Plus
-        </h2>
-        <p className="mx-auto mt-3 max-w-xl text-base leading-7 text-blue-100">
-          Créez votre compte et découvrez l’application pendant trois jours,
-          sans engagement.
-        </p>
-        <Button
-          asChild
-          className="mt-7 h-11 bg-white px-6 text-[#0b294d] hover:bg-blue-50"
-        >
-          <a href={CLIENT_SIGNUP_URL}>Démarrer l’essai gratuit</a>
-        </Button>
+      {rows.map((row, index) => (
+        <section key={index} id={"articles-" + (index + 1)} aria-labelledby={index === 0 ? "blog-title-list" : "blog-range-" + index}
+          className="flex min-h-[calc(100svh-var(--home-header))] items-center border-t border-blue-100 bg-slate-50 px-5 py-9 even:bg-white lg:px-16">
+          <div className="mx-auto w-full max-w-[88rem]">
+            <header className="mb-6 flex items-center justify-between gap-4">
+              {index === 0 && (
+                <h2 id="blog-title-list" className="text-2xl font-bold tracking-tight text-[#0b294d] sm:text-3xl">
+                  Tous les articles
+                </h2>
+              )}
+              <span id={"blog-range-" + index} className="ml-auto shrink-0 text-sm font-semibold tabular-nums text-primary">
+                <span className="sr-only">Articles </span>
+                {index * rowSize + 1} – {index * rowSize + row.length} sur {rest.length}
+              </span>
+            </header>
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+              {row.map(post => (
+                <article key={post.slug} className="group relative flex min-w-0 flex-col rounded-xl border border-blue-100 bg-white p-5 shadow-[0_6px_24px_#0b294d08] transition-colors hover:border-blue-300 focus-within:border-primary">
+                  <span className="w-fit rounded-md bg-blue-50 px-2.5 py-1 text-xs font-semibold text-primary">{post.category}</span>
+                  <h3 className="mt-4 text-lg font-bold leading-snug tracking-tight text-[#0b294d] group-hover:text-primary">
+                    <Link href={"/blog/" + post.slug} className="after:absolute after:inset-0">{post.title}</Link>
+                  </h3>
+                  <p className="mb-5 mt-3 text-sm leading-6 text-muted-foreground">{post.description}</p>
+                  <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-blue-100 pt-4">
+                    <PostMeta post={post} />
+                  </div>
+                  <span aria-hidden="true" className="mt-4 flex items-center justify-between text-sm font-semibold text-primary">
+                    Lire l’article <ArrowRight className="size-4 motion-safe:transition-transform group-hover:translate-x-0.5" />
+                  </span>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+      ))}
+
+      <section id="essai" className={trial.section} aria-labelledby="blog-trial">
+        <div className={trial.content}>
+          <Image src="/facturance-plus-icon.svg" width={64} height={64} alt="" />
+          <h2 id="blog-trial">Découvrez <span>Facturance Plus</span></h2>
+          <p>Créez votre compte et découvrez l’application pendant trois jours, sans engagement.</p>
+          <div className={trial.actions}>
+            <a href={CLIENT_SIGNUP_URL}>Démarrer l’essai gratuit <ArrowRight size={19} aria-hidden="true" /></a>
+            <Link href="/pricing">Voir les tarifs</Link>
+          </div>
+        </div>
       </section>
     </div>
   );

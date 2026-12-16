@@ -82,6 +82,49 @@
   }
 }
 
+/* Keep the document as the scroller so the sticky header and keyboard work normally. */
+html:has(.homepage-sections) {
+  --home-header: calc(4rem + 1px);
+  scroll-padding-top: var(--home-header);
+  scroll-snap-type: y proximity;
+}
+
+.homepage-sections > section,
+.facturance-public:has(.homepage-sections) > footer {
+  scroll-margin-top: 0;
+  scroll-snap-align: start;
+}
+
+@media (min-width: 64rem) {
+  html:has(.homepage-sections) {
+    --home-header: calc(4.5rem + 1px);
+  }
+}
+
+@media (min-width: 80rem) and (min-height: 421px) and (prefers-reduced-motion: no-preference) {
+  html:has(.homepage-sections) {
+    scroll-snap-type: y mandatory;
+  }
+
+  .homepage-sections > section,
+  .facturance-public:has(.homepage-sections) > footer {
+    scroll-snap-stop: always;
+  }
+
+  .homepage-sections > :is(#demarrage, #solutions) {
+    display: flex;
+    align-items: center;
+    min-height: calc(100svh - var(--home-header));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.homepage-sections) {
+    scroll-behavior: auto;
+    scroll-snap-type: none;
+  }
+}
+
 @layer base {
   * {
     box-sizing: border-box;
@@ -97,12 +140,21 @@
     width: 100%;
     min-width: 0;
     overflow-x: clip;
+    -webkit-user-select: none;
+    user-select: none;
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  input,
+  textarea,
+  [contenteditable]:not([contenteditable="false"]) {
+    -webkit-user-select: text;
+    user-select: text;
   }
 
   img,

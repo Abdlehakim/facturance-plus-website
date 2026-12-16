@@ -16,7 +16,6 @@ export type Plan = Offer & {
   monthlySuffix: string;
   annualMonthlyEquivalent: string;
   annualTotal: string;
-  annualSuffix: string;
   volumeMonthlyPrice: string;
   volumeAnnualMonthlyEquivalent: string;
   volumeAnnualTotal: string;
@@ -24,9 +23,9 @@ export type Plan = Offer & {
 
 export const plans: Plan[] = [
   {
-    name: "Local uniquement",
+    name: "Application Desktop",
     description:
-      "Vos données restent enregistrées localement et accessibles uniquement depuis votre ordinateur.",
+      "Vos données restent enregistrées localement et accessibles depuis votre ordinateur.",
     icon: HardDrive,
     badge: {
       label: "-37,5 %",
@@ -37,18 +36,17 @@ export const plans: Plan[] = [
     monthlySuffix: "par entreprise / mois",
     annualMonthlyEquivalent: "25 DT",
     annualTotal: "300 DT",
-    annualSuffix: "par entreprise",
     volumeMonthlyPrice: "36 DT",
     volumeAnnualMonthlyEquivalent: "22,50 DT",
     volumeAnnualTotal: "270 DT",
     features: [
       "Données enregistrées localement",
       "Toutes les fonctionnalités de gestion",
-      "Aucune synchronisation serveur",
+      "Support technique disponible 24 h/24 et 7 j/7",
     ],
   },
   {
-    name: "Version web",
+    name: "Application Online",
     description:
       "Vos données sont hébergées sur le serveur Facturance et accessibles depuis votre navigateur.",
     icon: Globe,
@@ -61,18 +59,19 @@ export const plans: Plan[] = [
     monthlySuffix: "par entreprise / mois",
     annualMonthlyEquivalent: "30 DT",
     annualTotal: "360 DT",
-    annualSuffix: "par entreprise",
     volumeMonthlyPrice: "40,50 DT",
     volumeAnnualMonthlyEquivalent: "27 DT",
     volumeAnnualTotal: "324 DT",
     features: [
       "Accès depuis votre navigateur",
-      "Aucune installation sur votre ordinateur",
+      "Facturation au bureau et en déplacement",
+      "Accès depuis votre smartphone",
       "Données hébergées sur le serveur Facturance",
+      "Support technique disponible 24 h/24 et 7 j/7",
     ],
   },
   {
-    name: "Local + serveur",
+    name: "Application Desktop et Online",
     description:
       "Vos données restent disponibles localement et sont synchronisées avec le serveur Facturance.",
     icon: Cloud,
@@ -85,7 +84,6 @@ export const plans: Plan[] = [
     monthlySuffix: "par entreprise / mois",
     annualMonthlyEquivalent: "40 DT",
     annualTotal: "480 DT",
-    annualSuffix: "par entreprise",
     volumeMonthlyPrice: "54 DT",
     volumeAnnualMonthlyEquivalent: "36 DT",
     volumeAnnualTotal: "432 DT",
@@ -93,6 +91,8 @@ export const plans: Plan[] = [
       "Données enregistrées localement",
       "Synchronisation sécurisée avec le serveur",
       "Accès à l’espace client web",
+      "Accès depuis votre smartphone",
+      "Support technique disponible 24 h/24 et 7 j/7",
     ],
     highlighted: true,
   },

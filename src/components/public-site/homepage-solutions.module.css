@@ -1,0 +1,144 @@
+.section {
+  padding: clamp(1.5rem, 5svh, 4rem) 1.25rem;
+  background: linear-gradient(180deg, #fff, #f5f9ff);
+  color: #0b294d;
+}
+
+.container {
+  width: min(100%, 70rem);
+  margin: auto;
+}
+
+.eyebrow {
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .2em;
+  color: #0054a4;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.section h2 {
+  margin: .5rem 0 clamp(1.25rem, 4svh, 2.75rem);
+  text-align: center;
+  text-wrap: balance;
+  font-size: clamp(1.65rem, 2.65vw, 2.6rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -.035em;
+}
+
+.grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.card {
+  --accent: #0759b6;
+  --tint: #eaf4ff;
+  --pad: clamp(1rem, 1.8vw, 1.625rem);
+  position: relative;
+  display: grid;
+  padding: .625rem;
+  border: 1px solid #dce6f3;
+  border-radius: 1.25rem;
+  background: white;
+  box-shadow: 0 10px 30px #0b294d0d;
+}
+
+.card:nth-child(2) {
+  --accent: #5146b6;
+  --tint: #f1efff;
+}
+
+.card:nth-child(3) {
+  --accent: #08766e;
+  --tint: #e5f8f4;
+}
+
+.card > svg {
+  width: 100%;
+  height: clamp(6rem, 16svh, 9rem);
+  padding: .4rem;
+  border-radius: .8rem;
+  color: var(--accent);
+  background: var(--tint);
+}
+
+.card h3, .card p, .card ul, .card a {
+  margin-inline: calc(var(--pad) - .625rem);
+}
+
+.card h3 {
+  margin-top: 1.125rem;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+
+.card p {
+  margin-top: .375rem;
+  color: #526783;
+  font-size: .9rem;
+  line-height: 1.55;
+}
+
+.card ul {
+  display: grid;
+  gap: .5rem;
+  margin-block: 1rem 1.25rem;
+}
+
+.card li, .card a {
+  display: flex;
+  align-items: center;
+  gap: .625rem;
+  font-size: .875rem;
+  font-weight: 500;
+}
+
+.card li svg {
+  color: var(--accent);
+  background: var(--tint);
+  border-radius: 50%;
+  padding: 2px;
+  stroke-width: 3;
+}
+
+.card a {
+  justify-content: space-between;
+  padding: 1rem 0 .5rem;
+  border-top: 1px solid #e3ebf4;
+  color: var(--accent);
+  font-weight: 650;
+}
+
+.card a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 1.25rem;
+}
+
+.card:is(:hover, :focus-within) {
+  border-color: var(--accent);
+  box-shadow: 0 14px 36px #0b294d16;
+}
+
+@media (min-width: 56rem) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 0;
+  }
+
+  .card {
+    grid-row: span 5;
+    grid-template-rows: subgrid;
+  }
+}
+
+@media (max-height: 680px) and (min-width: 56rem) {
+  .section { padding-block: 1rem; }
+  .card ul { margin-block: .75rem; gap: .375rem; }
+  .card h3 { margin-top: .75rem; }
+}

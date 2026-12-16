@@ -29,7 +29,14 @@ export interface PublicShowcaseCard {
   description: string | null;
   sector: string | null;
   city: string | null;
+  street?: string | null;
+  postalCode?: string | null;
+  phones?: string[];
+  email?: string | null;
+  /** Approved main website from Coordonnées. */
   websiteUrl: string | null;
+  /** Independently approved links from Publication, in input order. */
+  websiteUrls?: string[];
   logoUrl?: string | null;
 }
 
@@ -42,7 +49,7 @@ export interface PublicShowcaseCard {
  * public statement that no company uses the product.
  */
 export type ShowcaseFetchResult =
-  | { status: "ok"; companies: PublicShowcaseCard[] }
+  | { status: "ok"; companies: PublicShowcaseCard[]; sectors: string[] }
   | { status: "unavailable" };
 
 /**
@@ -113,7 +120,7 @@ export function resolveApiBaseUrl(): string | null {
 /**
  * Keeps only http and https.
  *
- * A websiteUrl is administrator-curated and the API already requires https,
+ * The main website and the independent icon destinations are reviewed,
  * but this page renders it as a link a visitor will click, so the protocol is
  * checked where it is used rather than assumed from a rule enforced
  * elsewhere. javascript:, data: and anything else return null and the link is
@@ -185,7 +192,7 @@ function toCards(payload: unknown, limit: number): PublicShowcaseCard[] | null {
     ) return null;
 
     for (const [field, max] of [
-      ["description", 120], ["sector", 120], ["city", 120], ["websiteUrl", 255],
+      ["description", 120], ["sector", 120], ["city", 120],
     ] as const) {
       const value = row[field];
       if (value !== null &&
@@ -193,25 +200,35 @@ function toCards(payload: unknown, limit: number): PublicShowcaseCard[] | null {
         return null;
       }
     }
-    const websiteUrl = readString(row.websiteUrl);
-    if (row.websiteUrl !== null &&
-        (websiteUrl === null || !safeExternalUrl(websiteUrl) ||
-         new URL(websiteUrl).protocol !== "https:")) {
-      return null;
-    }
+    // An absent or invalid main address hides only the button.
+    const websiteUrl = safeExternalUrl(readString(row.websiteUrl));
+    const websites = row.websiteUrls;
+    if (websites !== undefined && (!Array.isArray(websites) || websites.length > 3 ||
+        !websites.every(url =>
+          typeof url === "string" && url.length <= 255 && safeExternalUrl(url) &&
+          new URL(url).protocol === "https:"))) return null;
     slugs.add(slug);
 
     // Only this company's controlled API endpoint can become an image URL.
     // External domains, query strings, traversal and other-company slugs fail closed.
     const logoUrl = safeDirectoryLogoUrl(row.logoUrl, slug);
 
+    const email = readString(row.email);
+    const phones = Array.isArray(row.phones) ? row.phones.filter((phone): phone is string =>
+      typeof phone === "string" && /^\+?[0-9(). -]+$/.test(phone) &&
+      /^\+?\d{5,15}$/.test(phone.replace(/[(). -]/g, ""))) : [];
     cards.push({
       slug,
       displayName,
       description: readString(row.description),
       sector: readString(row.sector),
       city: readString(row.city),
+      street: readString(row.street),
+      postalCode: readString(row.postalCode),
+      phones,
+      email: email && /^[a-z0-9._+-]+@[a-z0-9-]+(?:\.[a-z0-9-]+)+$/i.test(email) ? email : null,
       websiteUrl,
+      ...(Array.isArray(websites) && { websiteUrls: websites }),
       logoUrl,
     });
   }
@@ -241,9 +258,11 @@ export function safeDirectoryLogoUrl(value: unknown, slug: string): string | nul
 export async function fetchPublicShowcase({
   limit = SHOWCASE_PAGE_SIZE,
   offset = 0,
+  sector,
 }: {
   limit?: number;
   offset?: number;
+  sector?: string;
 } = {}): Promise<ShowcaseFetchResult> {
   // Reject invalid ranges instead of aliasing arbitrarily many pages to one offset.
   if (
@@ -261,6 +280,7 @@ export async function fetchPublicShowcase({
   const query = new URLSearchParams({
     limit: String(safeLimit),
     offset: String(safeOffset),
+    ...(sector && { sector }),
   });
 
   try {
@@ -284,7 +304,11 @@ export async function fetchPublicShowcase({
     if (companies === null || companies.length > safeLimit) {
       return { status: "unavailable" };
     }
-    return { status: "ok", companies };
+    const list = (payload as { sectors?: unknown }).sectors;
+    const sectors = Array.isArray(list)
+      ? list.filter((value): value is string => typeof value === "string" && value.length > 0 && value.length <= 120)
+      : [];
+    return { status: "ok", companies, sectors };
   } catch {
     // Network failure, timeout, or a body that is not JSON. No technical
     // detail leaves this function: the page shows a discreet message.

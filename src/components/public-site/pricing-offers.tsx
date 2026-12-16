@@ -1,19 +1,19 @@
 import Link from "next/link";
-import { CheckCircle2, Layers, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2, Layers, Sparkles } from "lucide-react";
 
 import { plans, type Offer } from "@/components/public-site/pricing-data";
 import { PricingBillingSelector } from "@/components/public-site/pricing-billing-selector";
 
 import { Button } from "@/components/ui/button";
 import { CLIENT_SIGNUP_URL } from "@/lib/urls";
+import styles from "./homepage-business-offers.module.css";
 
 /**
  * The pricing offers, and the cards that render them.
  *
  * Both /pricing and the homepage tariff section mount `PricingOffers`, so a
  * price, a badge or a feature is edited once here and the two pages stay in
- * step. Only the surrounding section - heading, container width, background -
- * belongs to each page.
+ * step.
  */
 
 type MultiCompanyPricing = Offer & {
@@ -40,7 +40,7 @@ const multiCompanyPricing: MultiCompanyPricing = {
   introduction:
     "À partir de 3 entreprises, bénéficiez de 10 % de réduction supplémentaire sur le tarif choisi.",
   explanation:
-    "La remise s’applique au mode choisi — Local uniquement, Version web ou Local + serveur — et au cycle de paiement choisi. Elle se cumule avec le tarif annuel.",
+    "La remise s’applique au mode choisi — Application Desktop, Application Online ou Application Desktop et Online — et au cycle de paiement choisi. Elle se cumule avec le tarif annuel.",
   pricingNote:
     "Tarifs indiqués par entreprise. La remise de 10 % s’applique à partir de 3 entreprises. Le paiement annuel est facturé une fois par an.",
   features: [
@@ -72,6 +72,60 @@ const customPlan: CustomPlan = {
     "Devis après analyse de votre besoin",
   ],
 };
+
+export function HomepageBusinessOffers() {
+  return (
+    <section
+      id="tarif-multi-entreprises"
+      aria-labelledby="business-offers-title"
+      className={styles.section}
+    >
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10">
+        <h2 id="business-offers-title" className={styles.title}>
+          Des tarifs adaptés à votre organisation
+        </h2>
+        <div className={styles.offers}>
+          <div className={styles.discount}>
+            <h3 className="flex items-center gap-3 text-xl font-bold">
+              <Layers className="size-6" aria-hidden="true" />
+              Multi-entreprises
+            </h3>
+            <p className={styles.rate}>−10 %</p>
+            <p className="text-xl font-semibold">dès 3 entreprises</p>
+            <p className="mt-4 max-w-md text-sm leading-6 text-blue-50 sm:text-base">
+              Profitez de la remise sur les trois modes, en paiement mensuel ou annuel. Elle se cumule avec la réduction annuelle.
+            </p>
+          </div>
+          <div id="tarif-sur-mesure" className="scroll-mt-24">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h3 className="flex items-center gap-3 text-xl font-bold text-[#0b294d]">
+                <Sparkles className="size-6 text-primary" aria-hidden="true" />
+                {customPlan.name}
+              </h3>
+              <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-primary">
+                {customPlan.badge?.label}
+              </span>
+            </div>
+            <p className="mt-4 text-sm leading-6 text-muted-foreground sm:text-base">
+              Choisissez avec nous les fonctionnalités et le niveau d’accompagnement qui vous conviennent.
+            </p>
+            <ul className={styles.features}>
+              {customPlan.features.map((feature) => (
+                <li key={feature} className="flex items-center gap-3 text-sm font-medium text-[#0b294d]">
+                  <CheckCircle2 className="size-4 shrink-0 text-primary" aria-hidden="true" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+            <Button asChild className="h-11 w-full">
+              <Link href="/contact">Contactez-nous <ArrowRight aria-hidden="true" /></Link>
+            </Button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export function MultiEnterprisePricingSection() {
   const Icon = multiCompanyPricing.icon;
@@ -299,13 +353,39 @@ export function getStructuredPricingOffers(): StructuredPricingOffer[] {
 }
 
 /** The three operating modes; page-level sections own all surrounding content. */
-export function PricingOffers() {
-  return <PricingBillingSelector />;
+export function PricingComparison({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? "h1" : "h2";
+  return (
+    <section
+      id={standalone ? "accueil" : "pricing"}
+      className="scroll-mt-24 border-t bg-slate-50"
+    >
+      <div className="mx-auto flex w-full max-w-[96rem] flex-col justify-center px-4 py-8 sm:px-6 lg:min-h-[calc(100svh-var(--home-header)-1px)] lg:px-8 lg:py-3">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
+            {standalone ? "Tarifs" : "Tarification"}
+          </p>
+
+          <Heading className="mt-2 text-2xl font-bold tracking-tight text-[#0b294d] sm:text-3xl lg:[@media(max-height:680px)]:mt-1 lg:[@media(max-height:680px)]:text-2xl">
+            Choisissez votre mode de fonctionnement
+          </Heading>
+        </div>
+
+        <div className="mx-auto mt-6 w-full max-w-[96rem] lg:mt-4 lg:[@media(max-height:680px)]:mt-2">
+          <PricingOffers homepage />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function PricingOffers({ homepage = false }: { homepage?: boolean }) {
+  return <PricingBillingSelector homepage={homepage} />;
 }
 
 export function CustomPricingOfferSection() {
   return (
-    <section className="bg-white py-12 sm:py-14 lg:py-16">
+    <section id="tarif-sur-mesure" className="bg-white py-12 sm:py-14 lg:py-16">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8 lg:px-10">
         <CustomPlanCard plan={customPlan} />
       </div>

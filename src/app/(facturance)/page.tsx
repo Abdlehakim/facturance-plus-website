@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 
 import { getStructuredPricingOffers } from "@/components/public-site/pricing-offers";
 import { FacturancePlusPage } from "@/components/public-site/public-pages";
+import { HomepageNavigation } from "@/components/public-site/homepage-navigation";
 import { productOverviewFeatures } from "@/lib/product-features";
 import { publicSiteConfig } from "@/lib/public-site-config";
 import { absoluteUrl, buildPageMetadata, SOCIAL_IMAGE } from "@/lib/seo";
@@ -122,7 +123,10 @@ export default function Page() {
   return (
     <>
       <HomepageStructuredData />
-      <FacturancePlusPage />
+      <div className="homepage-sections">
+        <HomepageNavigation />
+        <FacturancePlusPage />
+      </div>
     </>
   );
 }

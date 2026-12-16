@@ -44,8 +44,10 @@ function readPage(value: string | string[] | undefined): number {
 export default async function Page({
   searchParams,
 }: {
-  searchParams: Promise<{ page?: string | string[] }>;
+  searchParams: Promise<{ page?: string | string[]; secteur?: string | string[] }>;
 }) {
   const resolved = await searchParams;
-  return <NosClientsPage page={readPage(resolved.page)} />;
+  const sector = resolved.secteur;
+  if (Array.isArray(sector) || (sector && sector.length > 120)) notFound();
+  return <NosClientsPage page={readPage(resolved.page)} sector={sector || undefined} />;
 }

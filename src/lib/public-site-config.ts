@@ -16,6 +16,7 @@ export interface PublicSiteConfig {
   privacyEmail: string | null
   supportPhone: string | null
   facebookUrl: string | null
+  tiktokUrl: string | null
   linkedInUrl: string | null
   youtubeUrl: string | null
   postalAddress: string | null
@@ -34,9 +35,10 @@ export const publicSiteConfig: PublicSiteConfig = {
   supportEmail: "contact@smartwebify.com",
   privacyEmail: "contact@smartwebify.com",
   supportPhone: "+216 54 555 688",
-  facebookUrl: null,
+  facebookUrl: "https://www.facebook.com/facturance",
+  tiktokUrl: "https://www.tiktok.com/@facturance",
   linkedInUrl: null,
-  youtubeUrl: null,
+  youtubeUrl: "https://www.youtube.com/@facturance",
   postalAddress: null,
   country: "Tunisie",
   registrationNumber: null,

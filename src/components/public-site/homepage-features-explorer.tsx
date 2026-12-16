@@ -251,9 +251,6 @@ function CategorySelector({
         Math.abs(event.deltaX) >= Math.abs(event.deltaY)
       ) return;
 
-      // A native non-passive listener keeps scrolling local to the carousel.
-      if (event.cancelable) event.preventDefault();
-
       const now = performance.now();
       const gesture = wheelGesture.current;
       const delta = event.deltaY * (
@@ -271,6 +268,11 @@ function CategorySelector({
       }
       gesture.direction = direction;
       gesture.lastEvent = now;
+
+      // Let a fresh gesture leave the carousel at either end of the list.
+      const atEdge = direction < 0 ? activeIndex === 0 : activeIndex === featureCategories.length - 1;
+      if (atEdge && !gesture.consumed && now >= gesture.lockedUntil) return;
+      if (event.cancelable) event.preventDefault();
 
       if (now < gesture.lockedUntil || gesture.consumed) {
         gesture.delta = 0;
@@ -299,7 +301,7 @@ function CategorySelector({
       selector.removeEventListener("wheel", handleWheel);
       selector.removeEventListener("pointerleave", resetWheelDelta);
     };
-  }, [onSelect, captureCardPositions]);
+  }, [activeIndex, onSelect, captureCardPositions]);
 
   return (
     <div

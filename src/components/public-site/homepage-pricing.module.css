@@ -1,0 +1,160 @@
+.grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.plan {
+  --ink: #0b294d;
+  --muted: #485e78;
+  --blue: #0054a4;
+  --tint: #eaf3ff;
+  --line: #d9e5f2;
+  --space: clamp(.875rem, 2.2svh, 1.5rem);
+  display: grid;
+  min-width: 0;
+  padding: var(--space) clamp(1rem, 1.65vw, 1.625rem);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+  color: var(--ink);
+  background: white;
+  box-shadow: 0 10px 28px #0b294d0b;
+}
+
+.plan[data-highlighted="true"] {
+  --ink: white;
+  --muted: #d5e6fb;
+  --blue: #fff;
+  --tint: #ffffff21;
+  --line: #ffffff38;
+  background: linear-gradient(145deg, #104d91, #08264b);
+  border-color: #0d4079;
+  box-shadow: 0 14px 32px #06356522;
+}
+
+.plan h3, .price, .saving, .plan li, .plan a {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+}
+
+.plan h3 {
+  font-size: 1.2rem;
+  letter-spacing: -.025em;
+  font-weight: 700;
+}
+
+.plan h3 svg {
+  box-sizing: content-box;
+  padding: .55rem;
+  background: var(--tint);
+  color: var(--blue);
+  border-radius: .75rem;
+}
+
+.description, .billing {
+  font-size: .875rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.description {
+  margin-top: .625rem;
+}
+
+.price {
+  margin-top: var(--space);
+  flex-wrap: wrap;
+  gap: .4rem;
+  font-size: .875rem;
+  color: var(--muted);
+}
+
+.price strong {
+  color: var(--ink);
+  font-size: clamp(1.875rem, 2.6vw, 2.625rem);
+  letter-spacing: -.05em;
+  line-height: 1.1;
+}
+
+.saving {
+  margin-left: auto;
+  gap: .5rem;
+  white-space: nowrap;
+}
+
+.saving b {
+  font-size: .8rem;
+  color: #056346;
+  background: #d1fae5;
+  border-radius: 2rem;
+  padding: .2rem .55rem;
+}
+
+.billing {
+  margin-top: .4rem;
+}
+
+.billing b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.plan ul {
+  display: grid;
+  align-content: start;
+  gap: .6rem;
+  margin-block: var(--space);
+  padding-top: var(--space);
+  border-top: 1px solid var(--line);
+}
+
+.plan li {
+  align-items: start;
+  font-size: .875rem;
+  line-height: 1.4;
+}
+
+.plan li svg {
+  flex: none;
+  margin-top: .1rem;
+  color: var(--blue);
+  stroke-width: 2.5;
+}
+
+.plan a {
+  justify-content: center;
+  min-height: 2.75rem;
+  border-radius: .625rem;
+  background: var(--tint);
+  color: var(--blue);
+  font-size: .9rem;
+  font-weight: 600;
+}
+
+.plan[data-highlighted="true"] a {
+  background: white;
+  color: #074783;
+}
+
+.plan a:is(:hover, :focus-visible) {
+  background: #0061bf;
+  color: white;
+}
+
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 0;
+  }
+
+  .plan {
+    grid-row: span 6;
+    grid-template-rows: subgrid;
+  }
+}
+
+@media (max-height: 760px), (max-width: 75rem) {
+  .plan { --space: .875rem; }
+  .description, .billing, .plan li { font-size: .8125rem; }
+  .plan ul { gap: .45rem; }
+}

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
+  ArrowRight,
   Building2,
+  ChevronDown,
   CheckCircle2,
   FileText,
   PackageCheck,
@@ -13,11 +15,11 @@ import {
 } from "lucide-react";
 
 import {
-  CustomPricingOfferSection,
+  HomepageBusinessOffers,
   getStructuredPricingOffers,
-  MultiEnterprisePricingSection,
-  PricingOffers,
+  PricingComparison,
 } from "@/components/public-site/pricing-offers";
+import { HomepageNavigation } from "@/components/public-site/homepage-navigation";
 import { Button } from "@/components/ui/button";
 import { publicSiteConfig } from "@/lib/public-site-config";
 import { absoluteUrl, buildPageMetadata } from "@/lib/seo";
@@ -27,11 +29,11 @@ const PATH = "/pricing";
 
 /*
  * Held in constants so the WebPage node below and the page metadata cannot
- * state different things. The emitted metadata values are unchanged.
+ * state different things.
  */
 const PAGE_TITLE = "Tarifs du logiciel de facturation en Tunisie";
 const PAGE_DESCRIPTION =
-  "Les tarifs de Facturance Plus : Local uniquement, Version web ou Local + serveur, remise à partir de trois entreprises, et trois jours d’essai gratuit.";
+  "Comparez les tarifs de Facturance Plus pour les applications Desktop, Online et Desktop et Online. Essai gratuit de trois jours et remise dès trois entreprises.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -133,7 +135,7 @@ const faqs = [
   {
     question: "L’essai gratuit fonctionne-t-il avec la synchronisation serveur ?",
     answer:
-      "Non. L’essai gratuit fonctionne uniquement avec la base de données locale ; le mode Local + serveur n’est pas disponible pendant l’essai.",
+      "Non. Pendant l’essai, vos données restent sur votre ordinateur et la synchronisation avec le serveur est désactivée.",
   },
   {
     question: "Sur quelles versions de Windows Facturance Plus fonctionne-t-il ?",
@@ -148,126 +150,73 @@ const faqs = [
 
 export default function PricingPage() {
   return (
-    <div className="w-full">
+    <div className="homepage-sections">
       <PricingStructuredData />
-      <section className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 lg:px-10 lg:py-16">
-        <header className="max-w-3xl">
-          <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
-            TARIFS
+      <HomepageNavigation pricing />
+      <PricingComparison standalone />
+      <HomepageBusinessOffers />
+
+      <section id="inclus" aria-labelledby="included-title" className="flex min-h-[calc(100svh-var(--home-header))] items-center bg-white px-5 py-10 lg:px-16">
+        <div className="mx-auto w-full max-w-6xl text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Fonctionnalités</p>
+          <h2 id="included-title" className="mt-3 text-2xl font-bold tracking-tight text-[#0b294d] sm:text-3xl">
+            Ce que vous pouvez faire avec Facturance Plus
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl leading-7 text-muted-foreground">
+            Les trois formules couvrent la gestion quotidienne de votre entreprise.
+            Le stockage et la synchronisation dépendent du mode choisi.
           </p>
-          <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#0b294d] sm:text-4xl lg:text-5xl">
-            Choisissez votre mode de fonctionnement
-          </h1>
-          <p className="mt-5 text-base leading-8 text-muted-foreground sm:text-lg">
-            Local uniquement, Version web ou Local + serveur. Choisissez ensuite
-            votre mode de paiement. L’essai gratuit dure trois jours.
-          </p>
-
-          <div className="mt-7 flex flex-wrap items-center gap-3">
-            <Button asChild className="h-11 px-6">
-              <a href={CLIENT_SIGNUP_URL}>Démarrer l’essai gratuit</a>
-            </Button>
-            <Button asChild variant="outline" className="h-11 px-6">
-              <Link href="/features">Découvrir les fonctionnalités</Link>
-            </Button>
-          </div>
-        </header>
-
-        <div className="mt-12">
-          <PricingOffers />
-        </div>
-      </section>
-
-      <MultiEnterprisePricingSection />
-
-      <CustomPricingOfferSection />
-
-      <div className="mx-auto w-full max-w-6xl px-5 pb-12 sm:px-8 lg:px-10 lg:pb-16">
-        <section>
-          <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-              INCLUS DANS L’APPLICATION
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0b294d] sm:text-3xl">
-              Toutes les fonctionnalités, quel que soit le mode
-            </h2>
-            <p className="mt-3 text-base leading-7 text-muted-foreground">
-              Le mode choisi détermine où vos données sont enregistrées, pas ce
-              que vous pouvez faire.
-            </p>
-          </div>
-
-          <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="my-8 grid gap-3 text-left sm:grid-cols-2 lg:grid-cols-4">
             {includedFeatures.map(({ label, icon: Icon }) => (
-              <li
-                key={label}
-                className="flex items-center gap-3 rounded-xl border border-blue-100/80 bg-white p-4"
-              >
-                <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-primary/10 text-primary">
-                  <Icon className="size-[18px]" aria-hidden="true" />
+              <li key={label} className="flex items-center gap-3 rounded-xl border border-blue-100 bg-slate-50 p-4 lg:flex-col lg:items-start lg:p-5">
+                <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-blue-100 text-primary">
+                  <Icon className="size-5" aria-hidden="true" />
                 </span>
-                <span className="min-w-0 text-sm font-semibold leading-5 text-[#0b294d]">
-                  {label}
-                </span>
+                <span className="text-sm font-semibold leading-5 text-[#0b294d]">{label}</span>
               </li>
             ))}
           </ul>
-        </section>
+          <div className="flex flex-wrap items-center justify-center gap-5 text-sm">
+            <Button asChild className="h-11 px-5">
+              <Link href="/features">Découvrir les fonctionnalités <ArrowRight aria-hidden="true" /></Link>
+            </Button>
+            <Link href="/logiciel-facturation-tunisie" className="font-semibold text-primary hover:underline">
+              Logiciel de facturation en Tunisie
+            </Link>
+          </div>
+        </div>
+      </section>
 
-        <p className="mt-6 max-w-3xl text-base leading-7 text-muted-foreground">
-          Pour le détail de ce que couvre l’application, voyez la page{" "}
-          <Link
-            href="/logiciel-facturation-tunisie"
-            className="font-semibold text-primary hover:underline"
-          >
-            logiciel de facturation en Tunisie
-          </Link>
-          .
-        </p>
-
-        <section className="mt-14">
-          <div className="max-w-2xl">
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">
-              QUESTIONS FRÉQUENTES
-            </p>
-            <h2 className="mt-2 text-2xl font-bold tracking-tight text-[#0b294d] sm:text-3xl">
+      <section id="questions" aria-labelledby="questions-title" className="flex min-h-[calc(100svh-var(--home-header))] items-center bg-slate-50 px-5 py-10 lg:px-16">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-8 lg:grid-cols-[1.6fr_1fr] lg:gap-12">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-primary">Questions fréquentes</p>
+            <h2 id="questions-title" className="mb-6 mt-3 text-2xl font-bold tracking-tight text-[#0b294d] sm:text-3xl">
               Avant de commencer
             </h2>
+            <div className="divide-y divide-blue-100 rounded-xl border border-blue-100 bg-white px-5">
+              {faqs.map((faq) => (
+                <details key={faq.question} name="pricing-faq" className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-semibold text-[#0b294d] hover:text-primary">
+                    {faq.question}
+                    <ChevronDown aria-hidden="true" className="size-4 shrink-0 text-primary motion-safe:transition-transform group-open:rotate-180" />
+                  </summary>
+                  <p className="pb-4 text-sm leading-6 text-muted-foreground">{faq.answer}</p>
+                </details>
+              ))}
+            </div>
           </div>
-
-          <dl className="mt-6 grid gap-4 lg:grid-cols-2">
-            {faqs.map((faq) => (
-              <div
-                key={faq.question}
-                className="rounded-xl border border-blue-100/80 bg-white p-5"
-              >
-                <dt className="text-base font-bold text-[#0b294d]">
-                  {faq.question}
-                </dt>
-                <dd className="mt-2 text-sm leading-6 text-muted-foreground">
-                  {faq.answer}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </section>
-
-        <section className="mt-14 overflow-hidden rounded-2xl bg-[#0b294d] px-6 py-10 text-center sm:px-10">
-          <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-            Prêt à essayer Facturance Plus ?
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-base leading-7 text-blue-100">
-            Créez votre compte et découvrez l’application pendant trois jours,
-            sans engagement.
-          </p>
-          <Button
-            asChild
-            className="mt-7 h-11 bg-white px-6 text-[#0b294d] hover:bg-blue-50"
-          >
-            <a href={CLIENT_SIGNUP_URL}>Démarrer l’essai gratuit</a>
-          </Button>
-        </section>
-      </div>
+          <div className="rounded-2xl bg-linear-to-br from-[#104d91] to-[#08264b] p-7 text-white shadow-lg sm:p-9">
+            <h2 className="text-2xl font-bold tracking-tight">Essayez Facturance Plus gratuitement pendant 3 jours</h2>
+            <p className="mt-4 text-sm leading-6 text-blue-100">
+              Créez votre compte et installez l’application sur Windows pour gérer jusqu’à trois entreprises en local, sans engagement.
+            </p>
+            <Button asChild className="mt-6 h-11 w-full bg-white text-[#0b294d] hover:bg-blue-50">
+              <a href={CLIENT_SIGNUP_URL}>Démarrer l’essai gratuit <ArrowRight aria-hidden="true" /></a>
+            </Button>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

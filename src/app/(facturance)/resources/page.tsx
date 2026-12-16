@@ -21,6 +21,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 
+import { CategoryPage } from "@/components/public-site/category-page";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   getSupportEmail,
@@ -47,6 +48,9 @@ type ResourceLink = {
 };
 
 type ResourceGroup = {
+  id: string;
+  icon: LucideIcon;
+  accentClassName: string;
   title: string;
   description: string;
   links: ResourceLink[];
@@ -63,6 +67,9 @@ function buildGroups(): ResourceGroup[] {
 
   return [
     {
+      id: "aide",
+      icon: CircleHelp,
+      accentClassName: "bg-blue-50 text-blue-700",
       title: "Aide et accompagnement",
       description:
         "Les canaux par lesquels joindre l’équipe Facturance Plus.",
@@ -106,6 +113,9 @@ function buildGroups(): ResourceGroup[] {
       ],
     },
     {
+      id: "comparatifs",
+      icon: BookOpen,
+      accentClassName: "bg-violet-50 text-violet-700",
       title: "Guides et comparatifs",
       description:
         "Les pages qui expliquent ce que couvre Facturance Plus, et comment il se situe.",
@@ -137,6 +147,9 @@ function buildGroups(): ResourceGroup[] {
       ],
     },
     {
+      id: "facturation",
+      icon: ReceiptText,
+      accentClassName: "bg-emerald-50 text-emerald-700",
       title: "Guides de facturation",
       description:
         "Ce qu’il faut savoir pour émettre des documents corrects, et les corriger quand il le faut.",
@@ -172,6 +185,9 @@ function buildGroups(): ResourceGroup[] {
       ],
     },
     {
+      id: "facturation-electronique",
+      icon: FileSignature,
+      accentClassName: "bg-sky-50 text-sky-700",
       title: "Facturation électronique",
       description:
         "Les étapes réelles du dispositif, et ce qu’il faut préparer en amont.",
@@ -193,6 +209,9 @@ function buildGroups(): ResourceGroup[] {
       ],
     },
     {
+      id: "gestion",
+      icon: Boxes,
+      accentClassName: "bg-amber-50 text-amber-700",
       title: "Gestion, stock et choix d’outil",
       description:
         "Organiser l’activité au-delà de l’émission des documents.",
@@ -235,6 +254,9 @@ function buildGroups(): ResourceGroup[] {
       ],
     },
     {
+      id: "produit",
+      icon: Newspaper,
+      accentClassName: "bg-indigo-50 text-indigo-700",
       title: "Produit et actualités",
       description: "Suivre ce que devient Facturance Plus.",
       links: [
@@ -255,6 +277,9 @@ function buildGroups(): ResourceGroup[] {
       ],
     },
     {
+      id: "documents-legaux",
+      icon: Scale,
+      accentClassName: "bg-slate-50 text-slate-700",
       title: "Documents légaux",
       description:
         "Les conditions et les informations que Facturance Plus publie.",
@@ -347,44 +372,26 @@ export default function ResourcesPage() {
   const groups = buildGroups();
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 lg:px-10 lg:py-16">
-      <header className="max-w-3xl">
-        <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">
-          RESSOURCES UTILES
-        </p>
-        <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#0b294d] sm:text-4xl lg:text-5xl">
-          Tout ce dont vous avez besoin, au même endroit.
-        </h1>
-        <p className="mt-5 text-base leading-8 text-muted-foreground sm:text-lg">
-          Les guides pratiques, les pages produit, l’aide et les documents
-          légaux de Facturance Plus. Le{" "}
-          <Link href="/blog" className="font-semibold text-primary hover:underline">
-            blog
-          </Link>{" "}
-          réunit l’ensemble des articles.
-        </p>
-      </header>
-
-      <div className="mt-12 space-y-12">
-        {groups.map((group) => (
-          <section key={group.title}>
-            <div className="max-w-2xl">
-              <h2 className="text-2xl font-bold tracking-tight text-[#0b294d] sm:text-3xl">
-                {group.title}
-              </h2>
-              <p className="mt-3 text-base leading-7 text-muted-foreground">
-                {group.description}
-              </p>
-            </div>
-
-            <div className="mt-6 grid items-stretch gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {group.links.map((link) => (
-                <ResourceCard key={link.label} {...link} />
-              ))}
-            </div>
-          </section>
-        ))}
-      </div>
-    </div>
+    <CategoryPage
+      label="Ressources utiles"
+      title="Guides, aide et documents pratiques"
+      intro={
+        <>
+          Choisissez une catégorie ou retrouvez tous nos articles sur le{" "}
+          <Link href="/blog" className="font-semibold text-primary hover:underline">blog</Link>.
+        </>
+      }
+      groups={groups.map(group => ({
+        ...group,
+        cards: (
+          <div className={"mx-auto my-6 grid gap-4 sm:grid-cols-2 " +
+            (group.links.length === 2 || group.links.length === 4 ? "max-w-4xl" : "lg:grid-cols-3")}>
+            {group.links.map(link => (
+              <ResourceCard key={link.label} {...link} />
+            ))}
+          </div>
+        ),
+      }))}
+    />
   );
 }
