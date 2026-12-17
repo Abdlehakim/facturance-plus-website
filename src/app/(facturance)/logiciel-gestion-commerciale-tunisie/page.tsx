@@ -25,7 +25,7 @@ const PATH = "/logiciel-gestion-commerciale-tunisie";
 export const metadata: Metadata = buildPageMetadata({
   title: "Logiciel de gestion commerciale en Tunisie",
   description:
-    "Centralisez factures, devis, clients, fournisseurs, articles, stocks et paiements avec Facturance Plus, logiciel de gestion commerciale pour les entreprises en Tunisie.",
+    "Du devis à l’encaissement, suivez vos ventes avec Facturance Plus. Retrouvez vos clients, fournisseurs, stocks et paiements dans le même espace.",
   path: PATH,
 });
 
@@ -93,7 +93,7 @@ const centralisationAreas: {
     title: "Suivez les paiements clients et fournisseurs",
     icon: Wallet,
     paragraphs: [
-      "Émettre une facture n’est pas encaisser. L’écart entre les deux est ce qui met une entreprise rentable en difficulté, et il ne se voit que si les règlements sont rattachés aux documents qu’ils soldent.",
+      "Pour une facture de 1 200 DT, un client verse 500 DT puis 300 DT. En rattachant ces deux règlements à la facture, vous retrouvez les 800 DT encaissés et les 400 DT à réclamer lors de la prochaine relance.",
       "Facturance Plus suit les paiements clients et les paiements fournisseurs, y compris partiels, avec une vue trésorerie et le suivi des charges. Vous savez ce qui est encaissé, ce qui reste dû et ce qui doit sortir.",
     ],
     points: [
@@ -344,7 +344,7 @@ export default function LogicielGestionCommercialeTunisiePage() {
 
             <h2
               id={`${id}-title`}
-              className="mt-4 text-2xl font-bold tracking-tight text-[#0b294d] sm:text-3xl"
+              className="mt-4 scroll-mt-24 text-2xl font-bold tracking-tight text-[#0b294d] sm:text-3xl"
             >
               {title}
             </h2>
@@ -365,6 +365,14 @@ export default function LogicielGestionCommercialeTunisiePage() {
                 </li>
               ))}
             </ul>
+            {id === "articles" && (
+              <Link
+                href="/logiciel-gestion-stock-tunisie#seuils-title"
+                className="mt-4 inline-block font-semibold text-primary hover:underline"
+              >
+                Calculer un seuil de stock et activer les alertes
+              </Link>
+            )}
           </section>
         ),
       )}

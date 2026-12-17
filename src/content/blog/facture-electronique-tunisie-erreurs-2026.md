@@ -1,6 +1,7 @@
 ---
 title: "Facture électronique en Tunisie : 10 erreurs à éviter en 2026"
 slug: "facture-electronique-tunisie-erreurs-2026"
+image: "cloudinary"
 description: "Découvrez 10 erreurs fréquentes à éviter pour préparer votre entreprise à la facturation électronique en Tunisie en 2026, de la qualité des données à l’organisation interne."
 category: "Facturation électronique"
 publishedAt: "2026-09-30"
@@ -149,4 +150,4 @@ Si vous ne deviez traiter que trois points cette année, ce seraient les erreurs
 
 Une entreprise qui a fait ce travail abordera n’importe quelle évolution sans urgence. Et en attendant, elle facturera mieux.
 
-Vous pouvez [découvrir les fonctionnalités de Facturance Plus](/features) ou la page [logiciel de facturation en Tunisie](/logiciel-facturation-tunisie) pour voir comment ces éléments s’organisent en pratique, ou [écrire à l’équipe](/contact) si vous avez une question sur votre situation.
+Consultez les [étapes de facturation électronique prises en charge par Facturance Plus](/logiciel-facturation-tunisie#electronique-title) ou découvrez [les autres fonctionnalités](/features). Pour une question sur votre situation, vous pouvez [écrire à l’équipe](/contact).

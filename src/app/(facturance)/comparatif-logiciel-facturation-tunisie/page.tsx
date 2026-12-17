@@ -8,7 +8,7 @@ import { absoluteUrl, buildPageMetadata } from "@/lib/seo";
 import { CLIENT_SIGNUP_URL } from "@/lib/urls";
 
 import {
-  CHECKED_AT,
+  REVIEW_DATES,
   criteria,
   eInvoiceCriteria,
   products,
@@ -18,9 +18,9 @@ import {
 const PATH = "/comparatif-logiciel-facturation-tunisie";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Comparatif des logiciels de facturation en Tunisie 2026",
+  title: `${products.length} logiciels de facturation en Tunisie comparés en 2026`,
   description:
-    "Comparez les logiciels de facturation en Tunisie en 2026 : tarifs, Web, Windows, stock, paiements, multi-entreprises et facturation électronique, avec sources vérifiées.",
+    "Comparez Facturance Plus, Swiver, Clic2Up et les autres solutions selon leurs tarifs, le travail hors ligne, la gestion du stock et la facture électronique.",
   path: PATH,
 });
 
@@ -76,9 +76,7 @@ function StructuredData() {
    * Deliberately absent: no ItemList, no aggregateRating and no review score.
    * The comparison publishes per-criterion observations with sources, not
    * scores, and inventing a rating would misrepresent it. `dateModified` is
-   * also omitted: the only review date here is CHECKED_AT, a French display
-   * string rather than an ISO date, and deriving one would risk drifting from
-   * the date the page actually prints.
+   * also omitted because individual vendor profiles have different review dates.
    */
   const structuredData = {
     "@context": "https://schema.org",
@@ -117,7 +115,7 @@ function StructuredData() {
 
 export default function ComparatifLogicielFacturationTunisiePage() {
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 lg:px-10 lg:py-16">
+    <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 lg:px-10 lg:py-16 [&_h2]:scroll-mt-24">
       <StructuredData />
 
       <nav aria-label="Fil d’Ariane" className="text-sm text-muted-foreground">
@@ -141,20 +139,17 @@ export default function ComparatifLogicielFacturationTunisiePage() {
           COMPARATIF 2026
         </p>
         <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#0b294d] sm:text-4xl lg:text-5xl">
-          Comparatif des logiciels de facturation en Tunisie en 2026
+          Comparatif 2026 de {products.length} logiciels de facturation en Tunisie
         </h1>
         <p className="mt-5 text-base leading-8 text-muted-foreground sm:text-lg">
-          Plusieurs solutions de facturation et de gestion commerciale sont
-          disponibles en Tunisie, et elles ne couvrent pas le même périmètre :
-          certaines s’arrêtent à l’émission des documents, d’autres incluent le
-          stock, la caisse, la comptabilité ou la paie. Les tarifs vont de
-          quelques dinars par mois à plusieurs centaines par an, et ne se
-          comparent pas toujours sur la même base.
+          Pouvez-vous facturer sans connexion, suivre votre stock ou gérer
+          plusieurs entreprises avec un seul compte ? Comparez les tarifs et
+          les fonctionnalités de {new Intl.ListFormat("fr").format(products.map((product) => product.name))}.
         </p>
         <p className="mt-4 text-base leading-8 text-muted-foreground">
-          Ce comparatif réunit sept solutions selon les mêmes critères, à partir
-          des pages publiques de chaque éditeur. Il n’attribue ni note ni
-          classement : le bon logiciel dépend de ce que vous avez à gérer.
+          Nous avons appliqué les mêmes critères aux informations publiques de
+          chaque éditeur. Vous pouvez consulter les sources pour vérifier les
+          offres qui vous intéressent.
         </p>
       </header>
 
@@ -178,12 +173,20 @@ export default function ComparatifLogicielFacturationTunisiePage() {
           les points qui comptent pour vous auprès de chaque éditeur.
         </p>
         <p className="mt-3 text-sm leading-6 text-[#7a4a05]">
-          Informations vérifiées le {CHECKED_AT} à partir des pages publiques
-          des éditeurs. Les fonctionnalités et les tarifs peuvent évoluer :
-          vérifiez-les sur le site de chaque éditeur avant de prendre une
-          décision.
+          {REVIEW_DATES} Les offres évoluent. Vérifiez les conditions sur le
+          site de chaque éditeur avant de vous engager.
         </p>
       </aside>
+
+      <nav
+        aria-label="Accès rapide au comparatif"
+        className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-y border-blue-100 py-4 text-sm font-semibold text-primary [&_a:hover]:underline"
+      >
+        <a href="#tableau-title">Tarifs et fonctionnalités</a>
+        <a href="#electronique-title">Facturation électronique</a>
+        <a href="#besoin-title">Choisir selon votre activité</a>
+        <a href="#sources-title">Sources</a>
+      </nav>
 
       <section className="mt-14" aria-labelledby="methode-title">
         <h2
@@ -313,13 +316,13 @@ export default function ComparatifLogicielFacturationTunisiePage() {
         </h2>
         <ul className="mt-5 grid max-w-3xl gap-2 pl-5 marker:text-primary [&>li]:list-disc">
           <li className="leading-7 text-muted-foreground">
-            La quasi-totalité des solutions comparées sont des applications Web.
-            Une seule propose aussi une application Windows utilisable hors
-            ligne.
+            Les sept solutions proposent un accès Web. Parmi les éditeurs
+            consultés, seul Facturance Plus décrit une application Windows
+            utilisable hors ligne.
           </li>
           <li className="leading-7 text-muted-foreground">
-            Le périmètre varie fortement : de l’émission de documents seule
-            jusqu’à l’ERP complet avec paie et CRM.
+            Si vous gérez aussi la paie, vérifiez qui peut préparer les
+            bulletins et si votre comptable dispose d’un accès dédié.
           </li>
           <li className="leading-7 text-muted-foreground">
             La facturation électronique est le critère où les écarts sont les
@@ -331,8 +334,8 @@ export default function ComparatifLogicielFacturationTunisiePage() {
             mensuels, d’autres annuels, certains HT et d’autres TTC.
           </li>
           <li className="leading-7 text-muted-foreground">
-            La gestion de stock et le multi-dépôt séparent nettement les
-            solutions de facturation des solutions de gestion commerciale.
+            Les sept éditeurs annoncent une gestion de stock. Si vous avez
+            plusieurs magasins, vérifiez la gestion des transferts entre dépôts.
           </li>
         </ul>
       </section>
@@ -352,8 +355,8 @@ export default function ComparatifLogicielFacturationTunisiePage() {
         <div className="mt-6 overflow-x-auto rounded-2xl border border-blue-100/80 bg-white">
           <table className="w-full min-w-[56rem] border-collapse text-left">
             <caption className="sr-only">
-              Comparatif des logiciels de facturation disponibles en Tunisie,
-              informations vérifiées le {CHECKED_AT}
+              Comparatif des logiciels de facturation disponibles en Tunisie.
+              {REVIEW_DATES}
             </caption>
             <thead>
               <tr className="border-b border-blue-100/80">
@@ -369,7 +372,9 @@ export default function ComparatifLogicielFacturationTunisiePage() {
                     scope="col"
                     className="px-4 py-4 text-sm font-bold text-[#0b294d]"
                   >
-                    {product.name}
+                    <a href={`#fiche-${product.id}`} className="text-primary underline underline-offset-4">
+                      {product.name}
+                    </a>
                     {product.isPublisher ? (
                       <span className="mt-1 block text-[0.6875rem] font-medium uppercase tracking-wide text-primary">
                         Notre solution
@@ -435,9 +440,8 @@ export default function ComparatifLogicielFacturationTunisiePage() {
         </div>
 
         <p className="mt-4 text-sm leading-6 text-muted-foreground">
-          Tarifs et fonctionnalités relevés le {CHECKED_AT}. La facturation
-          électronique fait l’objet du tableau détaillé ci-dessous, parce
-          qu’elle recouvre quatre étapes distinctes.
+          Sélectionnez le nom d’un logiciel dans le tableau pour consulter
+          sa fiche et ses limites. Le tableau suivant détaille la facturation électronique.
         </p>
       </section>
 
@@ -487,7 +491,7 @@ export default function ComparatifLogicielFacturationTunisiePage() {
           <table className="w-full min-w-[56rem] border-collapse text-left">
             <caption className="sr-only">
               Étapes de la facturation électronique couvertes par chaque
-              solution, informations vérifiées le {CHECKED_AT}
+              solution. {REVIEW_DATES}
             </caption>
             <thead>
               <tr className="border-b border-blue-100/80">
@@ -597,7 +601,8 @@ export default function ComparatifLogicielFacturationTunisiePage() {
           {products.map((product) => (
             <article
               key={product.id}
-              className="rounded-2xl border border-blue-100/80 bg-white p-6 sm:p-7"
+              id={`fiche-${product.id}`}
+              className="scroll-mt-24 rounded-2xl border border-blue-100/80 bg-white p-6 sm:p-7"
             >
               <div className="flex flex-wrap items-baseline gap-3">
                 <h3 className="text-xl font-bold tracking-tight text-[#0b294d]">
@@ -697,12 +702,13 @@ export default function ComparatifLogicielFacturationTunisiePage() {
           id="besoin-title"
           className="text-2xl font-bold tracking-tight text-[#0b294d] sm:text-3xl"
         >
-          Quel logiciel choisir selon votre besoin ?
+          Quel est le meilleur logiciel de facturation en Tunisie pour votre activité ?
         </h2>
         <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground">
-          Les regroupements ci-dessous reprennent uniquement les capacités
-          vérifiées plus haut. Ce ne sont pas des recommandations classées :
-          plusieurs solutions peuvent convenir au même besoin.
+          Pour un commerce, testez une livraison puis un retour en stock.
+          Si vous vendez des services, essayez de convertir un devis en facture
+          et d’enregistrer un paiement partiel. Comparez ensuite le coût des
+          offres qui couvrent votre volume mensuel de documents.
         </p>
 
         <div className="mt-6 grid gap-5 lg:grid-cols-2">
@@ -721,7 +727,7 @@ export default function ComparatifLogicielFacturationTunisiePage() {
             },
             {
               title: "Vous gérez du stock",
-              body: "Facturance Plus, Swiver, Hesabi, Iberis, Finco et Swifto annoncent une gestion d’articles et de stock. Le multi-dépôt est explicitement mentionné par Facturance Plus, Swiver, Finco et Swifto. Clic2Up ne mentionne pas de gestion de stock.",
+              body: "Facturance Plus, Swiver, Finco et Swifto mentionnent explicitement le multi-dépôt. Clic2Up détaille les inventaires, les seuils de réapprovisionnement et le calcul de la marge par article.",
             },
             {
               title: "Vous gérez plusieurs entreprises",
@@ -729,7 +735,7 @@ export default function ComparatifLogicielFacturationTunisiePage() {
             },
             {
               title: "Vous cherchez une solution avec comptabilité ou paie",
-              body: "Hesabi annonce comptabilité et paie, et Swifto annonce paie et RH. Facturance Plus ne propose ni comptabilité ni paie : ces besoins supposent une autre solution ou un outil complémentaire.",
+              body: "Hesabi et Clic2Up annoncent la comptabilité et la paie. Chez Clic2Up, le comptable tient les comptes dans son espace cabinet. Swifto propose la paie et la gestion RH. Avec Facturance Plus, prévoyez un outil complémentaire pour ces tâches.",
             },
             {
               title: "Vous avez besoin d’une caisse (POS)",
@@ -772,7 +778,7 @@ export default function ComparatifLogicielFacturationTunisiePage() {
               question:
                 "Existe-t-il des logiciels de facturation gratuits en Tunisie ?",
               answer:
-                "Iberis publie une offre gratuite permanente mais plafonnée en volume, et Finco une offre Découverte limitée en nombre de factures. Les autres solutions comparées proposent des essais de 14 à 15 jours, ou un premier mois offert.",
+                "Iberis propose une offre gratuite plafonnée et Finco limite son offre Découverte à 20 factures par mois. Clic2Up annonce un accès gratuit jusqu’au 31 décembre 2026. Facturance Plus propose trois jours d’essai.",
             },
             {
               question:
@@ -795,7 +801,7 @@ export default function ComparatifLogicielFacturationTunisiePage() {
             {
               question: "Quel logiciel choisir pour gérer le stock ?",
               answer:
-                "Six des sept solutions comparées annoncent une gestion de stock. Si vous stockez à plusieurs endroits, regardez spécifiquement le multi-dépôt, qui n’est pas publié par tous les éditeurs.",
+                "Les sept solutions annoncent une gestion de stock. Pour plusieurs points de vente, testez un transfert entre dépôts et vérifiez que les quantités disponibles se mettent à jour dans chaque magasin.",
             },
             {
               question: "Faut-il choisir une version Web ou Windows ?",
@@ -815,7 +821,7 @@ export default function ComparatifLogicielFacturationTunisiePage() {
             {
               question:
                 "Comment les informations de ce comparatif ont-elles été vérifiées ?",
-              answer: `Chaque information provient des pages publiques de l’éditeur concerné, consultées le ${CHECKED_AT} et listées en bas de page. Lorsqu’une information n’y figurait pas, la mention « Non communiqué » est utilisée plutôt qu’une supposition.`,
+              answer: "Les sources de chaque éditeur figurent en bas de page. La mention « Non communiqué » indique que les pages consultées ne permettent pas de confirmer la fonctionnalité.",
             },
           ].map((faq) => (
             <div
@@ -841,7 +847,7 @@ export default function ComparatifLogicielFacturationTunisiePage() {
           Sources et date de vérification
         </h2>
         <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground">
-          Pages consultées le {CHECKED_AT}. Les liens ci-dessous renvoient vers
+          {REVIEW_DATES} Les liens ci-dessous renvoient vers
           les sites des éditeurs, qui restent la référence en cas d’écart avec
           ce tableau.
         </p>

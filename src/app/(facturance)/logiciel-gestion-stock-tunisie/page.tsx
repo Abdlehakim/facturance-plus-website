@@ -26,7 +26,7 @@ const PATH = "/logiciel-gestion-stock-tunisie";
 export const metadata: Metadata = buildPageMetadata({
   title: "Logiciel de gestion de stock en Tunisie",
   description:
-    "Gérez articles, stocks, dépôts, seuils et alertes avec Facturance Plus, logiciel de gestion de stock relié à vos documents commerciaux pour les entreprises en Tunisie.",
+    "Suivez vos stocks par dépôt avec Facturance Plus. Définissez les seuils minimum et maximum de chaque article et activez les alertes pour anticiper les ruptures.",
   path: PATH,
 });
 
@@ -340,7 +340,7 @@ export default function LogicielGestionStockTunisiePage() {
         </span>
         <h2
           id="seuils-title"
-          className="mt-4 text-2xl font-bold tracking-tight text-[#0b294d] sm:text-3xl"
+          className="mt-4 scroll-mt-24 text-2xl font-bold tracking-tight text-[#0b294d] sm:text-3xl"
         >
           Définissez des seuils et alertes de stock
         </h2>
@@ -353,10 +353,11 @@ export default function LogicielGestionStockTunisiePage() {
           personne ne tient à jour.
         </p>
         <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground">
-          Le seuil minimum n’a rien de théorique : il correspond à ce que vous
-          vendez pendant le délai que met votre fournisseur à livrer, augmenté
-          d’une marge de sécurité. Il mérite d’être relu une ou deux fois par an,
-          ou dès qu’un délai fournisseur change durablement.
+          Par exemple, une imprimerie utilise 8 ramettes par jour et reçoit
+          ses commandes en 3 jours. Elle prévoit donc 24 ramettes pour couvrir
+          ce délai. Avec 6 ramettes de sécurité, elle fixe son seuil minimum à{" "}
+          <strong>30 ramettes</strong>. Si la livraison passe à 5 jours, le
+          seuil passe à 46 ramettes pour garder la même réserve.
         </p>
       </section>
 
@@ -478,8 +479,9 @@ export default function LogicielGestionStockTunisiePage() {
           Le <strong className="font-semibold text-[#0b294d]">stock
           minimum</strong> est une décision : le niveau en dessous duquel vous
           voulez être prévenu. Il ne décrit rien de la réalité, il définit le
-          moment où réapprovisionner. C’est pour cela qu’il se calcule à partir
-          d’un délai fournisseur, pas d’une moyenne de ventes.
+          moment où réapprovisionner. Pour le calculer, multipliez la consommation
+          moyenne par jour par le délai de livraison en jours, puis ajoutez
+          votre stock de sécurité.
         </p>
         <p className="mt-4 max-w-3xl text-base leading-7 text-muted-foreground">
           Confondre les deux conduit à l’erreur classique : fixer le seuil au

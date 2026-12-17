@@ -1,28 +1,29 @@
 ---
-title: "Pourquoi les workflows desktop hors ligne comptent encore pour les équipes ERP"
+title: "Facturer hors ligne sans créer de doublons"
 slug: "why-offline-desktop-workflows-still-matter-for-erp-teams"
-description: "Le SaaS moderne est puissant, mais certaines équipes ont encore besoin d'une continuité desktop fiable lorsque l'accès Internet est instable."
+image: "cloudinary"
+description: "Internet est coupé au comptoir ? Préparez le travail hors ligne, conservez les références des ventes et contrôlez les règlements à la reconnexion."
 category: "Ingénierie"
 publishedAt: "2026-06-12"
 author: "Ingénierie Facturance"
-readTime: "5 min de lecture"
+updatedAt: "2026-12-17"
+readTime: "1 min de lecture"
 ---
 
-Le logiciel cloud est la bonne source de vérité pour les ERP modernes, mais tous les workflows métier ne peuvent pas s'arrêter lorsqu'une connexion tombe. Comptoirs de vente, entrepôts, comptables et équipes terrain doivent souvent continuer à travailler pendant les interruptions réseau.
+À 10 h, la connexion tombe dans un magasin à Nabeul. Le vendeur enregistre une vente de 180 DT sur son ordinateur. Au bureau, sa collègue ne la voit pas encore dans le navigateur. Si elle la saisit à son tour, l’équipe risque de compter deux fois la même vente.
 
-## Le mode hors ligne est une fonctionnalité produit, pas un secours
+## Avant la coupure, identifier ce qui fonctionne localement
 
-Une expérience desktop sérieuse doit rendre le comportement hors ligne compréhensible. Les utilisateurs doivent savoir ce qui est enregistré localement, ce qui attend la synchronisation et si un enregistrement a été accepté par la source de vérité cloud.
+Vérifiez sur un dossier de démonstration quelles opérations restent disponibles sans réseau. Pouvez-vous ouvrir une fiche client, retrouver un article, enregistrer un brouillon et imprimer un document ? Notez aussi les actions qui exigent une connexion.
 
-- Utiliser un cache SQLite local pour la continuité desktop.
-- Mettre les écritures en file localement avec des états de synchronisation clairs.
-- Réconcilier les changements avec la base cloud au retour de la connectivité.
-- Rendre les conflits visibles plutôt que d'écraser silencieusement les données métier.
+Un poste en mode local conserve ses données sur l’ordinateur. Le retour d’Internet ne les envoie pas automatiquement sur un serveur. Pour distinguer les deux usages, [comparez les modes local, web et synchronisé](/blog/logiciel-facturation-local-web-synchronise-tunisie).
 
-## Concevoir tôt le cycle de synchronisation
+## Pendant la coupure, garder une référence commune
 
-La synchronisation touche l'identité, les permissions, les horodatages, la validation, la gestion des conflits et la confiance utilisateur. La traiter comme un sujet d'architecture central évite que des cas limites fragiles se diffusent dans le produit.
+Confiez la saisie de chaque vente à une seule personne. Relevez l’entreprise active, la référence du document, le montant et le mode de règlement. Si un client réclame un second exemplaire, recherchez d’abord le document enregistré.
 
-> **Règle desktop**
->
-> Les workflows hors ligne doivent sembler intentionnels, traçables et réversibles. L'utilisateur doit toujours comprendre ce qui est synchronisé et ce qui nécessite encore de l'attention.
+## À la reconnexion, contrôler la vente et son règlement
+
+En mode synchronisé, attendez la fin de l’échange avant de comparer les deux écrans. Pour la vente de 180 DT, vérifiez la présence d’une seule facture et le montant effectivement encaissé. Un acompte de 60 DT laisse 120 DT à régler.
+
+En cas d’écart, conservez les références et le message affiché. Avant toute nouvelle saisie, suivez les étapes pour [comparer une facture sur ordinateur et sur le web](/blog/cloud-data-source-of-truth).

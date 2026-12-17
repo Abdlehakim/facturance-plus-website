@@ -1,6 +1,7 @@
 ---
 title: "Comment bien gérer plusieurs entreprises avec un seul logiciel ?"
 slug: "logiciel-gestion-multi-entreprise"
+image: "cloudinary"
 description: "Découvrez comment centraliser la gestion de plusieurs entreprises tout en séparant leurs clients, documents, stocks, utilisateurs et données."
 category: "Gestion commerciale"
 publishedAt: "2026-09-30"
@@ -78,7 +79,7 @@ C’est un critère à examiner concrètement lors du choix d’une solution, en
 - Sait-on qui a créé ou modifié un document, et quand ?
 - Que se passe-t-il quand une personne quitte l’entreprise ?
 
-N’achetez pas sur la base d’une réponse générale. Demandez une démonstration sur votre propre cas, avec deux entités et deux utilisateurs.
+Demandez une démonstration avec deux entités et deux utilisateurs. Pour préparer ce rendez-vous, reprenez notre [exemple de droits d’accès pour un remplacement temporaire](/blog/building-permission-first-saas-products).
 
 ## Un stock par entreprise
 
@@ -87,6 +88,8 @@ Mélanger les stocks de deux sociétés est une erreur aux conséquences durable
 Un stock commun à plusieurs entités produit des situations inextricables : on ne sait plus quelle société a payé quoi, les inventaires ne correspondent à aucune réalité comptable, et un transfert entre entités devient impossible à retracer.
 
 La règle est simple : chaque entreprise tient son propre stock, ses propres articles et ses propres dépôts. Nos [sept bonnes pratiques de gestion de stock](/blog/gestion-stock-bonnes-pratiques) s’appliquent ensuite à chaque entité séparément.
+
+Pour vérifier la répartition des sorties, essayez ce [cas pratique avec deux sociétés qui livrent le même client](/blog/designing-finance-systems-for-multi-company-operations).
 
 ## Basculer d’une entreprise à l’autre
 
@@ -106,7 +109,7 @@ Un système unique ramène cela à une seule procédure. C’est aussi ce qui pe
 
 ## Comment Facturance Plus gère le multi-entreprise
 
-Facturance Plus permet de rattacher plusieurs entreprises à un même compte client et de basculer de l’une à l’autre depuis la même application.
+Avec le [logiciel de facturation Facturance Plus](/logiciel-facturation-tunisie), vous pouvez rattacher plusieurs entreprises à un même compte client et passer de l’une à l’autre sans changer d’application.
 
 La séparation est structurelle : chaque entreprise conserve ses propres documents — devis, factures, bons de commande, bons de livraison — ses propres fiches clients et fournisseurs, ses propres articles et son propre stock, ainsi que ses paramètres et ses exercices. La numérotation est attribuée par l’application pour chaque entreprise et chaque type de document, ce qui évite les séries croisées.
 

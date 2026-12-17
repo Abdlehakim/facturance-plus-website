@@ -20,6 +20,7 @@ import {
   PricingComparison,
 } from "@/components/public-site/pricing-offers";
 import { HomepageNavigation } from "@/components/public-site/homepage-navigation";
+import { PageBreadcrumbs } from "@/components/public-site/page-breadcrumbs";
 import { Button } from "@/components/ui/button";
 import { publicSiteConfig } from "@/lib/public-site-config";
 import { absoluteUrl, buildPageMetadata } from "@/lib/seo";
@@ -33,7 +34,7 @@ const PATH = "/pricing";
  */
 const PAGE_TITLE = "Tarifs du logiciel de facturation en Tunisie";
 const PAGE_DESCRIPTION =
-  "Comparez les tarifs de Facturance Plus pour les applications Desktop, Online et Desktop et Online. Essai gratuit de trois jours et remise dès trois entreprises.";
+  "Comparez les prix en dinars tunisiens pour Windows, le web ou les deux. Paiement mensuel ou annuel, remise de 10 % dès 3 entreprises et essai gratuit de 3 jours.";
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -103,7 +104,7 @@ function PricingStructuredData() {
     <script
       type="application/ld+json"
       // Serialized from values this repository controls, never from input.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
     />
   );
 }
@@ -151,6 +152,7 @@ const faqs = [
 export default function PricingPage() {
   return (
     <div className="homepage-sections">
+      <PageBreadcrumbs name="Tarifs" />
       <PricingStructuredData />
       <HomepageNavigation pricing />
       <PricingComparison standalone />

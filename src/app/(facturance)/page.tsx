@@ -13,10 +13,10 @@ import { absoluteUrl, buildPageMetadata, SOCIAL_IMAGE } from "@/lib/seo";
  * longer compete for it.
  */
 export const metadata: Metadata = buildPageMetadata({
-  title: "Facturance Plus | Logiciel de facturation et gestion commerciale",
+  title: "Facturance Plus | Logiciel de facturation sur Windows et en ligne",
   brandedTitle: true,
   description:
-    "Facturance Plus centralise factures, devis, clients, fournisseurs, articles, stocks et paiements dans une seule solution de gestion commerciale.",
+    "TPE et PME en Tunisie, créez vos devis et factures, suivez vos paiements et gérez vos stocks avec Facturance Plus. Essayez gratuitement pendant 3 jours.",
   path: "/",
 });
 

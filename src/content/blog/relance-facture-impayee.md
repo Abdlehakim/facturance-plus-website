@@ -1,6 +1,7 @@
 ---
 title: "Facture impayée : comment relancer un client efficacement ?"
 slug: "relance-facture-impayee"
+image: "cloudinary"
 description: "Une méthode progressive et professionnelle pour relancer une facture impayée, préserver la relation client et améliorer le suivi des règlements."
 category: "Paiements"
 publishedAt: "2026-09-30"
@@ -114,7 +115,7 @@ La difficulté pratique du suivi des impayés est presque toujours la même : l�
 
 Quand les documents, les fiches clients et les règlements vivent au même endroit, la question se règle en un coup d’œil. C’est moins une question d’outil que de cohérence : tant que l’état d’une facture doit être reconstitué, il ne sera pas consulté assez souvent.
 
-Dans Facturance Plus, les règlements s’enregistrent sur les factures qu’ils soldent, y compris les paiements partiels, ce qui permet de voir ce qui a été encaissé, ce qui reste dû et depuis quand. Les fiches clients alimentent les documents, si bien que les coordonnées utilisées pour relancer sont celles de la fiche, tenues à jour en un seul endroit. Chaque entreprise gérée depuis le compte conserve son propre suivi.
+Dans Facturance Plus, chaque règlement est rattaché à sa facture. Si le client a déjà versé un acompte, [vérifiez le solde après les paiements partiels](/logiciel-gestion-commerciale-tunisie#paiements-title) avant de rédiger votre relance. Vous pouvez ensuite reprendre les coordonnées de sa fiche client. Chaque entreprise gérée depuis le compte conserve son propre suivi.
 
 ## En résumé
 
@@ -122,4 +123,4 @@ Relancer tôt, poliment, et avec des faits précis récupère la majorité des r
 
 Les impayés ne sont pas une fatalité commerciale : ce sont le plus souvent le symptôme d’un suivi trop lâche. Et comme cet argent est déjà gagné, c’est le levier de trésorerie le plus rapide dont dispose une PME — un point que nous développons dans notre article sur la [gestion de trésorerie d’une PME](/blog/gestion-tresorerie-pme-tunisie).
 
-Si vous souhaitez structurer ce suivi, vous pouvez [découvrir les fonctionnalités de Facturance Plus](/features), consulter notre page [logiciel de facturation en Tunisie](/logiciel-facturation-tunisie) ou [poser votre question à l’équipe](/contact).
+Si vous souhaitez structurer ce suivi, vous pouvez [découvrir les fonctionnalités de Facturance Plus](/features), consulter notre guide sur le [suivi des paiements](/logiciel-facturation-tunisie#paiements-title) ou [poser votre question à l’équipe](/contact).

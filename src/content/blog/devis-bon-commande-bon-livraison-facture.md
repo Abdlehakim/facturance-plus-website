@@ -1,6 +1,7 @@
 ---
 title: "Devis, bon de commande, bon de livraison et facture : quelles différences ?"
 slug: "devis-bon-commande-bon-livraison-facture"
+image: "cloudinary"
 description: "Quatre documents, quatre rôles distincts dans une même vente. À quoi sert chacun, dans quel ordre ils s’enchaînent, et pourquoi leur cohérence vous évite des litiges."
 category: "Gestion commerciale"
 publishedAt: "2026-09-30"
@@ -80,8 +81,9 @@ Chaque type de document dispose de sa propre numérotation, gérée par l’appl
 
 **Pour aller plus loin**
 
+- [Créer un devis gratuit en dinars tunisiens](/modele-devis-tunisie)
 - [Les mentions à vérifier sur une facture en Tunisie](/blog/mentions-obligatoires-facture-tunisie)
-- [Logiciel de facturation en Tunisie](/logiciel-facturation-tunisie)
+- [Suivre une vente du devis au règlement avec Facturance Plus](/logiciel-facturation-tunisie#workflow-title)
 - [Voir toutes les fonctionnalités](/features)
 - [Les tarifs et l’essai gratuit](/pricing)
 

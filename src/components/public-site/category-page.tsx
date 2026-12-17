@@ -3,6 +3,7 @@ import type { LucideIcon } from "lucide-react";
 import { ArrowDown, ArrowRight, ArrowUp, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { HomepageNavigation } from "@/components/public-site/homepage-navigation";
+import { PageBreadcrumbs } from "./page-breadcrumbs";
 import { TrialSection } from "./trial-section";
 
 type Category = {
@@ -37,6 +38,7 @@ export function CategoryPage({ groups, label, title, intro, note }: {
     <div className="homepage-sections">
       <HomepageNavigation customSections={sections} navigationLabel={"Sections · " + label} />
       <section id="accueil" aria-labelledby="categories-title" className={panel + " bg-linear-to-b from-blue-50 to-slate-50"}>
+        <PageBreadcrumbs name={label} />
         <div className="mx-auto w-full max-w-7xl">
           <header className="mx-auto max-w-3xl text-center">
             <p className={eyebrow}>{label}</p>

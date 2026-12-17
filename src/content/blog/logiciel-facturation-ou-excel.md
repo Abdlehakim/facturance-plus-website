@@ -1,6 +1,7 @@
 ---
 title: "Logiciel de facturation ou Excel : quelle solution choisir pour votre entreprise ?"
 slug: "logiciel-facturation-ou-excel"
+image: "cloudinary"
 description: "Excel ou logiciel de facturation ? Comparez les deux approches selon le volume de documents, la collaboration, le suivi des clients et les besoins de votre entreprise."
 category: "Logiciel"
 publishedAt: "2026-09-30"
@@ -36,6 +37,8 @@ Il y a des situations où changer d’outil serait une perte de temps. Si vous v
 - Vous n’avez qu’une seule entreprise.
 
 Dans ce cas, la discipline compte plus que l’outil. Un tableur bien tenu vaut mieux qu’un logiciel mal utilisé, et la question ne se posera vraiment que lorsque votre activité aura changé d’échelle.
+
+Pour commencer, téléchargez le [modèle de facture Excel en dinars tunisiens](/modele-facture-tunisie) et adaptez-le à votre activité.
 
 ## Les limites qui apparaissent avec la croissance
 

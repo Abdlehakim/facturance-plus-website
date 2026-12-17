@@ -31,9 +31,26 @@ export function absoluteUrl(path: string): string {
   return new URL(path, publicSiteConfig.siteUrl).toString();
 }
 
+export function buildBreadcrumbs(parents: readonly { name: string; href: string }[], current: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      ...parents.map(({ name, href }, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name,
+        item: absoluteUrl(href.split("#")[0]),
+      })),
+      { "@type": "ListItem", position: parents.length + 1, name: current },
+    ],
+  };
+}
+
 type ArticleFacts = {
   /** ISO date from the article record - never a generated timestamp. */
   publishedTime: string;
+  modifiedTime?: string;
   authors: string[];
 };
 
@@ -56,7 +73,7 @@ export function buildPageMetadata({
    * already leads with the brand, which would otherwise repeat it twice.
    */
   brandedTitle?: boolean;
-  /** Root-relative path to a real image; falls back to the shared card. */
+  /** Local path or absolute image URL. Defaults to the shared card. */
   image?: string;
   article?: ArticleFacts;
 }): Metadata {
@@ -81,6 +98,7 @@ export function buildPageMetadata({
         ...sharedOpenGraph,
         type: "article",
         publishedTime: article.publishedTime,
+        ...(article.modifiedTime ? { modifiedTime: article.modifiedTime } : {}),
         authors: article.authors,
       }
     : { ...sharedOpenGraph, type: "website" };
@@ -89,6 +107,9 @@ export function buildPageMetadata({
     title: brandedTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
+    ...(article && image
+      ? { robots: { googleBot: { "max-image-preview": "large" as const } } }
+      : {}),
     openGraph,
     twitter: {
       card: "summary_large_image",

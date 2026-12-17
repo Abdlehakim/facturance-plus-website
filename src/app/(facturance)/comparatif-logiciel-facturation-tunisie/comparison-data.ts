@@ -2,7 +2,7 @@
  * Data behind the Tunisian invoicing-software comparison.
  *
  * Every competitor value comes from the vendor's own public pages, consulted
- * on the date in CHECKED_AT. Nothing is inferred: where a page does not state
+ * on the dates in REVIEW_DATES. Nothing is inferred: where a page does not state
  * something, the value is "unknown" and renders as "Non communiqué", never as
  * "no". "no" is reserved for cases where absence is established.
  *
@@ -16,6 +16,7 @@
 
 /** The date the vendor pages were consulted. */
 export const CHECKED_AT = "1er octobre 2026";
+export const REVIEW_DATES = `Comparatif initial du ${CHECKED_AT}. Fiche Clic2Up actualisée le 17 décembre 2026.`;
 
 export type Verdict = "yes" | "no" | "partial" | "unknown";
 
@@ -208,7 +209,7 @@ export const products: ComparedProduct[] = [
       "Nombre d’utilisateurs limité à 1 puis 3 selon l’offre",
     ],
     sources: [
-      { label: "Tarifs", url: "https://swiver.io/tarifs/" },
+      { label: "Tarifs", url: "https://swiver.io/plans-et-tarification/" },
       {
         label: "Facture électronique",
         url: "https://swiver.io/facture-electronique-tunisie/",
@@ -356,22 +357,22 @@ export const products: ComparedProduct[] = [
     name: "Clic2Up",
     website: "https://clic2up.com",
     focus:
-      "Facturation et devis en ligne, périmètre volontairement restreint aux documents.",
-    pricing: "9 DT HT par mois (Starter), 19 DT HT par mois (PRO)",
-    trial: "Premier mois offert",
+      "Facturation en ligne, achats, stock, trésorerie et paie, avec un espace dédié au comptable.",
+    pricing: "Dès janvier 2027, Starter à 9 DT HT par mois et PRO à 19 DT HT par mois",
+    trial: "Accès gratuit jusqu’au 31 décembre 2026",
     values: {
       web: "yes",
       windows: "unknown",
       offline: "unknown",
       documents: "yes",
       tiers: "unknown",
-      stock: "unknown",
+      stock: "yes",
       multiDepot: "unknown",
       payments: "unknown",
       multiCompany: "unknown",
       pos: "unknown",
-      accounting: "unknown",
-      payroll: "unknown",
+      accounting: "yes",
+      payroll: "yes",
       mobile: "unknown",
     },
     eInvoice: {
@@ -381,15 +382,15 @@ export const products: ComparedProduct[] = [
       certification: "unknown",
     },
     electronicInvoice:
-      "L’éditeur annonce une intégration directe avec El Fatoora (TTN) : une fois le certificat de signature configuré (Digigo ou ID-Trust), les factures sont signées, converties en XML conforme et transmises à la plateforme.",
+      "Après configuration du certificat Digigo ou ID-Trust, Clic2Up annonce la signature des factures, leur conversion en XML et leur transmission à El Fatoora (TTN).",
     strengths: [
-      "Tarif d’entrée le plus bas des solutions comparées",
+      "Inventaires, alertes de réapprovisionnement et suivi des marges par article",
       "Intégration El Fatoora décrite précisément, certificat compris",
       "Notes d’honoraires et bons de sortie en plus des documents habituels",
     ],
     limits: [
-      "Ni stock, ni fiches fournisseurs, ni suivi des règlements mentionnés sur les pages consultées",
-      "Périmètre limité à l’émission de documents",
+      "Starter limite à 10 le nombre total de factures de vente, de factures d’achat et de notes d’honoraires par mois. PRO supprime ce plafond.",
+      "La tenue de la comptabilité générale passe par l’espace cabinet du comptable.",
     ],
     sources: [{ label: "Site officiel", url: "https://clic2up.com/" }],
   },

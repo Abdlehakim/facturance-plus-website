@@ -5,6 +5,7 @@ import type { LucideIcon } from "lucide-react";
 import {
   ArrowUp,
   BadgeDollarSign,
+  Calculator,
   ChevronRight,
   CircleHelp,
   Database,
@@ -83,6 +84,12 @@ const solutionsFooterLinks: FooterLinkItem[] = [
     label: "Comparatif des logiciels",
     href: "/comparatif-logiciel-facturation-tunisie",
     icon: Scale,
+    kind: "route",
+  },
+  {
+    label: "Outils de facturation gratuits",
+    href: "/resources#outils-facturation",
+    icon: Calculator,
     kind: "route",
   },
 ];

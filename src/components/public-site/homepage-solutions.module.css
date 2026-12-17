@@ -33,6 +33,29 @@
   gap: 1.25rem;
 }
 
+.tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem 1.25rem;
+  margin-top: clamp(1rem, 3svh, 2rem);
+  font-size: .875rem;
+}
+
+.tools a {
+  color: #0054a4;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 40rem) {
+  .tools {
+    flex-direction: column;
+    align-items: center;
+    gap: .75rem;
+  }
+}
+
 .card {
   --accent: #0759b6;
   --tint: #eaf4ff;
@@ -137,7 +160,7 @@
   }
 }
 
-@media (max-height: 680px) and (min-width: 56rem) {
+@media (max-height: 760px) and (min-width: 56rem) {
   .section { padding-block: 1rem; }
   .card ul { margin-block: .75rem; gap: .375rem; }
   .card h3 { margin-top: .75rem; }

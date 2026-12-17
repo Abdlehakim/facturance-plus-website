@@ -1,7 +1,8 @@
 ---
 title: "Facture d’avoir en Tunisie : quand et comment l’établir ?"
 slug: "facture-avoir-tunisie"
-description: "Découvrez dans quels cas établir une facture d’avoir en Tunisie, comment corriger ou annuler une facture et quelles précautions prendre pour la TVA et la traçabilité."
+image: "cloudinary"
+description: "Votre client retourne deux articles sur dix. Suivez notre exemple en dinars pour calculer un avoir partiel, le relier à la facture initiale et vérifier la TVA."
 category: "Facturation"
 publishedAt: "2026-10-01"
 author: "Équipe Facturance Plus"

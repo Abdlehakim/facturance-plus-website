@@ -315,7 +315,7 @@ const homepageSolutions: {
     description:
       "Préparez vos devis et retrouvez toutes les factures de chaque client.",
     points: ["Factures et devis", "Documents commerciaux", "Gestion des clients"],
-    cta: "Découvrir la facturation",
+    cta: "Logiciel de facturation en Tunisie",
     href: "/logiciel-facturation-tunisie",
     illustration: "invoice",
   },
@@ -562,18 +562,18 @@ export function FacturancePlusPage() {
           <div className="pointer-events-auto order-1 flex w-full min-w-0 max-w-xl flex-col gap-6 px-5 pt-10 sm:px-8 sm:pt-12 xl:order-none xl:max-w-[min(43vw,34rem)] xl:gap-4 xl:flex-1 xl:justify-center xl:px-0 xl:pt-0 2xl:max-w-[38.75rem]">
             <div className="min-w-0">
               <p className="text-xs font-bold uppercase tracking-[0.22em] text-blue-200">
-                LOGICIEL DE FACTURATION ET DE GESTION COMMERCIALE
+                Facturance Plus pour les TPE et PME en Tunisie
               </p>
               <h1 className="mt-4 text-[1.875rem] font-bold leading-[1.1] tracking-[-0.01em] min-[390px]:text-[2.25rem] sm:text-[2.25rem] lg:text-[2.3rem] lg:leading-[1.08] lg:tracking-tight 2xl:text-[2.6rem]">
                 <span className="text-white tracking-[0.015em]">
-                  Toute votre facturation et votre gestion commerciale
+                  Votre logiciel de facturation et de gestion commerciale
                 </span>{" "}
                 <span className="text-sky-300">
-                  dans une seule application.
+                  sur Windows et en ligne.
                 </span>
               </h1>
               <p className="mt-4 text-base leading-7 text-blue-50/85 sm:leading-7 xl:leading-6">
-                Créez vos factures, devis, bons de commande et de livraison, puis gérez clients, fournisseurs, articles, stocks, paiements et entreprises depuis un seul espace.
+                Préparez vos devis, émettez vos factures en dinars tunisiens et suivez les règlements de chaque client. Consultez vos stocks par dépôt.
               </p>
             </div>
 
@@ -872,6 +872,13 @@ export function FacturancePlusPage() {
               </article>
             ))}
           </div>
+          <nav aria-label="Outils gratuits de facturation" className={solutions.tools}>
+            <strong>Outils gratuits</strong>
+            <Link href="/generateur-facture-tunisie">Créer une facture PDF</Link>
+            <Link href="/modele-devis-tunisie">Créer un devis PDF</Link>
+            <Link href="/calcul-tva-tunisie">Calculer la TVA</Link>
+            <Link href="/montant-en-lettres-tunisie">Écrire un montant en lettres</Link>
+          </nav>
         </div>
       </section>
 
@@ -1216,6 +1223,20 @@ export function SupportPage() {
       content: (
         <p>
           Après connexion, ouvrez la page <a href={CLIENT_DOWNLOADS_URL} className={inlineLinkClassName}>Téléchargements</a> et utilisez l’option Microsoft Store lorsqu’elle est disponible. Les mises à jour sont alors gérées par Microsoft Store.
+        </p>
+      ),
+    },
+    {
+      title: "Facture absente sur le web",
+      icon: RefreshCw,
+      content: (
+        <p>
+          Vérifiez le mode de fonctionnement, l’entreprise et l’exercice sur les deux appareils.
+          En mode synchronisé, comparez la dernière synchronisation réussie à l’heure de saisie.
+          Avant de recréer le document, consultez notre guide pour{" "}
+          <Link href="/blog/cloud-data-source-of-truth" className={inlineLinkClassName}>
+            rapprocher une facture et ses règlements entre le PC et le web
+          </Link>.
         </p>
       ),
     },

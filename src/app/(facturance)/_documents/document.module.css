@@ -1,0 +1,19 @@
+.page {
+  overflow-wrap: anywhere;
+}
+
+@media print {
+  :global(.facturance-public):has(.page) > :is(header, footer) {
+    display: none;
+  }
+
+  :global(.facturance-public):has(.page),
+  :global(.facturance-public) > main:has(.page) {
+    min-height: 0;
+    background: white;
+  }
+
+  .page tr {
+    break-inside: avoid;
+  }
+}

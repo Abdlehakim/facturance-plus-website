@@ -8,13 +8,13 @@ import { SolutionIllustration } from "@/components/public-site/solution-illustra
 import trial from "@/components/public-site/homepage-trial.module.css";
 import { Button } from "@/components/ui/button";
 import { getAllBlogPosts, getFeaturedBlogPost } from "@/lib/blog";
-import { buildPageMetadata } from "@/lib/seo";
+import { absoluteUrl, buildBreadcrumbs, buildPageMetadata } from "@/lib/seo";
 import { CLIENT_SIGNUP_URL } from "@/lib/urls";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Blog facturation et gestion commerciale",
+  title: "Facturation et gestion en Tunisie | Guides pratiques",
   description:
-    "Conseils, guides et actualités pour mieux gérer votre facturation et votre gestion commerciale avec Facturance Plus.",
+    "Guides pour les PME en Tunisie. Préparez vos devis et factures, suivez vos impayés, organisez votre stock et comparez les logiciels de facturation.",
   path: "/blog",
 });
 
@@ -27,6 +27,23 @@ function formatPublishedAt(value: string): string | null {
 
 export default function BlogPage() {
   const posts = getAllBlogPosts();
+  const blog = {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": absoluteUrl("/blog#blog"),
+    url: absoluteUrl("/blog"),
+    name: "Blog Facturance Plus",
+    inLanguage: "fr-TN",
+    isPartOf: { "@id": absoluteUrl("/#website") },
+    publisher: { "@id": absoluteUrl("/#organization") },
+    blogPost: posts.map(({ slug, title }) => ({
+      "@type": "BlogPosting",
+      "@id": absoluteUrl(`/blog/${slug}#article`),
+      url: absoluteUrl(`/blog/${slug}`),
+      headline: title,
+    })),
+  };
+  const breadcrumbs = buildBreadcrumbs([{ name: "Accueil", href: "/" }], "Blog");
   // The featured article comes from front matter; the grid below lists the
   // rest, still newest first.
   const featured = getFeaturedBlogPost();
@@ -43,13 +60,20 @@ export default function BlogPage() {
     <div className="homepage-sections">
       <HomepageNavigation blogRows={rows.length} />
       <section id="accueil" aria-labelledby="blog-title" className="flex min-h-[calc(100svh-var(--home-header))] flex-col justify-center bg-linear-to-b from-blue-50 to-slate-50 px-5 py-8 lg:px-16">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify([blog, breadcrumbs]).replace(/</g, "\\u003c") }}
+        />
         <header className="mx-auto max-w-4xl text-center">
           <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">Blog Facturance Plus</p>
           <h1 id="blog-title" className="mt-2 text-balance text-3xl font-bold tracking-tight text-[#0b294d] sm:text-4xl">
-            Conseils et ressources pour mieux gérer votre entreprise
+            Guides de facturation et de gestion en Tunisie
           </h1>
           <p className="mt-3 text-balance text-sm leading-6 text-muted-foreground sm:text-base">
-            Guides pratiques, conseils de gestion et nouveautés autour de Facturance Plus.
+            Retrouvez nos conseils pour les PME et nos{" "}
+            <Link href="/resources#outils-facturation" className="font-semibold text-primary underline underline-offset-4">
+              outils gratuits de facturation
+            </Link>.
           </p>
         </header>
 
@@ -76,11 +100,18 @@ export default function BlogPage() {
                 )}
               </div>
             </div>
-            <div className="hidden items-center justify-center bg-linear-to-br from-blue-50 to-blue-100 text-primary md:flex">
-              <div className="w-full max-w-md">
-                <SolutionIllustration kind={featured.category === "Stock" ? "stock" : featured.category.startsWith("Facturation") ? "invoice" : "sales"} />
+            {featured.image ? (
+              <div className="relative order-first aspect-video bg-blue-50 md:order-last md:aspect-auto">
+                <Image src={featured.image} alt="" fill sizes="(min-width: 768px) 39vw, 100vw"
+                  className="object-contain" loading="eager" fetchPriority="high" />
               </div>
-            </div>
+            ) : (
+              <div className="hidden items-center justify-center bg-linear-to-br from-blue-50 to-blue-100 text-primary md:flex">
+                <div className="w-full max-w-md">
+                  <SolutionIllustration kind={featured.category === "Stock" ? "stock" : featured.category.startsWith("Facturation") ? "invoice" : "sales"} />
+                </div>
+              </div>
+            )}
           </article>
         ) : (
           <p className="mt-10 text-center text-lg font-semibold text-[#0b294d]">De nouveaux articles arrivent bientôt.</p>
@@ -105,6 +136,12 @@ export default function BlogPage() {
             <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
               {row.map(post => (
                 <article key={post.slug} className="group relative flex min-w-0 flex-col rounded-xl border border-blue-100 bg-white p-5 shadow-[0_6px_24px_#0b294d08] transition-colors hover:border-blue-300 focus-within:border-primary">
+                  {post.image && (
+                    <div className="relative -mx-5 -mt-5 mb-4 aspect-video overflow-hidden rounded-t-xl bg-blue-50">
+                      <Image src={post.image} alt="" fill className="object-cover"
+                        sizes="(min-width: 1536px) 340px, (min-width: 1280px) 24vw, (min-width: 768px) 50vw, 100vw" />
+                    </div>
+                  )}
                   <span className="w-fit rounded-md bg-blue-50 px-2.5 py-1 text-xs font-semibold text-primary">{post.category}</span>
                   <h3 className="mt-4 text-lg font-bold leading-snug tracking-tight text-[#0b294d] group-hover:text-primary">
                     <Link href={"/blog/" + post.slug} className="after:absolute after:inset-0">{post.title}</Link>

@@ -18,9 +18,9 @@ import {
   Store,
   Truck,
   UserRoundCheck,
-  Wallet,
 } from "lucide-react";
 
+import { plans } from "@/components/public-site/pricing-data";
 import { getStructuredPricingOffers } from "@/components/public-site/pricing-offers";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -39,12 +39,14 @@ const PATH = "/logiciel-facturation-tunisie";
 const LAST_REVIEWED_ISO = "2026-10-01";
 const LAST_REVIEWED_LABEL = "octobre 2026";
 
+const desktopPlan = plans[0];
+const PAGE_TITLE = "Logiciel de facturation en Tunisie pour TPE et PME";
+const PAGE_DESCRIPTION =
+  `Créez vos devis et factures et suivez les paiements sur Windows ou en ligne. Version PC à ${desktopPlan.monthlyPrice} par mois ou ${desktopPlan.annualTotal} par an. Essai gratuit de 3 jours sur PC.`;
+
 export const metadata: Metadata = buildPageMetadata({
-  // The layout template appends " | Facturance Plus"; passing the brand here
-  // too would print it twice.
-  title: "Logiciel de facturation en Tunisie 2026",
-  description:
-    "Logiciel de facturation et de gestion commerciale en Tunisie : devis, factures, clients, fournisseurs, articles, stocks et paiements, sur Windows et sur le web.",
+  title: PAGE_TITLE,
+  description: PAGE_DESCRIPTION,
   path: PATH,
 });
 
@@ -88,10 +90,9 @@ const quickFacts: { icon: LucideIcon; label: string; detail: string }[] = [
       "Application Windows ou navigateur, plusieurs entreprises sur un même compte.",
   },
   {
-    icon: Wallet,
-    label: "Tarifs",
-    detail:
-      "À partir de 25 DT par entreprise et par mois, après trois jours d’essai gratuit.",
+    icon: FileText,
+    label: "Envoi des factures",
+    detail: "Prévisualisez la facture, exportez-la en PDF ou envoyez-la par e-mail.",
   },
 ];
 
@@ -428,6 +429,8 @@ const differentiators: string[] = [
 ];
 
 const guides: { href: string; label: string }[] = [
+  { href: "/generateur-facture-tunisie", label: "Créer une facture en PDF" },
+  { href: "/modele-devis-tunisie", label: "Préparer un devis en dinars tunisiens" },
   {
     href: "/blog/mentions-obligatoires-facture-tunisie",
     label: "Les mentions à vérifier sur une facture",
@@ -537,13 +540,6 @@ const faqs: { question: string; answer: string }[] = [
   },
 ];
 
-/** "25" -> "25 DT", "67.5" -> "67,50 DT": French decimals, as the cards print. */
-function formatPrice(amount: number): string {
-  return `${new Intl.NumberFormat("fr-FR", {
-    minimumFractionDigits: Number.isInteger(amount) ? 0 : 2,
-  }).format(amount)} DT`;
-}
-
 function StructuredData() {
   const pageUrl = absoluteUrl(PATH);
   const homeUrl = `${publicSiteConfig.siteUrl}/`;
@@ -574,9 +570,8 @@ function StructuredData() {
         "@type": "WebPage",
         "@id": pageUrl,
         url: pageUrl,
-        name: "Logiciel de facturation en Tunisie",
-        description:
-          "Logiciel de facturation et de gestion commerciale en Tunisie : devis, factures, clients, fournisseurs, articles, stocks et paiements.",
+        name: PAGE_TITLE,
+        description: PAGE_DESCRIPTION,
         inLanguage: "fr",
         dateModified: LAST_REVIEWED_ISO,
         isPartOf: {
@@ -623,7 +618,7 @@ function StructuredData() {
   );
 }
 
-const H2 = "text-2xl font-bold tracking-tight text-[#0b294d] sm:text-3xl";
+const H2 = "scroll-mt-24 text-2xl font-bold tracking-tight text-[#0b294d] sm:text-3xl";
 const LEAD = "mt-4 max-w-3xl text-base leading-7 text-muted-foreground";
 
 function ChainStep({
@@ -647,8 +642,6 @@ function ChainStep({
 }
 
 export default function LogicielFacturationTunisiePage() {
-  const pricingOffers = getStructuredPricingOffers();
-
   return (
     <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-8 lg:px-10 lg:py-16">
       <StructuredData />
@@ -672,19 +665,21 @@ export default function LogicielFacturationTunisiePage() {
           FACTURATION ET GESTION COMMERCIALE
         </p>
         <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#0b294d] sm:text-4xl lg:text-5xl">
-          Logiciel de facturation en Tunisie pour gérer votre entreprise
+          {PAGE_TITLE}
         </h1>
         <p className="mt-5 text-base leading-8 text-muted-foreground sm:text-lg">
-          Adapté aux TPE et PME en Tunisie, Facturance Plus réunit vos devis, factures, bons de livraison et
-          documents d’achat, vos fiches clients et fournisseurs, vos articles,
-          vos stocks et vos règlements dans une seule application. Les
-          informations sont saisies une fois et réutilisées partout, ce qui
-          supprime la ressaisie et les écarts qu’elle produit.
+          Avec Facturance Plus, préparez un devis, transformez-le en facture
+          sans ressaisir les articles et enregistrez chaque règlement. Même
+          après un paiement partiel, vous voyez ce que le client doit encore.
         </p>
         <p className="mt-4 text-base leading-8 text-muted-foreground">
-          L’application existe en version Windows et en version web, et un même
-          compte peut gérer plusieurs entreprises, chacune avec ses propres
-          documents et sa propre numérotation.
+          Sur Windows, l’offre Desktop coûte{" "}
+          <strong className="text-[#0b294d]">{desktopPlan.monthlyPrice} par mois ou {desktopPlan.annualTotal} par an</strong>{" "}
+          par entreprise. Pour travailler depuis un navigateur ou synchroniser
+          votre PC avec la version en ligne,{" "}
+          <Link href="/pricing" className="font-semibold text-primary hover:underline">
+            comparez les trois offres
+          </Link>.
         </p>
 
         <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50/70 px-3 py-1.5 text-xs font-semibold text-[#0b294d]">
@@ -696,13 +691,21 @@ export default function LogicielFacturationTunisiePage() {
 
         <div className="mt-7 flex flex-wrap items-center gap-3">
           <Button asChild className="h-11 px-6">
-            <a href={CLIENT_SIGNUP_URL}>Démarrer l’essai gratuit</a>
+            <a href={CLIENT_SIGNUP_URL}>Essai gratuit de 3 jours sur PC</a>
           </Button>
           <Button asChild variant="outline" className="h-11 px-6">
-            <Link href="/features">Découvrir les fonctionnalités</Link>
+            <Link href="/generateur-facture-tunisie">Créer une facture PDF sans inscription</Link>
           </Button>
         </div>
       </header>
+
+      <nav aria-label="Accès rapide au guide" className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-y border-blue-100 py-4 text-sm font-semibold text-primary [&_a:hover]:underline">
+        <a href="#workflow-title">Du devis au règlement</a>
+        <a href="#tunisie-title">Windows ou en ligne</a>
+        <a href="#electronique-title">Facturation électronique</a>
+        <a href="#tarifs-title">Tarifs en DT</a>
+        <a href="#faq-title">Questions fréquentes</a>
+      </nav>
 
       <section className="mt-12" aria-labelledby="en-bref-title">
         <h2 id="en-bref-title" className={H2}>
@@ -752,13 +755,14 @@ export default function LogicielFacturationTunisiePage() {
 
       <section className="mt-14" aria-labelledby="workflow-title">
         <h2 id="workflow-title" className={H2}>
-          Du devis au paiement : un workflow commercial centralisé
+          Comment passer du devis à la facture et suivre le règlement ?
         </h2>
         <p className={LEAD}>
-          Les documents ne sont pas indépendants : chacun peut être repris pour
-          produire le suivant, sans ressaisir le client ni les lignes. C’est ce
-          chaînage qui permet de remonter d’un règlement jusqu’au devis
-          d’origine.
+          Une imprimerie prépare un devis de 900 DT pour des enseignes. Une fois
+          le devis accepté, elle le convertit en facture en conservant le client
+          et les lignes du devis. Le client verse 600 DT. L’imprimerie enregistre
+          ce règlement sur la facture et retrouve les <strong>300 DT restant à payer</strong>{" "}
+          lors de sa prochaine relance.
         </p>
 
         <h3 className="mt-8 text-lg font-bold text-[#0b294d]">
@@ -876,7 +880,10 @@ export default function LogicielFacturationTunisiePage() {
         <p className={LEAD}>
           Toutes les entreprises ne travaillent pas dans les mêmes conditions,
           et la connexion internet pèse souvent plus lourd dans le choix d’un
-          outil que la liste de ses fonctionnalités. Facturance Plus propose
+          outil que la liste de ses{" "}
+          <Link href="/features" className="font-semibold text-primary hover:underline">
+            fonctionnalités
+          </Link>. Facturance Plus propose
           trois modes de fonctionnement pour cette raison.
         </p>
 
@@ -884,19 +891,19 @@ export default function LogicielFacturationTunisiePage() {
           {[
             {
               icon: MonitorDown,
-              title: "Local uniquement",
+              title: plans[0].name,
               detail:
                 "Les données restent sur votre poste, sans synchronisation. L’application continue de fonctionner si la connexion tombe.",
             },
             {
               icon: Globe,
-              title: "Version web",
+              title: plans[1].name,
               detail:
                 "L’application s’utilise depuis un navigateur, sans installation, avec les données hébergées sur le serveur Facturance.",
             },
             {
               icon: ReceiptText,
-              title: "Local + serveur",
+              title: plans[2].name,
               detail:
                 "Le travail reste local et les données sont synchronisées avec le serveur, avec l’accès à l’espace client web en complément.",
             },
@@ -1219,23 +1226,29 @@ export default function LogicielFacturationTunisiePage() {
           Combien coûte Facturance Plus ?
         </h2>
         <p className={LEAD}>
-          Les tarifs sont publics et exprimés par entreprise et par mois. Le
-          mode de fonctionnement détermine le prix ; le nombre d’entreprises
-          détermine la remise.
+          Comparez le prix mensuel et le montant payé en une seule fois pour
+          un an. Les deux tarifs sont indiqués en dinars tunisiens par entreprise.
         </p>
 
         <div className="mt-6 grid items-stretch gap-4 sm:grid-cols-3">
-          {pricingOffers.map((offer) => (
+          {plans.map((plan) => (
             <div
-              key={offer.name}
+              key={plan.name}
               className="rounded-xl border border-blue-100/80 bg-white p-5"
             >
-              <h3 className="text-sm font-bold text-[#0b294d]">{offer.name}</h3>
-              <p className="mt-2 text-2xl font-bold tracking-tight text-[#0b294d]">
-                {formatPrice(offer.price)}
-              </p>
-              <p className="mt-1 text-xs text-muted-foreground">
-                {offer.unitText}
+              <h3 className="font-bold text-[#0b294d]">{plan.name}</h3>
+              <dl className="mt-4 space-y-2 text-sm">
+                <div className="flex flex-wrap justify-between gap-2">
+                  <dt>Par mois</dt>
+                  <dd className="font-semibold">{plan.monthlyPrice}</dd>
+                </div>
+                <div className="flex flex-wrap justify-between gap-2 border-t border-blue-100 pt-2">
+                  <dt>Par an</dt>
+                  <dd className="font-bold text-primary">{plan.annualTotal}</dd>
+                </div>
+              </dl>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Soit {plan.annualMonthlyEquivalent} par mois avec le paiement annuel.
               </p>
             </div>
           ))}
@@ -1304,11 +1317,14 @@ export default function LogicielFacturationTunisiePage() {
 
       <section className="mt-14" aria-labelledby="guides-title">
         <h2 id="guides-title" className={H2}>
-          Guides utiles
+          Outils et guides de facturation
         </h2>
         <p className={LEAD}>
-          Nos articles de fond sur la facturation en Tunisie, pour approfondir
-          un point précis.
+          Consultez nos guides ou utilisez nos{" "}
+          <Link href="/resources#outils-facturation" className="text-primary underline">
+            outils gratuits
+          </Link>{" "}
+          pour préparer vos documents et vérifier vos calculs.
         </p>
 
         <div className="mt-6 grid gap-3 sm:grid-cols-2">

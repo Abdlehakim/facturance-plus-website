@@ -1,27 +1,31 @@
 ---
-title: "Concevoir un logiciel pour propriétaires, admins et opérateurs"
+title: "Qui fait quoi entre le devis, la facture et le paiement ?"
 slug: "designing-software-for-owners-admins-operators"
-description: "Un logiciel métier exige différents niveaux d'accès pour les personnes qui créent, approuvent et surveillent le travail."
+image: "cloudinary"
+description: "Un exemple de répartition des tâches entre vente, caisse et direction pour suivre un devis accepté, un acompte et le solde d’une facture."
 category: "Ingénierie"
 publishedAt: "2026-06-21"
 author: "Équipe produit Facturance"
-readTime: "4 min de lecture"
+updatedAt: "2026-12-17"
+readTime: "1 min de lecture"
 ---
 
-Un logiciel ERP sert des personnes aux responsabilités différentes. Les propriétaires veulent de la visibilité, les admins ont besoin de contrôle et les opérateurs ont besoin de workflows rapides qui n'exposent pas de risques inutiles.
+Dans une petite entreprise, plusieurs personnes interviennent sur la même vente. Un commercial promet une remise, la caisse reçoit un acompte et la direction consulte les impayés. Une référence commune permet à chacun de retrouver la décision prise à l’étape précédente.
 
-## Concevoir autour des responsabilités métier
+## La vente garde la trace de l’accord
 
-Un workflow simple pour un opérateur peut nécessiter une revue supplémentaire pour un manager. Un tableau de bord utile à un propriétaire peut submerger quelqu'un qui saisit des mouvements de stock. Un bon design produit respecte ces différences.
+Prenons un devis de 1 000 DT ramené à 950 DT après une remise approuvée. Le commercial conserve la version acceptée, sa référence et la date de l’accord. La personne qui prépare la facture peut ainsi vérifier le prix retenu avant de l’envoyer.
 
-- Donner aux opérateurs des écrans ciblés pour les actions répétées.
-- Donner aux admins des contrôles clairs pour utilisateurs, rôles et paramètres.
-- Donner aux propriétaires reporting et visibilité d'audit sans les forcer dans les détails opérationnels.
+Si la livraison est partielle, précisez aussi les quantités livrées. Notre guide explique [le rôle du devis, du bon de commande, du bon de livraison et de la facture](/blog/devis-bon-commande-bon-livraison-facture).
 
-## L'accès doit correspondre à la responsabilité
+## La caisse enregistre ce qui a été reçu
 
-Le produit doit rendre les actions sensibles traçables. Approbations, remises, suppressions, exports et changements de permissions nécessitent tous un acteur et un horodatage clairs.
+Le client verse 300 DT sur les 950 DT convenus. La personne qui reçoit le paiement relève sa date, son mode et sa référence. Elle vérifie que l’acompte est rattaché au bon dossier et que le solde attendu est de 650 DT.
 
-> **Design d'équipe**
->
-> Les meilleurs outils métier réduisent la friction tout en gardant la responsabilité visible.
+Quand le commercial reçoit ensuite une copie du justificatif, il peut retrouver le règlement existant sans le saisir une seconde fois.
+
+## La direction contrôle les écarts
+
+En fin de journée, rapprochez les règlements des justificatifs. Si le tableau affiche encore 950 DT à recevoir, recherchez d’abord l’acompte. Si le solde est nul, vérifiez sur quelle base la facture a été soldée.
+
+Dans une équipe réduite, une seule personne peut assurer plusieurs tâches. Prévoyez une seconde lecture des corrections sensibles et [vérifiez les droits d’accès aux factures](/blog/building-permission-first-saas-products) à chaque changement de poste.

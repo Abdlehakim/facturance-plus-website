@@ -21,12 +21,13 @@ import {
   publicSiteConfig,
 } from "@/lib/public-site-config";
 import { buildPageMetadata } from "@/lib/seo";
+import { PageBreadcrumbs } from "@/components/public-site/page-breadcrumbs";
 
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Contact",
+  title: "Contact en Tunisie – Téléphone, WhatsApp et e-mail",
   description:
-    "Une question sur Facturance Plus ou besoin d’assistance ? Contactez l’équipe par e-mail, par téléphone ou sur WhatsApp.",
+    "Contactez l’équipe Facturance Plus en Tunisie pour choisir une offre, demander un devis personnalisé ou obtenir de l’aide sur votre compte.",
   path: "/contact",
 });
 
@@ -96,6 +97,7 @@ export default function ContactPage() {
 
   return (
     <div className="homepage-sections">
+      <PageBreadcrumbs name="Contact" />
       <HomepageNavigation customSections={sections} navigationLabel="Sections de la page de contact" />
       <section id="accueil" aria-labelledby="contact-title"
         className="flex min-h-[calc(100svh-var(--home-header))] items-center bg-linear-to-b from-blue-50 to-slate-50 px-5 py-8 sm:px-8 xl:px-16">
@@ -106,7 +108,9 @@ export default function ContactPage() {
               Comment pouvons-nous vous aider ?
             </h1>
             <p className="mt-3 text-balance leading-7 text-muted-foreground">
-              L’équipe {publicSiteConfig.brandName} répond à vos questions sur les tarifs, l’installation et votre compte.
+              L’équipe {publicSiteConfig.brandName} répond à vos questions sur les{" "}
+              <Link href="/pricing" className="font-medium text-primary underline underline-offset-4">tarifs</Link>,
+              l’installation et votre compte.
             </p>
           </header>
 

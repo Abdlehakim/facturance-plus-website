@@ -1,6 +1,7 @@
 ---
 title: "Comment gérer la trésorerie d’une PME en Tunisie ?"
 slug: "gestion-tresorerie-pme-tunisie"
+image: "cloudinary"
 description: "Méthode pratique pour suivre les encaissements, les dépenses, les échéances et les besoins de trésorerie d’une PME en Tunisie."
 category: "Paiements"
 publishedAt: "2026-09-30"
@@ -138,7 +139,7 @@ Fixez un rendez-vous mensuel, toujours le même jour, et regardez ces cinq chiff
 
 Le stock est de l’argent immobilisé. Chaque article qui dort en rayon a été payé et n’a pas encore été vendu. Un surstock n’apparaît dans aucun tableau de bord parce que rien ne s’y passe — c’est précisément ce qui le rend dangereux.
 
-Réduire un stock excédentaire est l’un des rares leviers qui libère de la trésorerie sans vendre davantage ni emprunter. Nos [sept bonnes pratiques de gestion de stock](/blog/gestion-stock-bonnes-pratiques) détaillent la démarche.
+Avant de passer une nouvelle commande, comparez les quantités disponibles aux ventes prévues pendant le délai de livraison. Vous pouvez ainsi [calculer un seuil de réapprovisionnement](/logiciel-gestion-stock-tunisie#seuils-title) et différer les achats qui immobiliseraient inutilement votre trésorerie. Nos [sept bonnes pratiques de gestion de stock](/blog/gestion-stock-bonnes-pratiques) détaillent la démarche.
 
 ## Comment un logiciel de gestion peut aider
 
@@ -146,7 +147,7 @@ Soyons précis sur ce point, parce que le sujet attire les promesses. Un logicie
 
 Ce qu’il apporte est plus modeste et plus immédiatement utile : des chiffres justes et disponibles, là où un tableur demande une mise à jour manuelle que personne ne tient dans la durée.
 
-Dans Facturance Plus, les factures, les clients et les règlements vivent au même endroit. Les encaissements sont enregistrés sur les documents qu’ils soldent, ce qui permet de savoir ce qui a été payé, ce qui reste dû et depuis quand, sans reconstituer l’information à partir de plusieurs fichiers. Les articles et les stocks sont tenus dans la même application, et lorsque vous gérez plusieurs entreprises, chacune conserve ses propres documents et ses propres chiffres.
+Dans Facturance Plus, vous pouvez [suivre les règlements de chaque facture](/logiciel-facturation-tunisie#paiements-title), même si le client paie en plusieurs fois. Les encaissements sont enregistrés sur les documents qu’ils soldent, ce qui permet de savoir ce qui a été payé, ce qui reste dû et depuis quand, sans reconstituer l’information à partir de plusieurs fichiers. Les articles et les stocks sont tenus dans la même application, et lorsque vous gérez plusieurs entreprises, chacune conserve ses propres documents et ses propres chiffres.
 
 La prévision, les arbitrages et les décisions restent de votre ressort. L’outil se contente de vous donner une base fiable pour les prendre.
 

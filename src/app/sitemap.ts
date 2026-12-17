@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { getAllBlogPosts } from "@/lib/blog";
-import { publicSiteConfig } from "@/lib/public-site-config";
+import { absoluteUrl } from "@/lib/seo";
 
 /**
  * The public Facturance Plus pages this site owns. The client application no
@@ -16,6 +16,11 @@ import { publicSiteConfig } from "@/lib/public-site-config";
 const PUBLIC_PATHS: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
   { path: "/logiciel-facturation-tunisie", priority: 0.9 },
+  { path: "/modele-facture-tunisie", priority: 0.8 },
+  { path: "/generateur-facture-tunisie", priority: 0.8 },
+  { path: "/calcul-tva-tunisie", priority: 0.8 },
+  { path: "/modele-devis-tunisie", priority: 0.8 },
+  { path: "/montant-en-lettres-tunisie", priority: 0.8 },
   { path: "/logiciel-gestion-commerciale-tunisie", priority: 0.9 },
   { path: "/logiciel-gestion-stock-tunisie", priority: 0.9 },
   { path: "/comparatif-logiciel-facturation-tunisie", priority: 0.8 },
@@ -35,14 +40,10 @@ const PUBLIC_PATHS: { path: string; priority: number }[] = [
   { path: "/data-requests", priority: 0.3 },
 ];
 
-function urlFor(path: string): string {
-  return new URL(path, publicSiteConfig.siteUrl).toString();
-}
-
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticEntries: MetadataRoute.Sitemap = PUBLIC_PATHS.map(
     ({ path, priority }) => ({
-      url: urlFor(path),
+      url: absoluteUrl(path),
       changeFrequency: path === "/" ? "weekly" : "yearly",
       priority,
     }),
@@ -52,13 +53,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // post appears here without a second list to maintain.
   const articleEntries: MetadataRoute.Sitemap = getAllBlogPosts().map(
     (post) => {
-      const publishedAt = new Date(post.publishedAt);
+      const lastModified = new Date(post.updatedAt ?? post.publishedAt);
 
       return {
-        url: urlFor(`/blog/${post.slug}`),
-        ...(Number.isNaN(publishedAt.getTime())
+        url: absoluteUrl(`/blog/${post.slug}`),
+        ...(post.image ? { images: [absoluteUrl(post.image)] } : {}),
+        ...(Number.isNaN(lastModified.getTime())
           ? {}
-          : { lastModified: publishedAt }),
+          : { lastModified }),
         changeFrequency: "yearly",
         priority: 0.6,
       };

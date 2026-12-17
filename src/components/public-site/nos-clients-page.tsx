@@ -149,7 +149,7 @@ function StateCard({
   );
 }
 
-function pageHref(page: number, sector?: string): string {
+export function pageHref(page: number, sector?: string): string {
   const params = new URLSearchParams();
   if (sector) params.set("secteur", sector);
   if (page > 1) params.set("page", String(page));

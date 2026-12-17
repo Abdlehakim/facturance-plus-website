@@ -18,7 +18,7 @@ import matter from "gray-matter";
 
 const CONTENT_DIR = path.join(process.cwd(), "src", "content", "blog");
 
-/** Front matter. `featured` and `image` are the only optional fields. */
+/** Front matter. Record updatedAt only for substantive editorial revisions. */
 export type BlogArticleMeta = {
   title: string;
   slug: string;
@@ -26,10 +26,11 @@ export type BlogArticleMeta = {
   category: string;
   /** ISO date, e.g. "2026-09-30". */
   publishedAt: string;
+  updatedAt?: string;
   author: string;
   readTime: string;
   featured?: boolean;
-  /** Root-relative path to a real file under public/, when one exists. */
+  /** Local path or resolved Cloudinary cover URL. */
   image?: string;
 };
 
@@ -74,16 +75,26 @@ function parseMeta(data: Record<string, unknown>, file: string): BlogArticleMeta
     );
   }
 
+  const updatedAt = data.updatedAt;
+  if (updatedAt !== undefined && (
+    typeof updatedAt !== "string" ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(updatedAt) ||
+    !Number.isFinite(Date.parse(updatedAt)) ||
+    new Date(updatedAt).toISOString().slice(0, 10) !== updatedAt ||
+    Date.parse(updatedAt) < Date.parse(data.publishedAt as string)
+  )) {
+    throw new Error(`Article "${file}": date de mise à jour invalide.`);
+  }
+
   if (data.featured !== undefined && typeof data.featured !== "boolean") {
     throw new Error(`Article "${file}": "featured" doit être un booléen.`);
   }
 
-  if (data.image !== undefined) {
-    if (typeof data.image !== "string" || !data.image.startsWith("/")) {
-      throw new Error(
-        `Article "${file}": "image" doit être un chemin commençant par "/".`,
-      );
-    }
+  let image = data.image;
+  if (image === "cloudinary" && /^[a-z0-9-]+$/.test(data.slug as string)) {
+    image = `https://res.cloudinary.com/j3zhi4du/image/upload/f_jpg,q_auto,w_1200/${data.slug}.jpg`;
+  } else if (image !== undefined && (typeof image !== "string" || !/^\/(?!\/)/.test(image))) {
+    throw new Error(`Article "${file}": "image" doit être un chemin local ou "cloudinary".`);
   }
 
   return {
@@ -92,10 +103,11 @@ function parseMeta(data: Record<string, unknown>, file: string): BlogArticleMeta
     description: data.description as string,
     category: data.category as string,
     publishedAt: data.publishedAt as string,
+    ...(typeof updatedAt === "string" ? { updatedAt } : {}),
     author: data.author as string,
     readTime: data.readTime as string,
     ...(data.featured === true ? { featured: true } : {}),
-    ...(typeof data.image === "string" ? { image: data.image } : {}),
+    ...(typeof image === "string" ? { image } : {}),
   };
 }
 

@@ -1,7 +1,8 @@
 ---
-title: "Facturation en Tunisie : quelles sont les mentions obligatoires sur une facture ?"
+title: "Mentions obligatoires sur une facture en Tunisie"
 slug: "mentions-obligatoires-facture-tunisie"
-description: "Les informations à contrôler sur chaque facture émise en Tunisie, les oublis qui reviennent le plus souvent, et une méthode simple pour ne plus avoir à y penser."
+image: "cloudinary"
+description: "Avant d’envoyer votre facture, vérifiez les coordonnées du vendeur et du client, le numéro, la date, les montants et la TVA avec notre liste de contrôle."
 category: "Facturation"
 publishedAt: "2026-09-30"
 author: "Équipe Facturance Plus"
@@ -67,6 +68,8 @@ Les taux de TVA dépendent de la nature du bien ou du service, et certaines opé
 >
 > Les obligations fiscales peuvent évoluer. Vérifiez les règles applicables auprès des sources officielles tunisiennes ou de votre conseiller comptable. Cet article présente une méthode de travail, il ne remplace pas un avis professionnel et ne constitue pas un conseil fiscal.
 
+Pour vérifier une ligne, utilisez le [calculateur de TVA en dinars tunisiens](/calcul-tva-tunisie) avec le taux correspondant.
+
 ## Les conditions de règlement
 
 Indiquer comment et quand la facture doit être payée n’est pas une formalité : c’est ce qui vous permet de relancer un impayé sans discussion. Une échéance explicite, les moyens de paiement acceptés, et les coordonnées bancaires si le virement est attendu, suffisent dans la plupart des cas.
@@ -98,10 +101,12 @@ La plupart des erreurs se détectent en moins d’une minute, à condition de sa
 
 Un outil de facturation ne vous dispense pas de connaître vos obligations, et aucun logiciel ne peut garantir à votre place la conformité fiscale de votre activité. En revanche, il supprime la classe d’erreurs qui vient de la ressaisie : les informations de votre entreprise, celles de vos clients et celles de vos articles sont enregistrées une fois et réutilisées, et la numérotation est attribuée par le système plutôt que retenue de tête.
 
-Facturance Plus fonctionne sur ce principe. Les fiches clients, fournisseurs et articles alimentent les documents que vous émettez — devis, factures, bons de commande et bons de livraison — et la séquence de numérotation est gérée par l’application, y compris lorsque plusieurs entreprises sont rattachées au même compte. Ce qui reste de votre côté, c’est la décision commerciale et la vérification finale.
+Dans Facturance Plus, vous pouvez [créer une facture à partir des fiches clients et articles](/logiciel-facturation-tunisie#factures-title). L’application attribue un numéro à chaque document selon son type et l’entreprise concernée. Avant l’envoi, vérifiez que les coordonnées reprises sur la facture sont toujours à jour et que les quantités correspondent à la livraison.
 
 **Pour aller plus loin**
 
+- [Modèle de facture gratuit en Word, Excel et PDF](/modele-facture-tunisie)
+- [Créer une facture en ligne et l’enregistrer en PDF](/generateur-facture-tunisie)
 - [Les fonctionnalités de Facturance Plus](/features)
 - [Logiciel de facturation en Tunisie](/logiciel-facturation-tunisie)
 - [Devis, bon de commande, bon de livraison et facture : quelles différences ?](/blog/devis-bon-commande-bon-livraison-facture)

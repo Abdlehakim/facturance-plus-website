@@ -1,28 +1,27 @@
 ---
-title: "Ce que nous construisons ensuite pour Facturance"
+title: "Facturance Plus en juin 2026, les priorités de l’équipe"
 slug: "what-we-are-building-next-for-facturance"
-description: "Notes sur les tableaux de bord, API, synchronisation desktop, workflows mobiles et expansion internationale."
+image: "cloudinary"
+description: "Retour sur les priorités de juin 2026 pour Facturance Plus, du tableau de bord au suivi des données entre plusieurs entreprises et appareils."
 category: "Actualités produit"
 publishedAt: "2026-06-24"
 author: "Équipe Facturance"
-readTime: "3 min de lecture"
+updatedAt: "2026-12-17"
+readTime: "1 min de lecture"
 ---
 
-Facturance est façonné comme une plateforme métier internationale avec des expériences SaaS, desktop et futures mobiles. Le prochain travail produit se concentre sur les fondations qui rendent cette ambition fiable.
+En juin 2026, trois situations ont guidé nos réflexions sur Facturance Plus. Un dirigeant consulte ses encaissements, une équipe partage plusieurs dossiers et un vendeur reprend son travail après une coupure. Cette note présente nos priorités à cette date. Pour connaître les fonctions disponibles aujourd’hui, consultez le [catalogue des fonctionnalités](/features).
 
-## Les prochaines priorités de la plateforme
+## Comprendre un chiffre du tableau de bord
 
-Nous priorisons une architecture qui prend en charge l'isolation des entreprises, l'accès par rôles, la synchronisation desktop, la validation réutilisable et l'internationalisation avant d'ajouter des workflows plus avancés.
+Un dirigeant veut savoir pourquoi les ventes du mois dépassent les encaissements. Notre objectif est de rendre visibles la période concernée, l’entreprise sélectionnée et les documents qui expliquent le chiffre. Une facture émise en juin et réglée en juillet illustre l’importance de distinguer les deux dates.
 
-- Une base plus solide pour le tableau de bord client.
-- Un espace admin dédié aux opérations de plateforme.
-- Des API qui gardent les données client et admin séparées.
-- Des packages partagés pour permissions, validation, traductions et règles métier.
+## Passer d’une entreprise à l’autre
 
-## La préparation internationale compte
+Lorsqu’une équipe suit plusieurs sociétés, elle doit pouvoir identifier le dossier actif avant de créer un document. La séparation entre administration de la plateforme et gestion des dossiers clients fait partie de cette réflexion. Nous détaillons ce sujet à travers [deux sociétés qui vendent au même client](/blog/designing-finance-systems-for-multi-company-operations).
 
-Factures, devises, règles fiscales, formats de date, langues et fuseaux horaires influencent tous la façon dont un logiciel métier se ressent en opérations réelles. La plateforme doit être prête tôt pour cette complexité.
+## Retrouver ses données sur plusieurs appareils
 
-> **Vision long terme**
->
-> Facturance est conçu pour évoluer délibérément : fondations sécurisées d'abord, workflows soignés ensuite, puis expansion seulement lorsque l'architecture peut la soutenir.
+Après une interruption de réseau, une équipe doit pouvoir distinguer les opérations enregistrées sur ordinateur de celles déjà visibles en ligne. Notre [exemple de rapprochement entre ordinateur et web](/blog/cloud-data-source-of-truth) montre pourquoi ce suivi compte.
+
+Nous avons également étudié les usages mobiles et l’adaptation des langues, des dates et des devises à d’autres marchés. Ces pistes restent présentées ici sans engagement de calendrier.

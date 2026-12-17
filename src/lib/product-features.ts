@@ -362,6 +362,7 @@ export const productFeatureCategories: readonly ProductFeatureCategory[] = [
       features.purchaseInvoices, features.expenses, features.orders,
       features.stockEntries, features.supplierPayments, features.paymentTracking,
     ],
+    more: [{ label: "Suivre les règlements fournisseurs", href: "/logiciel-gestion-commerciale-tunisie#paiements-title" }],
   },
   {
     id: "partners",
@@ -403,6 +404,10 @@ export const productFeatureCategories: readonly ProductFeatureCategory[] = [
       features.clientPayments, features.supplierPayments, features.treasuryAccounts, features.treasuryMovements,
       features.transfers, features.paymentMethods, features.bills, features.commercialEffects,
     ],
+    more: [
+      { label: "Prévoir la trésorerie d’une PME", href: "/blog/gestion-tresorerie-pme-tunisie" },
+      { label: "Relancer une facture impayée", href: "/blog/relance-facture-impayee" },
+    ],
   },
   {
     id: "reports",
@@ -416,6 +421,7 @@ export const productFeatureCategories: readonly ProductFeatureCategory[] = [
       features.salesTax, features.purchaseTax, features.clientStatements, features.supplierStatements,
       features.reportPdf, features.dashboard, features.documentIndicators, features.paymentIndicators,
     ],
+    more: [{ label: "Calculer la TVA à partir du HT ou du TTC", href: "/calcul-tva-tunisie" }],
   },
   {
     id: "companies",
@@ -428,6 +434,10 @@ export const productFeatureCategories: readonly ProductFeatureCategory[] = [
     features: [
       features.companies, features.exercises, features.companyProfile,
       features.sync, features.sharedData, features.emailSettings,
+    ],
+    more: [
+      { label: "Gérer plusieurs entreprises", href: "/blog/logiciel-gestion-multi-entreprise" },
+      { label: "Comparer les modes local, web et synchronisé", href: "/blog/logiciel-facturation-local-web-synchronise-tunisie" },
     ],
   },
 ];

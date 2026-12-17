@@ -5,6 +5,7 @@ import {
   Banknote,
   BookOpen,
   Boxes,
+  Calculator,
   ChevronRight,
   CircleHelp,
   Database,
@@ -31,9 +32,9 @@ import { buildPageMetadata } from "@/lib/seo";
 import { CLIENT_DOWNLOADS_URL } from "@/lib/urls";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Ressources utiles",
+  title: "Outils gratuits et guides de facturation en Tunisie",
   description:
-    "Guides de facturation, facturation électronique, gestion de stock, pages produit, aide et documents légaux de Facturance Plus, réunis au même endroit.",
+    "Créez un devis ou une facture en dinars, calculez la TVA et convertissez un montant en lettres. Consultez aussi nos guides de facturation et de gestion de stock.",
   path: "/resources",
 });
 
@@ -143,6 +144,45 @@ function buildGroups(): ResourceGroup[] {
           description: "Sept solutions comparées selon les mêmes critères.",
           href: "/comparatif-logiciel-facturation-tunisie",
           icon: Scale,
+        },
+      ],
+    },
+    {
+      id: "outils-facturation",
+      icon: Calculator,
+      accentClassName: "bg-blue-50 text-blue-700",
+      title: "Outils de facturation gratuits",
+      description: "Préparez vos devis et factures en dinars, vérifiez la TVA ou écrivez un montant en lettres.",
+      links: [
+        {
+          label: "Calcul de la TVA en Tunisie",
+          description: "Convertir un montant HT en TTC ou retrouver le HT en dinars.",
+          href: "/calcul-tva-tunisie",
+          icon: Calculator,
+        },
+        {
+          label: "Générateur de facture gratuit",
+          description: "Créer une facture en dinars avec TVA et net à payer en lettres, puis l’enregistrer en PDF.",
+          href: "/generateur-facture-tunisie",
+          icon: ReceiptText,
+        },
+        {
+          label: "Modèle de facture en Tunisie",
+          description: "Télécharger gratuitement le modèle en Word, Excel ou PDF.",
+          href: "/modele-facture-tunisie",
+          icon: Download,
+        },
+        {
+          label: "Montant en lettres en dinars tunisiens",
+          description: "Convertir les dinars et les millimes en toutes lettres et copier le résultat en français.",
+          href: "/montant-en-lettres-tunisie",
+          icon: FileText,
+        },
+        {
+          label: "Modèle de devis gratuit",
+          description: "Préparer un devis en dinars, l’imprimer ou l’enregistrer en PDF.",
+          href: "/modele-devis-tunisie",
+          icon: FileSignature,
         },
       ],
     },
@@ -374,7 +414,7 @@ export default function ResourcesPage() {
   return (
     <CategoryPage
       label="Ressources utiles"
-      title="Guides, aide et documents pratiques"
+      title="Outils gratuits, guides et aide"
       intro={
         <>
           Choisissez une catégorie ou retrouvez tous nos articles sur le{" "}

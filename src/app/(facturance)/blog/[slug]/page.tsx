@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, ArrowUp, CalendarDays, Clock3, UserRound } from "lucide-react";
@@ -13,7 +14,7 @@ import {
   type BlogArticle,
 } from "@/lib/blog";
 import { publicSiteConfig } from "@/lib/public-site-config";
-import { absoluteUrl, buildPageMetadata } from "@/lib/seo";
+import { absoluteUrl, buildBreadcrumbs, buildPageMetadata } from "@/lib/seo";
 import { CLIENT_SIGNUP_URL } from "@/lib/urls";
 
 type BlogArticlePageProps = {
@@ -50,6 +51,7 @@ export async function generateMetadata({
     image: post.image,
     article: {
       publishedTime: post.publishedAt,
+      ...(post.updatedAt ? { modifiedTime: post.updatedAt } : {}),
       authors: post.author ? [post.author] : [],
     },
   });
@@ -58,8 +60,8 @@ export async function generateMetadata({
 /**
  * BlogPosting for one article, built only from fields the front matter
  * actually carries. `image` appears when the article declares one and is left
- * out otherwise; no article records a modified date, so `dateModified` is
- * absent rather than invented, and the author is an Organization because every
+ * out otherwise. Only substantive revisions carry a modification date.
+ * The author is an Organization because every
  * byline names a team.
  */
 function ArticleStructuredData({
@@ -71,12 +73,21 @@ function ArticleStructuredData({
 }) {
   const articleUrl = absoluteUrl(`/blog/${slug}`);
 
-  const structuredData = {
+  const breadcrumbs = buildBreadcrumbs(
+    [{ name: "Accueil", href: "/" }, { name: "Blog", href: "/blog" }],
+    post.title,
+  );
+  const article = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${articleUrl}#article`,
+    isPartOf: { "@id": absoluteUrl("/blog#blog") },
     headline: post.title,
+    articleSection: post.category,
+    url: articleUrl,
     description: post.description,
     datePublished: post.publishedAt,
+    ...(post.updatedAt ? { dateModified: post.updatedAt } : {}),
     inLanguage: "fr",
     mainEntityOfPage: {
       "@type": "WebPage",
@@ -88,6 +99,7 @@ function ArticleStructuredData({
       : {}),
     publisher: {
       "@type": "Organization",
+      "@id": absoluteUrl("/#organization"),
       name: publicSiteConfig.publisherName,
       url: publicSiteConfig.siteUrl,
       logo: {
@@ -103,7 +115,7 @@ function ArticleStructuredData({
     <script
       type="application/ld+json"
       // Serialized from values this repository controls, never from input.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify([article, breadcrumbs]).replace(/</g, "\\u003c") }}
     />
   );
 }
@@ -128,7 +140,8 @@ export default async function BlogArticlePage({
   const publishedAt = formatPublishedAt(post.publishedAt);
 
   const headings = Array.from(post.content.matchAll(/^##[ \t]+(.+)$/gm));
-  const intro = post.content.slice(0, headings[0]?.index);
+  const intro = post.content.slice(0, headings[0]?.index).trim();
+  const separateIntro = Boolean(post.image && intro);
   const chapters = headings.map((heading, index) => ({
     id: "chapitre-" + (index + 1),
     title: heading[1].trim(),
@@ -136,74 +149,93 @@ export default async function BlogArticlePage({
   }));
   const sections = [
     ["accueil", "Présentation"],
+    ...(separateIntro ? [["introduction", "Introduction"] as const] : []),
     ...chapters.map(({ id, title }) => [id, title] as const),
     ["essai", "Découvrir Facturance Plus"],
     ["pied-de-page", "Pied de page"],
   ] as const;
-  const primary = buttonVariants({ size: "lg" });
   const secondary = buttonVariants({ variant: "outline", size: "lg" });
   const panel = "flex min-h-[calc(100svh-var(--home-header))] items-center px-5 py-9 sm:px-8 xl:px-12";
 
   return (
     <article className="homepage-sections">
       <ArticleStructuredData post={post} slug={slug} />
-      <div className="homepage-sections relative bg-slate-50">
-        <section id="accueil" aria-labelledby="article-title" className={panel}>
-          <div className="mx-auto w-full max-w-[84rem]">
-            <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_min(40%,26rem)] xl:gap-10">
-              <div className="min-w-0">
-                <header>
-                  <div className="flex flex-wrap items-center gap-4">
-                    <Link href="/blog" className={buttonVariants({ variant: "outline" })}>
-                      <ArrowLeft aria-hidden="true" /> Retour au blog
-                    </Link>
-                    <span className="border-l border-blue-200 pl-4 text-xs font-bold uppercase tracking-[0.14em] text-primary">
-                      {post.category}
-                    </span>
-                  </div>
-                  <h1 id="article-title" className="mt-5 text-balance text-3xl font-bold tracking-tight text-[#0b294d] sm:text-4xl xl:text-[2.5rem] xl:leading-[1.14]">
-                    {post.title}
-                  </h1>
-                  <p className="mt-4 border-l-[3px] border-primary pl-4 leading-7 text-slate-600">{post.description}</p>
-                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-blue-100 pb-4 [&_svg]:text-primary">
-                    {post.author && (
-                      <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-                        <UserRound className="size-4" aria-hidden="true" />
-                        {post.author}
-                      </span>
-                    )}
-                    {publishedAt && (
-                      <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-                        <CalendarDays className="size-4" aria-hidden="true" />
-                        {publishedAt}
-                      </span>
-                    )}
-                    {post.readTime && (
-                      <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
-                        <Clock3 className="size-4" aria-hidden="true" />
-                        {post.readTime}
-                      </span>
-                    )}
-                  </div>
-                </header>
-                {intro.trim() && (
-                  <div className="text-[0.9375rem] [&>p]:mt-4 [&>p]:leading-7 [&>p]:text-slate-700">
-                    <MarkdownContent content={intro} />
-                  </div>
-                )}
-                {chapters.length > 0 && (
-                  <div className="mt-6 flex flex-wrap gap-3">
-                    <a href={"#" + chapters[0].id} className={primary}>
-                      Commencer la lecture <ArrowRight aria-hidden="true" />
-                    </a>
-                    <a href="#sommaire" className={secondary + " lg:hidden"}>Sommaire</a>
-                  </div>
-                )}
-              </div>
-              <ArticleNavigation sections={sections} />
-            </div>
+      <section id="accueil" aria-labelledby="article-title" className={panel + " bg-slate-50 lg:py-4"}>
+        <div className="mx-auto flex w-full min-w-0 max-w-[84rem] flex-col justify-center gap-5 lg:min-h-[calc(100svh-var(--home-header)-2rem)]">
+          <div className={post.image ? "relative mx-auto aspect-video w-full max-w-[min(56rem,110svh)] overflow-hidden rounded-xl bg-blue-50 shadow-sm lg:aspect-auto lg:min-h-32 lg:max-h-[min(24rem,43svh)] lg:grow" : "self-center"}>
+            {post.image && (
+              <Image
+                src={post.image}
+                alt=""
+                fill
+                loading="eager"
+                fetchPriority="high"
+                sizes="(min-width: 60rem) min(56rem, 110svh), 100vw"
+                className="object-cover"
+              />
+            )}
+            <Link href="/blog" className={buttonVariants({
+              variant: "outline",
+              className: post.image ? "absolute left-3 top-3 border-white/70 bg-white/95 text-[#0b294d] shadow-md backdrop-blur-sm hover:bg-white focus-visible:ring-inset sm:left-5 sm:top-5" : "",
+            })}>
+              <ArrowLeft aria-hidden="true" /> Retour au blog
+            </Link>
           </div>
-        </section>
+          <header className="mx-auto w-full max-w-5xl text-center">
+            <p className="flex items-center justify-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-primary before:h-px before:w-8 before:bg-blue-300 after:h-px after:w-8 after:bg-blue-300">
+              {post.category}
+            </p>
+            <h1 id="article-title" className="mx-auto mt-2 max-w-[38ch] text-balance text-3xl font-bold leading-tight tracking-tight text-[#0b294d] sm:text-4xl xl:text-[clamp(2rem,5svh,2.625rem)] xl:leading-[1.12]">
+              {post.title}
+            </h1>
+            <p className="mx-auto mt-3 max-w-3xl text-pretty leading-6 text-slate-600">{post.description}</p>
+            <div className="mt-4 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 [&_svg]:text-primary">
+              {post.author && (
+                <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+                  <UserRound className="size-4" aria-hidden="true" />
+                  {post.author}
+                </span>
+              )}
+              {publishedAt && (
+                <span className="inline-flex flex-wrap items-center gap-2 text-sm text-muted-foreground">
+                  <CalendarDays className="size-4" aria-hidden="true" />
+                  <time dateTime={post.publishedAt}>{publishedAt}</time>
+                  {post.updatedAt && (
+                    <time dateTime={post.updatedAt}>· Mis à jour le {formatPublishedAt(post.updatedAt)}</time>
+                  )}
+                </span>
+              )}
+              {post.readTime && (
+                <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
+                  <Clock3 className="size-4" aria-hidden="true" />
+                  {post.readTime}
+                </span>
+              )}
+            </div>
+          </header>
+          {intro && !separateIntro && (
+            <div className="space-y-4 text-[0.9375rem] [&>p]:leading-7 [&>p]:text-slate-700">
+              <MarkdownContent content={intro} />
+            </div>
+          )}
+          {chapters.length > 0 && (
+            <a href="#sommaire" className={secondary + " self-center lg:hidden"}>Sommaire</a>
+          )}
+        </div>
+      </section>
+
+      <div className="homepage-sections relative bg-slate-50">
+        <ArticleNavigation sections={sections} />
+        {separateIntro && (
+          <section id="introduction" aria-label="Introduction" className={panel}>
+            <div className="mx-auto w-full max-w-[84rem] lg:grid lg:grid-cols-[minmax(0,1fr)_min(40%,26rem)] lg:gap-8 xl:gap-10">
+              <div className="min-w-0 [overflow-wrap:anywhere] [&>p]:text-slate-700">
+                <h2 className="mb-4 text-3xl font-bold text-[#0b294d]">Introduction</h2>
+                <MarkdownContent content={intro} />
+              </div>
+            </div>
+          </section>
+        )}
 
         {chapters.map(({ id, title, content }, index) => (
           <section key={id} id={id} aria-label={title} className={panel + " border-t border-blue-100"}>

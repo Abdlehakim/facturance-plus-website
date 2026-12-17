@@ -16,7 +16,7 @@ export default function FeaturesPage() {
   return (
     <CategoryPage
       label="Fonctionnalités"
-      title="Tout le cycle commercial réuni dans un seul outil"
+      title="Les fonctionnalités de Facturance Plus"
       intro="Du premier devis au règlement, explorez les outils de Facturance Plus pour gérer votre entreprise."
       note="Les fonctionnalités disponibles dépendent de votre environnement et de votre configuration."
       groups={groups.map(group => ({

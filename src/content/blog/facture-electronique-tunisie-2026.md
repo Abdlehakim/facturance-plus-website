@@ -1,16 +1,17 @@
 ---
 title: "Facture électronique en Tunisie en 2026 : guide pratique pour les entreprises"
 slug: "facture-electronique-tunisie-2026"
-description: "Ce qu’est réellement une facture électronique, en quoi elle diffère d’un PDF, et le travail de préparation qu’une entreprise peut engager dès aujourd’hui sans attendre."
+image: "cloudinary"
+description: "Facturation électronique en Tunisie en 2026. Comprenez la différence entre PDF et TEIF, consultez la note commune n° 2 et préparez vos données clients."
 category: "Facturation électronique"
 publishedAt: "2026-09-30"
 author: "Équipe Facturance Plus"
 readTime: "10 min de lecture"
 ---
 
-La facture électronique revient régulièrement dans les discussions entre chefs d’entreprise et comptables, souvent accompagnée d’une certaine confusion. Beaucoup pensent déjà la pratiquer parce qu’ils envoient leurs factures en PDF par e-mail. D’autres l’imaginent comme une contrainte technique lointaine, qui concernerait seulement les grandes structures.
+Vous envoyez vos factures en PDF par e-mail. Est-ce suffisant pour la facturation électronique en Tunisie ? L’envoi seul ne permet pas de prouver que la facture a été signée et transmise via le dispositif prévu pour votre activité.
 
-Les deux perceptions passent à côté de l’essentiel. Ce guide explique ce que recouvre réellement le terme, ce qui change pour une entreprise, et surtout quel travail de préparation peut être engagé dès maintenant — indépendamment du calendrier réglementaire, et sans dépendre d’un outil particulier.
+Commencez par vérifier quelles opérations sont concernées. Examinez ensuite un exemple de facture avec votre comptable et demandez à votre éditeur de logiciel quelles étapes il prend en charge.
 
 ## Qu’est-ce qu’une facture électronique ?
 
@@ -20,19 +21,15 @@ C’est cette structuration qui fait toute la différence. Elle permet au systè
 
 ## La différence avec une facture PDF envoyée par e-mail
 
-Un PDF est une image du document. Il est parfaitement lisible par une personne, mais un système ne peut pas en extraire les données de façon fiable : il faut soit les retaper, soit recourir à une reconnaissance de caractères qui se trompe. Envoyer un PDF, c’est dématérialiser le support, pas la donnée.
+Un PDF peut contenir du texte, une image scannée ou même des données structurées. Pour intégrer automatiquement le montant à payer, le logiciel de votre client doit pouvoir le distinguer du total HT, de la TVA et des acomptes.
 
-Une facture électronique au sens réglementaire porte les données elles-mêmes, dans un format défini, et s’accompagne généralement de garanties sur l’authenticité de l’origine, l’intégrité du contenu et la lisibilité dans la durée. Un PDF simple, envoyé depuis une boîte e-mail ordinaire, n’apporte pas ces garanties.
+En Tunisie, le format TEIF organise ces données dans un fichier XML. Demandez à votre éditeur une démonstration sur une facture test. Qui génère le fichier, qui le signe et comment retrouvez-vous la preuve de sa transmission ?
 
-> **Vérifiez le cadre applicable auprès des sources officielles**
->
-> Le périmètre, le calendrier et les modalités techniques de la facturation électronique en Tunisie relèvent des textes et des dispositifs officiels, et peuvent évoluer. Vérifiez ce qui s’applique à votre entreprise auprès des sources officielles tunisiennes ou de votre conseiller comptable avant toute décision. Cet article décrit une démarche de préparation, pas une obligation réglementaire.
+## Quelles opérations vérifier en 2026 ?
 
-## Pourquoi se préparer même sans obligation immédiate
+La [note commune n° 2 de 2026 publiée sur Jibaya](https://www.jibaya.tn/docs-category/nc_2026/) commente l’élargissement du champ de la facturation électronique prévu par l’article 53 de la loi de finances pour 2026. Dans la liste, ouvrez la note n° 2, disponible en arabe.
 
-Le réflexe naturel consiste à attendre qu’une échéance soit fixée pour s’y mettre. C’est un mauvais calcul, pour une raison simple : la partie longue de la transition n’est pas technique, elle est organisationnelle. Le jour où un dispositif devient applicable, le logiciel se change en quelques semaines ; des données clients incomplètes accumulées depuis cinq ans, elles, ne se corrigent pas en quelques semaines.
-
-Autrement dit, le travail utile aujourd’hui ne consiste pas à choisir une technologie. Il consiste à mettre de l’ordre dans les données et les processus qui alimenteront, le moment venu, n’importe quel dispositif. Et ce travail a un rendement immédiat, même si rien ne change par ailleurs.
+Si vous vendez du matériel et assurez aussi son installation, réunissez un exemple de vente seule, de prestation seule et de facture qui combine les deux. Demandez à votre comptable de vérifier pour chaque cas les règles applicables et la date à retenir. Vous pourrez ensuite tester le circuit de facturation correspondant.
 
 ## Premier chantier : la qualité des données clients et fournisseurs
 
@@ -91,7 +88,7 @@ Il n’est présenté ici ni comme une plateforme de transmission officielle, ni
 **Pour aller plus loin**
 
 - [Les mentions à vérifier sur une facture en Tunisie](/blog/mentions-obligatoires-facture-tunisie)
-- [Logiciel de facturation en Tunisie](/logiciel-facturation-tunisie)
+- [Ce que Facturance Plus permet de faire avec un fichier TEIF](/logiciel-facturation-tunisie#electronique-title)
 - [Les fonctionnalités de Facturance Plus](/features)
 - [Une question ? Contactez l’équipe](/contact)
 
