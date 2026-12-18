@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Markdown, { type Components } from "react-markdown";
 
@@ -70,9 +71,24 @@ const components: Components = {
 
   hr: () => <hr className="mt-8" />,
 
+  img: ({ src, alt }) => typeof src === "string" && (
+    src.startsWith("/blog/") ||
+    src === "https://res.cloudinary.com/j3zhi4du/image/upload/exemple-devis-menuiserie.png" ||
+    src === "https://res.cloudinary.com/j3zhi4du/image/upload/exemple-facture-freelance.png"
+  ) ? (
+    <a href={src} target="_blank" rel="noopener noreferrer" className="block rounded-xl focus-visible:outline-2 focus-visible:outline-primary">
+      <Image src={src} unoptimized={src.startsWith("https://")} alt={alt ?? ""} width={1207} height={src.endsWith("exemple-facture-freelance.png") ? 440 : 620}
+        className="h-auto w-full rounded-xl border border-slate-200 bg-white" />
+      <span className="mt-1 block text-right text-xs font-semibold text-primary underline sm:sr-only">Agrandir la capture (nouvel onglet)</span>
+    </a>
+  ) : null,
+
   // Root-relative targets stay inside the site and go through next/link;
   // anything else is treated as leaving it.
   a: ({ href, children }) => {
+    if (href?.startsWith("/modeles/") && href.endsWith(".pdf")) {
+      return <a href={href} className={LINK} download>{children}</a>;
+    }
     if (href && href.startsWith("/")) {
       return (
         <Link href={href} className={LINK}>
@@ -95,5 +111,27 @@ const components: Components = {
 };
 
 export function MarkdownContent({ content }: { content: string }) {
-  return <Markdown components={components}>{content}</Markdown>;
+  // Plain-text pipe tables in the comparison guides. Keep other Markdown intact.
+  const blocks = content.split(/(^\|[^\n]+\|\r?\n\|(?: *-{3,} *\|)+\r?\n(?:\|[^\n]+\|(?:\r?\n|$))+)/gm);
+  return blocks.map((block, index) => {
+    if (index % 2 === 0) return <Markdown key={index} components={components}>{block}</Markdown>;
+    const [headers, , ...rows] = block.trim().split(/\r?\n/).map(line =>
+      line.slice(1, -1).split("|").map(cell => cell.trim()),
+    );
+    return (
+      <div key={index} className="mt-5 overflow-x-auto rounded-xl border border-blue-100">
+        <table className="w-full bg-white text-left text-xs tabular-nums text-slate-700 [overflow-wrap:normal] sm:text-sm [&_:is(td,th)]:px-2 [&_:is(td,th)]:py-3 sm:[&_:is(td,th)]:px-3 [&_td]:whitespace-nowrap [&_thead_th]:whitespace-nowrap">
+          <thead className="bg-blue-50 text-[#0b294d]">
+            <tr>{headers.map(label => <th key={label} scope="col">{label}</th>)}</tr>
+          </thead>
+          <tbody>{rows.map(([label, ...values]) => (
+            <tr key={label} className="border-t border-blue-100">
+              <th scope="row">{label}</th>
+              {values.map((value, column) => <td key={column}>{value}</td>)}
+            </tr>
+          ))}</tbody>
+        </table>
+      </div>
+    );
+  });
 }

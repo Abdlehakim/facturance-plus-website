@@ -105,6 +105,7 @@ Les trois modes sont proposés à des tarifs différents, exprimés par entrepri
 **Pour aller plus loin**
 
 - [Comparer les tarifs des trois modes](/pricing)
+- [Estimer le coût d’un logiciel de gestion commerciale sur trois ans](/blog/prix-logiciel-gestion-commerciale-tunisie)
 - [Logiciel de facturation en Tunisie : la présentation complète](/logiciel-facturation-tunisie)
 - [Voir toutes les fonctionnalités](/features)
 - [Poser une question à l’équipe](/contact)

@@ -102,7 +102,7 @@ export default function BlogPage() {
             </div>
             {featured.image ? (
               <div className="relative order-first aspect-video bg-blue-50 md:order-last md:aspect-auto">
-                <Image src={featured.image} alt="" fill sizes="(min-width: 768px) 39vw, 100vw"
+                <Image src={featured.image} alt={featured.imageAlt ?? ""} fill sizes="(min-width: 768px) 39vw, 100vw"
                   className="object-contain" loading="eager" fetchPriority="high" />
               </div>
             ) : (
@@ -138,7 +138,7 @@ export default function BlogPage() {
                 <article key={post.slug} className="group relative flex min-w-0 flex-col rounded-xl border border-blue-100 bg-white p-5 shadow-[0_6px_24px_#0b294d08] transition-colors hover:border-blue-300 focus-within:border-primary">
                   {post.image && (
                     <div className="relative -mx-5 -mt-5 mb-4 aspect-video overflow-hidden rounded-t-xl bg-blue-50">
-                      <Image src={post.image} alt="" fill className="object-cover"
+                      <Image src={post.image} alt={post.imageAlt ?? ""} fill className="object-contain"
                         sizes="(min-width: 1536px) 340px, (min-width: 1280px) 24vw, (min-width: 768px) 50vw, 100vw" />
                     </div>
                   )}
@@ -159,6 +159,16 @@ export default function BlogPage() {
           </div>
         </section>
       ))}
+
+      <section id="equipe" aria-labelledby="equipe-title" className="scroll-mt-24 border-t border-blue-100 bg-white px-5 py-12">
+        <div className="mx-auto max-w-3xl text-base leading-7 text-muted-foreground">
+          <h2 id="equipe-title" className="text-2xl font-bold text-[#0b294d]">L’équipe Facturance Plus</h2>
+          <p className="mt-3">Nous développons Facturance Plus et publions ces guides pour les indépendants, commerçants et PME en Tunisie.
+            Nos exemples chiffrés sont fictifs. Les comparatifs indiquent les offres consultées et la date du relevé.</p>
+          <p className="mt-3">Vous avez repéré une erreur ou un tarif qui a changé ?{" "}
+            <Link href="/contact" className="font-semibold text-primary underline underline-offset-4">Signalez-le à l’équipe</Link> en précisant le titre du guide.</p>
+        </div>
+      </section>
 
       <section id="essai" className={trial.section} aria-labelledby="blog-trial">
         <div className={trial.content}>

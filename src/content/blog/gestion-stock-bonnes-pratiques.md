@@ -32,11 +32,15 @@ Tout commence là, et c’est l’étape la plus négligée. Si le même article
 
 Ce nettoyage prend du temps une fois. Sans lui, toutes les pratiques qui suivent reposent sur du sable.
 
+En prêt-à-porter, chaque taille d’un modèle a besoin de sa propre référence. Cet [exemple d’échange en boutique](/blog/logiciel-gestion-commerciale-magasins-boutiques-tunisie#chapitre-3) montre comment un commerçant peut commander la mauvaise taille alors que le stock total est exact.
+
 ## 2. Enregistrer les mouvements au moment où ils ont lieu
 
 Un stock n’est juste que si chaque entrée et chaque sortie est enregistrée quand elle se produit. Noter les sorties « en fin de semaine » garantit des oublis, et un écart qui grandit sans qu’on sache d’où il vient.
 
 Le principe le plus efficace est de rattacher le mouvement au document commercial qui le provoque : une livraison sort la marchandise, une réception la fait entrer. Le stock devient alors la conséquence de l’activité enregistrée, et non une saisie supplémentaire que quelqu’un doit penser à faire.
+
+Quand le fournisseur livre en deux fois, vérifiez les quantités reçues par référence. Cet [exemple de commande en deux livraisons](/blog/logiciel-gestion-achats-fournisseurs-tunisie#chapitre-2) montre comment retrouver ce qui manque encore au dépôt.
 
 ## 3. Définir un seuil pour les articles qui comptent
 
@@ -77,6 +81,8 @@ Il n’est pas nécessaire de suivre vingt ratios. Trois ou quatre questions, po
 
 Un rendez-vous mensuel de trente minutes avec ces quatre questions vaut mieux qu’un tableau de bord complet que personne n’ouvre.
 
+Avant de relever vos seuils de commande, vérifiez si la hausse vient d’un achat ponctuel. Cet [exemple de tableau de bord des ventes](/blog/logiciel-gestion-commerciale-tableau-bord-suivi-ventes-tunisie#chapitre-2) montre comment une seule facture peut masquer une baisse des commandes habituelles.
+
 ## Une vérification rapide
 
 - Chaque article a-t-il une fiche unique, avec une unité claire ?
@@ -98,6 +104,7 @@ Les sept pratiques ci-dessus restent de votre ressort : c’est vous qui fixez l
 
 - [Les fonctionnalités de Facturance Plus](/features)
 - [Logiciel de gestion de stock en Tunisie](/logiciel-gestion-stock-tunisie)
+- [Tester un logiciel de facturation avec gestion de stock sur une vente entre deux dépôts](/blog/logiciel-facturation-gestion-stock-tunisie)
 - [Logiciel de gestion commerciale en Tunisie](/logiciel-gestion-commerciale-tunisie)
 - [Devis, bon de commande, bon de livraison et facture](/blog/devis-bon-commande-bon-livraison-facture)
 - [Voir les tarifs](/pricing)

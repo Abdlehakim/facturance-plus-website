@@ -429,6 +429,10 @@ const differentiators: string[] = [
 ];
 
 const guides: { href: string; label: string }[] = [
+  { href: "/blog/logiciel-facturation-gratuit-ou-payant-tunisie", label: "Facturation gratuite ou payante selon votre volume" },
+  { href: "/blog/logiciel-facturation-suivi-paiements-impayes-tunisie", label: "Répartir un virement entre plusieurs factures" },
+  { href: "/blog/logiciel-facturation-prestataires-services-tunisie", label: "Facturer un forfait et des heures supplémentaires" },
+  { href: "/blog/logiciel-facturation-artisans-petites-entreprises-tunisie", label: "Du devis d’un artisan à la facture finale" },
   { href: "/generateur-facture-tunisie", label: "Créer une facture en PDF" },
   { href: "/modele-devis-tunisie", label: "Préparer un devis en dinars tunisiens" },
   {

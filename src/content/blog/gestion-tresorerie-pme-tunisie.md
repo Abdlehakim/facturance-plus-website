@@ -64,7 +64,7 @@ Le même travail s’applique en sortie, et il est souvent plus négligé parce 
 
 Les postes à recenser :
 
-- Fournisseurs, avec leurs échéances réelles et non théoriques
+- Fournisseurs, avec les échéances vérifiées sur le [relevé des factures et des avoirs](/blog/logiciel-gestion-achats-fournisseurs-tunisie#chapitre-4)
 - Salaires et charges liées
 - Loyer et charges du local
 - Abonnements et services récurrents
@@ -103,6 +103,8 @@ Sur le papier, le mois est équilibré : 22 000 DT disponibles contre 16 000 DT 
 
 ## Surveiller les factures impayées
 
+Pour séparer les encaissements attendus des retards à traiter, consultez cet [exemple de balance âgée clients](/blog/logiciel-facturation-suivi-paiements-impayes-tunisie#chapitre-3). Sur les 1 200 DT dus par un même client, seuls 600 DT sont en retard à la date du relevé.
+
 Les impayés sont le poste où une PME récupère le plus vite de la trésorerie, parce que l’argent est déjà gagné : il suffit d’aller le chercher.
 
 Trois réflexes suffisent à changer la situation :
@@ -127,6 +129,8 @@ Une entreprise peut avoir un chiffre d’affaires en hausse, un bénéfice corre
 
 Cinq chiffres, relevés au même moment chaque mois, valent mieux qu’un tableau de bord complet que personne n’ouvre.
 
+Pour analyser les ventes qui alimentent ces encaissements, consultez notre [exemple de tableau de bord commercial](/blog/logiciel-gestion-commerciale-tableau-bord-suivi-ventes-tunisie). Il distingue le montant facturé, les ventes après avoirs et la valeur moyenne d’une commande.
+
 - **Total à encaisser** — l’ensemble des factures non réglées
 - **Montant échu** — la part déjà en retard, qui est le vrai signal d’alerte
 - **Sorties prévues sur trente jours** — ce que vous devrez payer
@@ -148,6 +152,8 @@ Soyons précis sur ce point, parce que le sujet attire les promesses. Un logicie
 Ce qu’il apporte est plus modeste et plus immédiatement utile : des chiffres justes et disponibles, là où un tableur demande une mise à jour manuelle que personne ne tient dans la durée.
 
 Dans Facturance Plus, vous pouvez [suivre les règlements de chaque facture](/logiciel-facturation-tunisie#paiements-title), même si le client paie en plusieurs fois. Les encaissements sont enregistrés sur les documents qu’ils soldent, ce qui permet de savoir ce qui a été payé, ce qui reste dû et depuis quand, sans reconstituer l’information à partir de plusieurs fichiers. Les articles et les stocks sont tenus dans la même application, et lorsque vous gérez plusieurs entreprises, chacune conserve ses propres documents et ses propres chiffres.
+
+Pour voir comment un même versement peut solder une ancienne facture et régler une partie d’une nouvelle, suivez [les encaissements d’un grossiste au retour de tournée](/blog/logiciel-gestion-commerciale-grossistes-distributeurs-tunisie#chapitre-4).
 
 La prévision, les arbitrages et les décisions restent de votre ressort. L’outil se contente de vous donner une base fiable pour les prendre.
 

@@ -21,6 +21,9 @@ const CONTENT_DIR = path.join(process.cwd(), "src", "content", "blog");
 /** Front matter. Record updatedAt only for substantive editorial revisions. */
 export type BlogArticleMeta = {
   title: string;
+  seoTitle?: string;
+  imageAlt?: string;
+  trialPrompt?: string;
   slug: string;
   description: string;
   category: string;
@@ -90,6 +93,13 @@ function parseMeta(data: Record<string, unknown>, file: string): BlogArticleMeta
     throw new Error(`Article "${file}": "featured" doit être un booléen.`);
   }
 
+  for (const key of ["seoTitle", "imageAlt", "trialPrompt"] as const) {
+    const value = data[key];
+    if (value !== undefined && (typeof value !== "string" || !value.trim())) {
+      throw new Error(`Article "${file}": le champ "${key}" doit être une chaîne non vide.`);
+    }
+  }
+
   let image = data.image;
   if (image === "cloudinary" && /^[a-z0-9-]+$/.test(data.slug as string)) {
     image = `https://res.cloudinary.com/j3zhi4du/image/upload/f_jpg,q_auto,w_1200/${data.slug}.jpg`;
@@ -99,6 +109,9 @@ function parseMeta(data: Record<string, unknown>, file: string): BlogArticleMeta
 
   return {
     title: data.title as string,
+    ...(typeof data.seoTitle === "string" ? { seoTitle: data.seoTitle } : {}),
+    ...(typeof data.imageAlt === "string" ? { imageAlt: data.imageAlt } : {}),
+    ...(typeof data.trialPrompt === "string" ? { trialPrompt: data.trialPrompt } : {}),
     slug: data.slug as string,
     description: data.description as string,
     category: data.category as string,

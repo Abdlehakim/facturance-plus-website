@@ -28,6 +28,8 @@ Dans cinq de ces six cas, un simple message règle la situation. C’est pourquo
 
 ## Vérifier avant de relancer
 
+Pour un contrat de maintenance, rapprochez les heures facturées du relevé validé par le client. Si une intervention dépasse le forfait, joignez le détail du calcul à votre message. Cet [exemple de facture de prestation de services](/blog/logiciel-facturation-prestataires-services-tunisie#chapitre-2) montre comment distinguer les heures incluses du supplément.
+
 Relancer sur une facture déjà réglée, ou sur un montant erroné, vous coûte immédiatement en crédibilité. Un contrôle de deux minutes l’évite.
 
 - Le règlement a-t-il été encaissé sans avoir été enregistré ?
@@ -36,6 +38,8 @@ Relancer sur une facture déjà réglée, ou sur un montant erroné, vous coûte
 - Les coordonnées du client sont-elles à jour ?
 - Une contestation a-t-elle été exprimée, même oralement ?
 - Un acompte a-t-il été versé, et le solde est-il bien ce que vous réclamez ?
+
+Si un seul virement couvre plusieurs factures, [vérifiez la répartition du paiement](/blog/logiciel-facturation-suivi-paiements-impayes-tunisie#chapitre-2) avant de rédiger votre message. Une partie du solde client peut encore être dans les délais.
 
 Ce contrôle suppose de savoir où chercher. Si l’état d’une facture demande de consulter un tableur, une boîte mail et un relevé bancaire, la vérification devient assez pénible pour qu’on l’escamote — et c’est là que naissent les relances embarrassantes.
 

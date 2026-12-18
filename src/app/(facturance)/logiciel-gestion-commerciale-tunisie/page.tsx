@@ -365,6 +365,11 @@ export default function LogicielGestionCommercialeTunisiePage() {
                 </li>
               ))}
             </ul>
+            {id === "tiers" && (
+              <Link href="/blog/logiciel-gestion-achats-fournisseurs-tunisie" className="mt-4 inline-block font-semibold text-primary hover:underline">
+                Comparer la commande fournisseur, la réception et la facture
+              </Link>
+            )}
             {id === "articles" && (
               <Link
                 href="/logiciel-gestion-stock-tunisie#seuils-title"
@@ -430,6 +435,10 @@ export default function LogicielGestionCommercialeTunisiePage() {
             sept bonnes pratiques de gestion de stock
           </Link>{" "}
           détaillent ce qu’un outil ne décide pas à votre place.
+        </p>
+        <p className="mt-4 max-w-3xl leading-7 text-muted-foreground">
+          Pour préparer la transition, <Link className="font-semibold text-primary hover:underline" href="/blog/logiciel-gestion-commerciale-pme-tunisie">vérifiez les données à reprendre depuis Excel</Link>{" "}
+          puis utilisez notre <Link className="font-semibold text-primary hover:underline" href="/blog/meilleur-logiciel-facturation-gestion-commerciale-tunisie">grille de comparaison sur 20</Link> pendant vos démonstrations.
         </p>
       </section>
 

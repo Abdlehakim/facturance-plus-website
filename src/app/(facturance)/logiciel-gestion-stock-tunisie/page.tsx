@@ -459,7 +459,9 @@ export default function LogicielGestionStockTunisiePage() {
           >
             sept bonnes pratiques de gestion de stock
           </Link>
-          .
+          . Pour vérifier vos quantités, essayez une{" "}
+          <Link href="/blog/logiciel-facturation-gestion-stock-tunisie" className="font-semibold text-primary hover:underline">livraison entre deux dépôts</Link>{" "}
+          ou un <Link href="/blog/logiciel-gestion-commerciale-magasins-boutiques-tunisie" className="font-semibold text-primary hover:underline">échange de taille en boutique</Link>.
         </p>
       </section>
 

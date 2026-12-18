@@ -7,7 +7,6 @@ category: "Facturation"
 publishedAt: "2026-09-30"
 author: "Équipe Facturance Plus"
 readTime: "9 min de lecture"
-featured: true
 ---
 
 Une facture n’est pas un simple récapitulatif de prix. C’est la pièce qui prouve qu’une vente a eu lieu, qui sert de base à la comptabilité des deux entreprises, et qui sera examinée en cas de contrôle ou de litige. Une facture incomplète peut être refusée par le client, retarder un règlement, ou compliquer le travail de votre comptable des mois plus tard.
@@ -106,6 +105,7 @@ Dans Facturance Plus, vous pouvez [créer une facture à partir des fiches clien
 **Pour aller plus loin**
 
 - [Modèle de facture gratuit en Word, Excel et PDF](/modele-facture-tunisie)
+- [Facturer gratuitement ou choisir un abonnement en Tunisie](/blog/logiciel-facturation-gratuit-ou-payant-tunisie)
 - [Créer une facture en ligne et l’enregistrer en PDF](/generateur-facture-tunisie)
 - [Les fonctionnalités de Facturance Plus](/features)
 - [Logiciel de facturation en Tunisie](/logiciel-facturation-tunisie)

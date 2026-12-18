@@ -61,6 +61,7 @@ export function buildPageMetadata({
   socialTitle,
   brandedTitle,
   image,
+  imageAlt,
   article,
 }: {
   title: string;
@@ -75,6 +76,7 @@ export function buildPageMetadata({
   brandedTitle?: boolean;
   /** Local path or absolute image URL. Defaults to the shared card. */
   image?: string;
+  imageAlt?: string;
   article?: ArticleFacts;
 }): Metadata {
   const resolvedSocialTitle =
@@ -87,7 +89,7 @@ export function buildPageMetadata({
     title: resolvedSocialTitle,
     description,
     url: absoluteUrl(path),
-    images: image ? [{ url: image, alt: title }] : [{ ...SOCIAL_IMAGE }],
+    images: image ? [{ url: image, alt: imageAlt ?? title }] : [{ ...SOCIAL_IMAGE }],
   };
 
   // Two branches rather than a conditional `type`: Open Graph is a

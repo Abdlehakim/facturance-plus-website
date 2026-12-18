@@ -45,10 +45,11 @@ export async function generateMetadata({
   }
 
   return buildPageMetadata({
-    title: post.title,
+    title: post.seoTitle ?? post.title,
     description: post.description,
     path: `/blog/${slug}`,
     image: post.image,
+    imageAlt: post.imageAlt,
     article: {
       publishedTime: post.publishedAt,
       ...(post.updatedAt ? { modifiedTime: post.updatedAt } : {}),
@@ -95,7 +96,9 @@ function ArticleStructuredData({
     },
     ...(post.image ? { image: absoluteUrl(post.image) } : {}),
     ...(post.author
-      ? { author: { "@type": "Organization", name: post.author } }
+      ? { author: { "@type": "Organization", name: post.author,
+          ...(post.author === "Équipe Facturance Plus" ? { url: absoluteUrl("/blog#equipe") } : {}),
+        } }
       : {}),
     publisher: {
       "@type": "Organization",
@@ -154,8 +157,7 @@ export default async function BlogArticlePage({
     ["essai", "Découvrir Facturance Plus"],
     ["pied-de-page", "Pied de page"],
   ] as const;
-  const secondary = buttonVariants({ variant: "outline", size: "lg" });
-  const panel = "flex min-h-[calc(100svh-var(--home-header))] items-center px-5 py-9 sm:px-8 xl:px-12";
+  const panel = "flex items-center px-5 py-7 sm:px-8 lg:min-h-[calc(100svh-var(--home-header))] lg:py-9 xl:px-12";
 
   return (
     <article className="homepage-sections">
@@ -166,19 +168,19 @@ export default async function BlogArticlePage({
             {post.image && (
               <Image
                 src={post.image}
-                alt=""
+                alt={post.imageAlt ?? ""}
                 fill
                 loading="eager"
                 fetchPriority="high"
                 sizes="(min-width: 60rem) min(56rem, 110svh), 100vw"
-                className="object-cover"
+                className="object-contain"
               />
             )}
             <Link href="/blog" className={buttonVariants({
               variant: "outline",
-              className: post.image ? "absolute left-3 top-3 border-white/70 bg-white/95 text-[#0b294d] shadow-md backdrop-blur-sm hover:bg-white focus-visible:ring-inset sm:left-5 sm:top-5" : "",
+              className: post.image ? "absolute left-2 top-2 border-white/70 bg-white/95 text-[#0b294d] shadow-md backdrop-blur-sm hover:bg-white focus-visible:ring-inset sm:left-5 sm:top-5" : "",
             })}>
-              <ArrowLeft aria-hidden="true" /> Retour au blog
+              <ArrowLeft aria-hidden="true" /> <span className="max-sm:sr-only">Retour au blog</span>
             </Link>
           </div>
           <header className="mx-auto w-full max-w-5xl text-center">
@@ -193,7 +195,9 @@ export default async function BlogArticlePage({
               {post.author && (
                 <span className="inline-flex items-center gap-2 text-sm text-muted-foreground">
                   <UserRound className="size-4" aria-hidden="true" />
-                  {post.author}
+                  {post.author === "Équipe Facturance Plus" ? (
+                    <Link href="/blog#equipe" className="underline underline-offset-4 hover:text-primary">{post.author}</Link>
+                  ) : post.author}
                 </span>
               )}
               {publishedAt && (
@@ -217,9 +221,6 @@ export default async function BlogArticlePage({
             <div className="space-y-4 text-[0.9375rem] [&>p]:leading-7 [&>p]:text-slate-700">
               <MarkdownContent content={intro} />
             </div>
-          )}
-          {chapters.length > 0 && (
-            <a href="#sommaire" className={secondary + " self-center lg:hidden"}>Sommaire</a>
           )}
         </div>
       </section>
@@ -262,7 +263,7 @@ export default async function BlogArticlePage({
       <section id="essai" className={trial.section} aria-labelledby="article-product-cta">
         <div className={trial.content}>
           <h2 id="article-product-cta">Découvrir <span>Facturance Plus</span></h2>
-          <p>Devis, factures, clients, fournisseurs, articles, stocks et règlements, dans une seule application.</p>
+          <p>{post.trialPrompt ?? "Devis, factures, clients, fournisseurs, articles, stocks et règlements, dans une seule application."}</p>
           <div className={trial.actions}>
             <a href={CLIENT_SIGNUP_URL}>Démarrer l’essai gratuit <ArrowRight size={19} aria-hidden="true" /></a>
             <Link href="/features">Voir les fonctionnalités</Link>

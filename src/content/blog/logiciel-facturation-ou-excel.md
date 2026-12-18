@@ -192,6 +192,8 @@ Il n’y a pas de seuil universel, mais il y a des signaux. Si trois ou quatre d
 
 ## Où se situe Facturance Plus
 
+Vous avez décidé de quitter Excel ? Pour déterminer quelles fonctions reprendre dans votre nouvel outil, comparez [la facturation seule et la gestion commerciale](/blog/logiciel-facturation-ou-gestion-commerciale-tunisie) à partir d’une vente réelle.
+
 Facturance Plus est un logiciel de facturation et de gestion commerciale. Concrètement, il prend en charge les devis, les factures, les bons de commande et les bons de livraison, à partir de fiches clients, fournisseurs et articles partagées par tous les documents. La numérotation est attribuée par l’application, par type de document. Les règlements, y compris partiels, s’enregistrent sur les factures qu’ils soldent, et les stocks découlent de l’activité enregistrée.
 
 Il fonctionne selon trois modes — Local uniquement, Version web et Local + serveur — et permet de gérer plusieurs entreprises depuis un même compte, chacune conservant ses propres documents, clients, articles et stocks. La version desktop fonctionne sur Windows 10 et Windows 11, en 64 bits.

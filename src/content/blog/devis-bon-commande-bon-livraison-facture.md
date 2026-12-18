@@ -82,8 +82,11 @@ Chaque type de document dispose de sa propre numérotation, gérée par l’appl
 **Pour aller plus loin**
 
 - [Créer un devis gratuit en dinars tunisiens](/modele-devis-tunisie)
+- [Passer du devis quantitatif aux situations de travaux dans le BTP](/blog/logiciel-facturation-btp-entreprises-construction-tunisie)
+- [Facturer un forfait et des heures supplémentaires sur une même facture](/blog/logiciel-facturation-prestataires-services-tunisie)
 - [Les mentions à vérifier sur une facture en Tunisie](/blog/mentions-obligatoires-facture-tunisie)
 - [Suivre une vente du devis au règlement avec Facturance Plus](/logiciel-facturation-tunisie#workflow-title)
+- [Choisir entre un logiciel de facturation et une gestion commerciale complète](/blog/logiciel-facturation-ou-gestion-commerciale-tunisie)
 - [Voir toutes les fonctionnalités](/features)
 - [Les tarifs et l’essai gratuit](/pricing)
 

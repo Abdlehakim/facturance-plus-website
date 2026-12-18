@@ -115,6 +115,8 @@ La séparation est structurelle : chaque entreprise conserve ses propres documen
 
 Les trois modes de fonctionnement — Local uniquement, Version web et Local + serveur — s’appliquent de la même façon quel que soit le nombre d’entreprises. Une remise supplémentaire s’applique à partir de trois entreprises rattachées au même compte ; le détail figure sur la [page des tarifs](/pricing).
 
+Pour chiffrer votre projet, consultez le [calcul du budget pour trois entreprises](/blog/prix-logiciel-gestion-commerciale-tunisie#chapitre-3) et comparez-le au coût de plusieurs postes dans une même société.
+
 Deux précisions utiles. D’abord, les entreprises accessibles sont celles autorisées pour votre compte : l’espace client en présente la liste, il ne sert pas à créer une société en autonomie. Ensuite, Facturance Plus est un outil de gestion commerciale : il ne produit ni comptabilité consolidée, ni états financiers de groupe, ni écritures inter-sociétés. Ces travaux relèvent de votre comptable.
 
 Si vous hésitez encore entre tableurs et logiciel pour franchir ce cap, notre comparaison [logiciel de facturation ou Excel](/blog/logiciel-facturation-ou-excel) reprend les critères un par un.
