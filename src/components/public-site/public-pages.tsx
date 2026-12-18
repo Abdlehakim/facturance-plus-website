@@ -41,6 +41,7 @@ import Image from "next/image"
 import solutions from "./homepage-solutions.module.css"
 import trial from "./homepage-trial.module.css"
 import { SolutionIllustration, type SolutionKind } from "./solution-illustration"
+import { freeToolGroups } from "./free-tools"
 import { ToolIllustration } from "./tool-illustration"
 import Link from "next/link"
 
@@ -340,37 +341,6 @@ const homepageSolutions: {
     illustration: "stock",
   },
 ]
-
-const homepageTools = [
-  {
-    title: "Créer une facture PDF",
-    description: "Ajoutez vos articles et téléchargez une facture prête à envoyer.",
-    href: "/generateur-facture-tunisie",
-    kind: "invoice",
-    action: "Créer ma facture",
-  },
-  {
-    title: "Créer un devis PDF",
-    description: "Détaillez vos prestations et vos tarifs dans un devis personnalisé.",
-    href: "/modele-devis-tunisie",
-    kind: "quote",
-    action: "Préparer mon devis",
-  },
-  {
-    title: "Calculer la TVA",
-    description: "Retrouvez le montant de la TVA à partir d’un prix HT ou TTC.",
-    href: "/calcul-tva-tunisie",
-    kind: "tax",
-    action: "Ouvrir le calculateur",
-  },
-  {
-    title: "Écrire un montant en lettres",
-    description: "Convertissez vos chiffres en toutes lettres, en dinars et millimes tunisiens.",
-    href: "/montant-en-lettres-tunisie",
-    kind: "words",
-    action: "Convertir un montant",
-  },
-] as const
 
 export function FacturancePlusPage() {
   const heroBenefits = [
@@ -914,8 +884,14 @@ export function FacturancePlusPage() {
         <div className={solutions.container}>
           <p className={solutions.eyebrow}>Outils gratuits</p>
           <h2 id="tools-title">Préparez vos documents <span>et vos calculs</span></h2>
-          <nav aria-label="Outils gratuits de facturation" className={solutions.tools}>
-            {homepageTools.map(({ title, description, href, kind, action }) => (
+          <fieldset className={solutions.toolPicker}>
+            <legend className="sr-only">Catégorie d’outils</legend>
+            <label><input type="radio" className="sr-only" name="tool-category" value="documents" defaultChecked />Documents commerciaux</label>
+            <label><input type="radio" className="sr-only" name="tool-category" value="calculators" />Calculatrices et simulateurs</label>
+          </fieldset>
+          {freeToolGroups.map(({ label, tools }) => (
+          <nav key={label} aria-label={label} className={solutions.tools}>
+            {tools.map(({ title, description, href, kind, action }) => (
               <Link key={href} href={href}>
                 <ToolIllustration kind={kind} />
                 <span className={solutions.toolBody}>
@@ -928,6 +904,7 @@ export function FacturancePlusPage() {
               </Link>
             ))}
           </nav>
+          ))}
         </div>
       </section>
 
@@ -1303,11 +1280,14 @@ export function SupportPage() {
   return (
     <PublicPageContainer>
       <PublicPageHeader
-        eyebrow="CENTRE D’AIDE"
+        eyebrow="ASSISTANCE TECHNIQUE"
         title="Support Facturance Plus"
         description="Trouvez les principales étapes de résolution et les moyens de contacter l’assistance Facturance Plus."
       />
 
+      <Link href="/centre-aide" className="mt-5 inline-block font-semibold text-primary hover:underline">
+        Rechercher un guide dans le centre d’aide →
+      </Link>
       <section className="mt-10 grid gap-5 md:grid-cols-2" aria-label="Rubriques d’assistance">
         {supportTopics.map(({ title, icon: Icon, content }) => (
           <Card key={title} className="gap-4">

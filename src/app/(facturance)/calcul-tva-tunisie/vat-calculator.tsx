@@ -16,8 +16,8 @@ export function VatCalculator() {
   const result = amount === null ? null : calculateVat(amount, rate, mode === "TTC");
 
   return (
-    <div className="grid overflow-hidden rounded-2xl border border-blue-100 bg-white text-left shadow-lg md:grid-cols-2">
-      <div className="space-y-5 p-5 sm:p-8">
+    <div className="grid overflow-hidden rounded-2xl border border-blue-100 bg-white text-left shadow-lg lg:min-h-[clamp(18rem,40dvh,24rem)] lg:grid-cols-2">
+      <div className="min-w-0 self-center space-y-5 p-5 sm:p-8 lg:p-10">
         <fieldset>
           <legend className="mb-2 font-semibold">Montant de départ</legend>
           <div className="flex gap-2">
@@ -58,7 +58,7 @@ export function VatCalculator() {
           </div>
         </fieldset>
       </div>
-      <div className="flex min-w-0 flex-col justify-center gap-6 bg-[#0b294d] p-5 text-white sm:p-8">
+      <div className="flex min-w-0 flex-col justify-center gap-6 bg-[#0b294d] p-5 text-white sm:p-8 lg:p-10">
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-lg font-bold">Résultat</h2>
           <button type="button" className="inline-flex items-center gap-2 text-sm text-blue-100 hover:underline" onClick={() => {

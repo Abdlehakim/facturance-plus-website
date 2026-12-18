@@ -84,6 +84,8 @@ Vérifiez ensuite le règlement de novembre. Si le client a payé une partie de 
 
 ## Que tester dans Facturance Plus avec votre propre contrat ?
 
+Retrouvez les [étapes de facturation pour les prestataires de services](/metiers/prestataires-services) et les tarifs par entreprise.
+
 Le [logiciel de facturation Facturance Plus](/logiciel-facturation-tunisie) permet de gérer les fiches clients, les devis, les factures et les règlements. Pour évaluer son adéquation à votre activité, munissez-vous d’un contrat anonymisé et du relevé correspondant.
 
 1. Préparez le devis avec le contenu du forfait et le prix d’une heure supplémentaire.

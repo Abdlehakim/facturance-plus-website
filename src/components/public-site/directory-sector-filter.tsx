@@ -3,6 +3,7 @@
 import { Check, ListFilter, LoaderCircle, Search, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, useTransition } from "react";
+import { DropdownIcon } from "./dropdown-icon";
 import styles from "./nos-clients-page.module.css";
 
 function searchable(value: string) {
@@ -75,9 +76,7 @@ export function DirectorySectorFilter({ sectors, sector = "" }: { sectors: strin
           <span className={styles.filterIcon}><ListFilter aria-hidden="true" className="size-4" /></span>
           <span className="flex-1 truncate text-left">{sector || "Tous les secteurs"}</span>
           {pending ? <LoaderCircle aria-hidden="true" className="size-4 animate-spin text-primary" /> :
-            <svg aria-hidden="true" focusable="false" className="size-4 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 4c4.41 0 8 3.59 8 8s-3.59 8-8 8-8-3.59-8-8 3.59-8 8-8m0-2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 13-4-4h8z" />
-            </svg>}
+            <DropdownIcon className="size-4 shrink-0" />}
         </button>
         {sector && (
           <button type="button" disabled={pending} onClick={() => choose("")}

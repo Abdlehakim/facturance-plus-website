@@ -1,12 +1,30 @@
+import { ChartNoAxesCombined, ClipboardList, ReceiptText, Tags, Truck } from "lucide-react"
 import { SolutionIllustration } from "./solution-illustration"
 
-export function ToolIllustration({ kind }: { kind: "invoice" | "quote" | "tax" | "words" }) {
+const icons = {
+  delivery: Truck,
+  order: ClipboardList,
+  withholding: ReceiptText,
+  margin: ChartNoAxesCombined,
+  price: Tags,
+}
+
+export function ToolIllustration({ kind }: { kind: "invoice" | "quote" | "tax" | "words" | keyof typeof icons }) {
   if (kind === "invoice") return <SolutionIllustration kind="invoice" />
+  const Icon = kind === "quote" || kind === "tax" || kind === "words" ? null : icons[kind]
 
   return (
     <svg aria-hidden="true" viewBox="0 0 200 104" fill="white" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round">
       <ellipse cx="100" cy="93" rx="61" ry="5" fill="currentColor" opacity=".1" stroke="none" />
       <path d="M31 39h8m-4-4v8m122-19h10m-5-5v10M45 73h6m-3-3v6" opacity=".45" />
+      {Icon && (
+        <>
+          <circle cx="100" cy="50" r="42" strokeOpacity=".2" />
+          <Icon x={70} y={20} size={60} strokeWidth={1.35} />
+          <circle cx="133" cy="78" r="15" fill="currentColor" />
+          <path d="m126 78 5 5 9-10" fill="none" stroke="white" strokeWidth="3" />
+        </>
+      )}
       {kind === "quote" && (
         <>
           <rect x="64" y="12" width="68" height="79" rx="6" />

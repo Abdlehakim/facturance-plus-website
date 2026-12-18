@@ -81,6 +81,8 @@ Pendant le trajet, demandez aux deux équipes de vérifier la disponibilité de 
 
 ## Comment évaluer Facturance Plus pour votre magasin ?
 
+Consultez les [fonctions de gestion pour commerces et boutiques](/metiers/commerces-boutiques) avant de tester un échange sur deux références.
+
 Le [logiciel de gestion commerciale Facturance Plus](/logiciel-gestion-commerciale-tunisie) regroupe les ventes, les achats et les règlements clients et fournisseurs. La [gestion de stock](/logiciel-gestion-stock-tunisie) permet de suivre les articles par dépôt ou magasin, de consulter les mouvements et de repérer les références qui atteignent leur seuil d’alerte.
 
 Pour l’essai, reprenez les quatre références de la boutique et fixez un seuil de deux pièces pour la L bleue. Après l’échange, retrouvez la pièce restante et vérifiez où apparaît l’alerte. Demandez ensuite à un collègue de préparer la commande sans lui indiquer quelle taille manque.

@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 
 import { getAllBlogPosts } from "@/lib/blog";
+import { helpGuides, offlinePath } from "@/lib/help-guides";
+import { industries, industryPath } from "@/lib/industries";
 import { absoluteUrl } from "@/lib/seo";
 
 /**
@@ -16,9 +18,18 @@ import { absoluteUrl } from "@/lib/seo";
 const PUBLIC_PATHS: { path: string; priority: number }[] = [
   { path: "/", priority: 1 },
   { path: "/logiciel-facturation-tunisie", priority: 0.9 },
+  { path: offlinePath, priority: 0.9 },
+  ...industries.map(({ slug }) => ({ path: industryPath(slug), priority: 0.8 })),
+  { path: "/centre-aide", priority: 0.7 },
+  ...helpGuides.map(({ slug }) => ({ path: `/centre-aide/${slug}`, priority: 0.6 })),
   { path: "/modele-facture-tunisie", priority: 0.8 },
   { path: "/generateur-facture-tunisie", priority: 0.8 },
   { path: "/calcul-tva-tunisie", priority: 0.8 },
+  { path: "/generateur-bon-livraison-tunisie", priority: 0.8 },
+  { path: "/generateur-bon-commande-tunisie", priority: 0.8 },
+  { path: "/calcul-retenue-a-la-source-tunisie", priority: 0.8 },
+  { path: "/calcul-marge-commerciale-tunisie", priority: 0.8 },
+  { path: "/calcul-prix-vente-tunisie", priority: 0.8 },
   { path: "/modele-devis-tunisie", priority: 0.8 },
   { path: "/montant-en-lettres-tunisie", priority: 0.8 },
   { path: "/logiciel-gestion-commerciale-tunisie", priority: 0.9 },

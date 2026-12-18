@@ -34,7 +34,7 @@ import { CLIENT_DOWNLOADS_URL } from "@/lib/urls";
 export const metadata: Metadata = buildPageMetadata({
   title: "Outils gratuits et guides de facturation en Tunisie",
   description:
-    "Créez un devis ou une facture en dinars, calculez la TVA et convertissez un montant en lettres. Consultez aussi nos guides de facturation et de gestion de stock.",
+    "Préparez vos factures, devis et bons en PDF. Calculez TVA, retenue, marge et prix de vente en dinars. Consultez nos guides de gestion en Tunisie.",
   path: "/resources",
 });
 
@@ -78,8 +78,8 @@ function buildGroups(): ResourceGroup[] {
         {
           label: "Centre d’aide",
           description:
-            "Les réponses aux questions les plus fréquentes sur l’application.",
-          href: "/support",
+            "Guides Windows, facturation, import Excel et synchronisation.",
+          href: "/centre-aide",
           icon: CircleHelp,
         },
         {
@@ -151,14 +151,14 @@ function buildGroups(): ResourceGroup[] {
       id: "outils-facturation",
       icon: Calculator,
       accentClassName: "bg-blue-50 text-blue-700",
-      title: "Outils de facturation gratuits",
-      description: "Préparez vos devis et factures en dinars, vérifiez la TVA ou écrivez un montant en lettres.",
+      title: "Documents commerciaux",
+      description: "Préparez vos documents en PDF sans inscription ou téléchargez un modèle de facture.",
       links: [
         {
-          label: "Calcul de la TVA en Tunisie",
-          description: "Convertir un montant HT en TTC ou retrouver le HT en dinars.",
-          href: "/calcul-tva-tunisie",
-          icon: Calculator,
+          label: "Bon de livraison PDF",
+          description: "Indiquer les quantités remises et prévoir la signature du destinataire.",
+          href: "/generateur-bon-livraison-tunisie",
+          icon: PackageCheck,
         },
         {
           label: "Générateur de facture gratuit",
@@ -173,9 +173,9 @@ function buildGroups(): ResourceGroup[] {
           icon: Download,
         },
         {
-          label: "Montant en lettres en dinars tunisiens",
-          description: "Convertir les dinars et les millimes en toutes lettres et copier le résultat en français.",
-          href: "/montant-en-lettres-tunisie",
+          label: "Bon de commande PDF",
+          description: "Détailler les achats, les prix HT et la TVA pour votre fournisseur.",
+          href: "/generateur-bon-commande-tunisie",
           icon: FileText,
         },
         {
@@ -184,6 +184,20 @@ function buildGroups(): ResourceGroup[] {
           href: "/modele-devis-tunisie",
           icon: FileSignature,
         },
+      ],
+    },
+    {
+      id: "calculatrices",
+      icon: Calculator,
+      accentClassName: "bg-teal-50 text-teal-700",
+      title: "Calculatrices et simulateurs",
+      description: "Vérifiez vos montants en dinars tunisiens et préparez vos prix de vente.",
+      links: [
+        { label: "Calcul de la TVA", description: "Passer du HT au TTC ou retrouver le HT.", href: "/calcul-tva-tunisie", icon: Calculator },
+        { label: "Retenue à la source", description: "Simuler le net à verser selon votre base et votre taux.", href: "/calcul-retenue-a-la-source-tunisie", icon: Banknote },
+        { label: "Marge commerciale", description: "Comparer le taux de marge et le taux de marque.", href: "/calcul-marge-commerciale-tunisie", icon: Scale },
+        { label: "Prix de vente", description: "Déterminer le prix HT et TTC à partir du coût.", href: "/calcul-prix-vente-tunisie", icon: ReceiptText },
+        { label: "Montant en lettres", description: "Écrire un montant en dinars et millimes en français.", href: "/montant-en-lettres-tunisie", icon: FileText },
       ],
     },
     {

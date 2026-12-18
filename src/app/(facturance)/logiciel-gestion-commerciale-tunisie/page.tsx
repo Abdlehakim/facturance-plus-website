@@ -14,6 +14,7 @@ import {
   Wallet,
 } from "lucide-react";
 
+import { IndustryLinks } from "@/components/public-site/industry-links";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { publicSiteConfig } from "@/lib/public-site-config";
@@ -597,6 +598,8 @@ export default function LogicielGestionCommercialeTunisiePage() {
           applique les mêmes critères à sept outils.
         </p>
       </section>
+
+      <IndustryLinks hub="gestion-commerciale" />
 
       <section className="mt-14" aria-labelledby="faq-title">
         <h2

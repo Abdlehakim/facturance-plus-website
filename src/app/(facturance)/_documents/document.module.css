@@ -2,6 +2,276 @@
   overflow-wrap: anywhere;
 }
 
+.editor > form { container-type: inline-size; }
+
+.tabs {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: .375rem;
+  padding: .25rem;
+  border: 1px solid #c7dcf7;
+  border-radius: 1.5rem;
+  background: white;
+}
+
+@container (max-width: 32rem) {
+  .tabs:has(:nth-child(5)) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+  .tabs:has(:nth-child(5)) button { grid-column: span 2; }
+  .tabs:has(:nth-child(5)) button:nth-child(n+4) { grid-column: span 3; }
+}
+
+@container (max-width: 27rem) {
+  .tabs { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.tabs button {
+  min-height: 2.25rem;
+  padding: .3rem .375rem;
+  border-radius: 1.125rem;
+  font-size: .8rem;
+  font-weight: 650;
+  cursor: pointer;
+  text-wrap: balance;
+}
+
+.tabs button:hover { background: #eff6ff; }
+.tabs button[aria-selected="true"] { background: #0054a4; color: white; }
+.tabs button:focus-visible { outline: 2px solid #0054a4; outline-offset: 2px; }
+
+.editor form label {
+  display: block;
+  min-width: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #172033;
+}
+
+.invoiceFields {
+  display: grid;
+  grid-template-columns: 1.1fr .8fr .85fr 1.3fr 4.75rem;
+  align-items: end;
+  gap: .5rem;
+}
+
+@container (max-width: 30rem) {
+  .invoiceFields { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .invoiceFields > label { grid-column: span 2; }
+  .invoiceFields > label:nth-child(-n+2) { grid-column: span 3; }
+}
+
+.field, .dateField {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 0.3rem;
+  border: 1px solid #c8d8fc;
+  border-radius: 5px;
+  background: white;
+  color: #222936;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.field { padding: 0.5rem 0.65rem; }
+.field:not(textarea), .dateField { height: 2.5rem; }
+.field::placeholder { color: #737984; }
+.field:focus, .dateField:focus-within {
+  border-color: #ed9000;
+  outline: 1px solid #ed9000;
+}
+
+.dateField {
+  position: relative;
+  display: flex;
+}
+
+.dateField input {
+  min-width: 0;
+  flex: 1;
+  padding-inline: 0.6rem;
+  outline: none;
+}
+.dateField input::-webkit-calendar-picker-indicator { display: none; }
+.dateField input:not(:focus) { opacity: 0; }
+.dateField input[value=""] + span { color: #737984; }
+.dateField input:focus + span { display: none; }
+.dateField span {
+  position: absolute;
+  inset: 0 2.5rem 0 0.6rem;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.dateField button {
+  display: grid;
+  width: 2.5rem;
+  place-items: center;
+  border-left: 1px solid #c8d8fc;
+  border-radius: 0 4px 4px 0;
+  background: #f8fafc;
+  cursor: pointer;
+}
+.dateField button:hover, .dateField:has(+ :popover-open) button {
+  color: #5b21b6;
+  border-color: #7c3aed;
+  background: #ede9fe;
+}
+
+@media (forced-colors: none) {
+  select.field {
+    appearance: none;
+    cursor: pointer;
+    padding-right: 1.8rem;
+    background: white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6.5' fill='none' stroke='%23172033' stroke-width='1.3'/%3E%3Cpath d='M5 7h6L8 10Z' fill='%23172033'/%3E%3C/svg%3E") right 0.55rem center / 0.9rem no-repeat;
+  }
+
+  select.field:hover { border-color: #82afe2; }
+
+  @supports (appearance: base-select) {
+    select.field, select.field::picker(select) {
+      appearance: base-select;
+    }
+
+    select.field {
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+    }
+
+    select.field::picker-icon { display: none; }
+    select.field:open {
+      border-color: #0054a4;
+      outline: none;
+      box-shadow: 0 0 0 3px #0054a41a;
+    }
+
+    select.field::picker(select) {
+      margin-block: 5px;
+      padding: 4px;
+      border: 1px solid #c7dcf7;
+      border-radius: 10px;
+      background: white;
+      box-shadow: 0 8px 24px #0b294d24;
+    }
+
+    select.field option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 2.25rem;
+      padding: .35rem .65rem;
+      border-radius: 6px;
+      color: #0b294d;
+      font: inherit;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    select.field option::checkmark { order: 1; }
+    select.field option:checked { background: #0054a4; color: white; font-weight: 650; }
+    select.field option:hover:not(:checked) { background: #edf5ff; color: #0054a4; }
+    select.field option:focus-visible { outline: 2px solid #7cb4ef; outline-offset: -2px; }
+  }
+}
+
+.calendar {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(21rem, 100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  padding: 0.75rem;
+  border: 1px solid #dce1e9;
+  border-radius: 10px;
+  background: white;
+  color: #0f172a;
+  box-shadow: 0 18px 30px rgb(15 23 42 / 18%);
+  font-size: 0.75rem;
+}
+.calendar button {
+  display: grid;
+  place-items: center;
+  min-height: 1.85rem;
+  min-width: 1.85rem;
+  border-radius: 6px;
+  background: #f5f7fa;
+  cursor: pointer;
+}
+.calendar button[data-outside="true"] { color: #64748b; background: white; }
+.calendar button:disabled { opacity: 0.35; cursor: default; }
+.calendar button:enabled:hover { background: #e0e7ff; color: #312e81; }
+.calendar button[aria-current="date"] { box-shadow: inset 0 0 0 1px #a78bfa; }
+.calendar button[aria-pressed="true"] { background: #7c3aed; color: white; }
+.calendar > div:last-child button { border: 1px solid #c8d8fc; color: #4338ca; }
+
+@media screen and (min-width: 64rem) and (min-height: 32rem) {
+  .page > [id="outil"] {
+    height: calc(100dvh - var(--home-header));
+    padding-block: 1rem;
+  }
+
+  .page .editor {
+    height: 100%;
+    grid-template-rows: minmax(0, 1fr);
+    align-items: stretch;
+  }
+
+  .editor > :is(form, article) {
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    scrollbar-width: thin;
+    scrollbar-color: #b6cbe5 transparent;
+  }
+
+  .editor > form {
+    padding: 2px 0.5rem 2px 2px;
+    scroll-padding-block: 5rem 8rem;
+  }
+
+  .editor > form > * {
+    flex-shrink: 0;
+  }
+
+  .printActions {
+    position: sticky;
+    bottom: 0;
+    margin-top: auto;
+    padding-top: .75rem;
+    background: #f5f8fc;
+  }
+
+  .tabs {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+  }
+
+  .editor > article {
+    position: static;
+    padding: clamp(1rem, 3dvh, 2rem);
+  }
+
+  .editor > article > :is(div, dl, p:last-child) {
+    margin-block: 1rem;
+  }
+
+  .editor > article > div:first-child {
+    margin-top: 0;
+    padding-bottom: 0.75rem;
+  }
+
+  .editor > article > p:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+  }
+}
+
 @media print {
   :global(.facturance-public):has(.page) > :is(header, footer) {
     display: none;

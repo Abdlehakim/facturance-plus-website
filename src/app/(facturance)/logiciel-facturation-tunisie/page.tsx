@@ -22,6 +22,7 @@ import {
 
 import { plans } from "@/components/public-site/pricing-data";
 import { getStructuredPricingOffers } from "@/components/public-site/pricing-offers";
+import { IndustryLinks } from "@/components/public-site/industry-links";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { publicSiteConfig } from "@/lib/public-site-config";
@@ -706,6 +707,7 @@ export default function LogicielFacturationTunisiePage() {
       <nav aria-label="Accès rapide au guide" className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-y border-blue-100 py-4 text-sm font-semibold text-primary [&_a:hover]:underline">
         <a href="#workflow-title">Du devis au règlement</a>
         <a href="#tunisie-title">Windows ou en ligne</a>
+        <Link href="/logiciel-facturation-hors-ligne-tunisie">Facturer hors ligne sur PC</Link>
         <a href="#electronique-title">Facturation électronique</a>
         <a href="#tarifs-title">Tarifs en DT</a>
         <a href="#faq-title">Questions fréquentes</a>
@@ -1347,6 +1349,8 @@ export default function LogicielFacturationTunisiePage() {
           ))}
         </div>
       </section>
+
+      <IndustryLinks hub="facturation" />
 
       <section className="mt-14" aria-labelledby="faq-title">
         <h2 id="faq-title" className={H2}>

@@ -1,5 +1,6 @@
+import { ToolGuide, ToolSection } from "@/components/public-site/tool-guide";
 import Link from "next/link";
-import { ToolBreadcrumbs } from "@/components/public-site/tool-breadcrumbs";
+import { ToolHeader } from "@/components/public-site/tool-header";
 import { Button } from "@/components/ui/button";
 import { buildPageMetadata } from "@/lib/seo";
 import { CLIENT_SIGNUP_URL } from "@/lib/urls";
@@ -15,27 +16,25 @@ export const metadata = buildPageMetadata({
 
 export default function VatPage() {
   return (
-    <div className="text-[#0b294d]">
-      <section className="mx-auto max-w-5xl px-4 py-10 text-center sm:px-8 lg:py-14">
-        <ToolBreadcrumbs name="Calcul de la TVA" />
-        <h1 className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl">Calcul de la TVA en Tunisie</h1>
-        <p className="mb-8 mt-4 text-muted-foreground">
-          Choisissez HT → TTC pour ajouter la TVA ou TTC → HT pour retrouver le prix hors taxes.
-          Saisissez votre montant en dinars et sélectionnez le taux applicable.
-        </p>
+    <div className="homepage-sections text-[#0b294d]">
+      <ToolHeader breadcrumb="Calcul de la TVA" title="Calcul de la TVA en Tunisie">
+        Choisissez HT → TTC pour ajouter la TVA ou TTC → HT pour retrouver le prix hors taxes.
+        Saisissez votre montant en dinars et sélectionnez le taux applicable.
+      </ToolHeader>
+      <section id="outil" className="mx-auto flex min-h-[calc(100dvh-var(--home-header))] max-w-6xl flex-col justify-center px-4 py-8 text-center sm:px-8">
         <VatCalculator />
         <p className="mt-4 text-sm text-muted-foreground">
           Calcul au millime près, hors droit de timbre et autres taxes. Les montants restent dans votre navigateur.
         </p>
       </section>
-      <section className="border-t border-blue-100 bg-white px-5 py-12">
-        <div className="mx-auto max-w-3xl space-y-5 leading-7">
-          <h2 className="text-2xl font-bold">Comment passer du HT au TTC ?</h2>
+      <ToolGuide>
+        <ToolSection title="Comment passer du HT au TTC ?">
           <p>
             Multipliez le prix HT par le taux de TVA, puis ajoutez cette taxe au prix HT.
             À 19 %, une prestation de 100,000 TND HT donne 19,000 TND de TVA et 119,000 TND TTC.
           </p>
-          <h2 className="text-2xl font-bold">Comment retrouver le HT à partir du TTC ?</h2>
+        </ToolSection>
+        <ToolSection title="Comment retrouver le HT à partir du TTC ?">
           <p>
             Divisez le TTC par 1,19 pour un taux de 19 %, par 1,13 pour 13 % ou par 1,07 pour 7 %.
             Par exemple, 226,000 TND TTC à 13 % correspondent à 200,000 TND HT et 26,000 TND de TVA.
@@ -68,7 +67,8 @@ export default function VatPage() {
             À 19 %, le prix TTC représente 119 % du prix HT. Pour retrouver le prix HT,
             divisez 100 par 1,19. Vous obtenez <strong>84,034 TND HT</strong> et 15,966 TND de TVA.
           </p>
-          <h2 className="text-2xl font-bold">Quel taux de TVA choisir en Tunisie ?</h2>
+        </ToolSection>
+        <ToolSection title="Quel taux de TVA choisir en Tunisie ?">
           <p>
             Le taux général est de 19 %. Les taux de 7 % et de 13 % concernent certaines opérations.
             Vérifiez le régime de votre opération dans{" "}
@@ -86,8 +86,8 @@ export default function VatPage() {
           <Button asChild>
             <a href={CLIENT_SIGNUP_URL}>Essayer Facturance Plus gratuitement</a>
           </Button>
-        </div>
-      </section>
+        </ToolSection>
+      </ToolGuide>
     </div>
   );
 }

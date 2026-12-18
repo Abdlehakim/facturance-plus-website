@@ -14,7 +14,7 @@ export const metadata: Metadata = buildPageMetadata({
 export default function Page() {
   return (
     <>
-      <PageBreadcrumbs name="Centre d’aide" />
+      <PageBreadcrumbs name="Assistance technique" />
       <SupportPage />
     </>
   );

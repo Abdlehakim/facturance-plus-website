@@ -1,5 +1,6 @@
+import { ToolGuide, ToolSection } from "@/components/public-site/tool-guide";
 import Link from "next/link";
-import { ToolBreadcrumbs } from "@/components/public-site/tool-breadcrumbs";
+import { ToolHeader } from "@/components/public-site/tool-header";
 import { Button } from "@/components/ui/button";
 import { buildPageMetadata } from "@/lib/seo";
 import { CLIENT_SIGNUP_URL } from "@/lib/urls";
@@ -16,35 +17,32 @@ export const metadata = buildPageMetadata({
 
 export default function AmountInWordsPage() {
   return (
-    <div className="text-[#0b294d]">
-      <section className="mx-auto max-w-3xl px-4 py-10 text-center sm:px-8 lg:py-14">
-        <ToolBreadcrumbs name="Montant en lettres" />
-        <h1 className="mt-3 text-balance text-4xl font-bold tracking-tight sm:text-5xl">
-          Écrire un montant en lettres en dinars tunisiens
-        </h1>
-        <p className="mb-8 mt-4 text-muted-foreground">
-          Saisissez votre montant, puis copiez le texte en français sur votre facture, devis ou chèque.
-        </p>
+    <div className="homepage-sections text-[#0b294d]">
+      <ToolHeader breadcrumb="Montant en lettres" title="Écrire un montant en lettres en dinars tunisiens">
+        Saisissez votre montant, puis copiez le texte en français sur votre facture, devis ou chèque.
+      </ToolHeader>
+      <section id="outil" className="mx-auto flex min-h-[calc(100dvh-var(--home-header))] max-w-6xl flex-col justify-center px-4 py-8 text-center sm:px-8">
         <Converter />
         <p className="mt-4 text-sm text-muted-foreground">
           La conversion est gratuite et se fait dans votre navigateur.
         </p>
       </section>
-      <section className="border-t border-blue-100 bg-white px-4 py-12">
-        <div className="mx-auto max-w-3xl space-y-5 leading-7 sm:px-8">
-          <h2 className="text-2xl font-bold">Comment saisir les millimes ?</h2>
+      <ToolGuide>
+        <ToolSection title="Comment saisir les millimes ?">
           <p>
             Un dinar vaut 1 000 millimes. Pour écrire un dinar et cinq millimes, saisissez
             <strong> 1,005</strong>. Si vous saisissez <strong>1,5</strong>, vous obtenez un dinar
             et cinq cents millimes. Le convertisseur refuse les montants de plus de trois décimales.
           </p>
-          <h2 className="text-2xl font-bold">Comment écrire 1 000 dinars en lettres ?</h2>
+        </ToolSection>
+        <ToolSection title="Comment écrire 1 000 dinars en lettres ?">
           <p>
             Saisissez <strong>1000</strong> ou <strong>1 000</strong> pour obtenir « Mille dinars tunisiens ».
             Dans ce convertisseur, le point et la virgule séparent les dinars des millimes.
             Ainsi, <strong>1.000</strong> correspond à un seul dinar.
           </p>
-          <h2 className="text-2xl font-bold">Exemples de montants en toutes lettres</h2>
+        </ToolSection>
+        <ToolSection title="Exemples de montants en toutes lettres">
           <dl className="divide-y divide-blue-100 border-y border-blue-100">
             {[1, 1_005, 1_050, 1_500, 71_080, 200_500, 252_875, 1_000_000_000].map((amount) => (
               <div key={amount} className="grid gap-1 py-3 sm:grid-cols-[12rem_1fr]">
@@ -53,7 +51,8 @@ export default function AmountInWordsPage() {
               </div>
             ))}
           </dl>
-          <h2 className="text-2xl font-bold">Quel montant reporter sur votre facture ?</h2>
+        </ToolSection>
+        <ToolSection title="Quel montant reporter sur votre facture ?">
           <p>
             Pour indiquer le solde dû, reprenez le net à payer après déduction des acomptes.
             Vérifiez que le montant en chiffres correspond au texte copié dans votre{" "}
@@ -69,8 +68,8 @@ export default function AmountInWordsPage() {
               Découvrir le logiciel de facturation
             </Link>
           </div>
-        </div>
-      </section>
+        </ToolSection>
+      </ToolGuide>
     </div>
   );
 }

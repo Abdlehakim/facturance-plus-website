@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { HomepageBlog } from "@/components/public-site/homepage-blog";
 import { getStructuredPricingOffers } from "@/components/public-site/pricing-offers";
 import { FacturancePlusPage } from "@/components/public-site/public-pages";
 import { HomepageNavigation } from "@/components/public-site/homepage-navigation";
@@ -126,6 +127,7 @@ export default function Page() {
       <div className="homepage-sections">
         <HomepageNavigation />
         <FacturancePlusPage />
+        <HomepageBlog />
       </div>
     </>
   );

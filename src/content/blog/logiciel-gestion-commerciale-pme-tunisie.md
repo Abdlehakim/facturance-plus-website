@@ -94,6 +94,8 @@ Pour [comparer les prix des logiciels de gestion commerciale en Tunisie](/blog/p
 
 ## Comment essayer Facturance Plus avec votre équipe ?
 
+Le [parcours d’essai pour PME et TPE](/metiers/pme-tpe) répartit les vérifications entre le bureau, le magasin et la comptabilité.
+
 [Facturance Plus](/logiciel-gestion-commerciale-tunisie) réunit les achats, les ventes, le suivi des stocks et les règlements. Pour votre essai, confiez au vendeur la recherche d’un article, au magasinier le contrôle des quantités par dépôt et à la personne chargée des encaissements la vérification des deux soldes clients.
 
 Demandez ensuite à chacun de refaire sa tâche sans aide. Si le vendeur doit encore téléphoner au dépôt pour savoir combien de pièces sont disponibles, cherchez avec lui l’information qui lui manque.

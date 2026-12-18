@@ -13,6 +13,7 @@ const homeSections = [
   ["solutions", "Solutions"],
   ["outils-gratuits", "Outils gratuits"],
   ["essai", "Essai gratuit"],
+  ["blog", "Blog"],
   ["pied-de-page", "Pied de page"],
 ] as const;
 
@@ -96,6 +97,12 @@ export function HomepageNavigation({ directoryRows, pricing = false, blogRows, c
       }
       lastWheel = now;
       direction = sign;
+      // Let the document editor and preview scroll to their edges before changing sections.
+      if (!consumed && event.target instanceof Element) {
+        const pane = event.target.closest("#outil form, #outil article");
+        if (pane && getComputedStyle(pane).overflowY === "auto" &&
+            (sign < 0 ? pane.scrollTop > 1 : pane.scrollTop + pane.clientHeight < pane.scrollHeight - 1)) return;
+      }
       event.preventDefault();
       if (consumed) return;
       distance += Math.abs(event.deltaY) * (event.deltaMode === 0 ? 1 : 40);

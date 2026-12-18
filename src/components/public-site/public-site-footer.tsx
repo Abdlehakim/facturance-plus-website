@@ -57,7 +57,7 @@ type FooterLinkItem = {
 };
 
 /**
- * The three commercial hubs and the comparison, grouped on their own. The
+ * The commercial hubs and the comparison, grouped on their own. The
  * labels are shorter than the page titles on purpose: footer anchor text is
  * navigation, and each destination keeps its own title, H1 and canonical.
  */
@@ -66,6 +66,12 @@ const solutionsFooterLinks: FooterLinkItem[] = [
     label: "Logiciel de facturation",
     href: "/logiciel-facturation-tunisie",
     icon: ReceiptText,
+    kind: "route",
+  },
+  {
+    label: "Facturation hors ligne",
+    href: "/logiciel-facturation-hors-ligne-tunisie",
+    icon: Download,
     kind: "route",
   },
   {
@@ -88,7 +94,7 @@ const solutionsFooterLinks: FooterLinkItem[] = [
   },
   {
     label: "Outils de facturation gratuits",
-    href: "/resources#outils-facturation",
+    href: "/#outils-gratuits",
     icon: Calculator,
     kind: "route",
   },
@@ -307,6 +313,12 @@ export function PublicSiteFooter() {
   const supportFooterLinks: FooterLinkItem[] = [
     {
       label: "Centre d’aide",
+      href: "/centre-aide",
+      icon: CircleHelp,
+      kind: "route",
+    },
+    {
+      label: "Assistance technique",
       href: "/support",
       icon: CircleHelp,
       kind: "route",

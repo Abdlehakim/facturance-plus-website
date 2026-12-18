@@ -85,6 +85,8 @@ Avant de clore la journée, vérifiez donc à la fois le [total des encaissement
 
 ## Que pouvez-vous vérifier dans Facturance Plus ?
 
+Utilisez le [parcours de démonstration pour grossistes et distributeurs](/metiers/grossistes-distributeurs) pour contrôler une tournée avec votre équipe.
+
 Dans le [logiciel de gestion commerciale Facturance Plus](/logiciel-gestion-commerciale-tunisie), commencez par les fiches clients, fournisseurs et transporteurs. Créez ensuite une référence avec sa désignation, son unité, son prix d’achat et son prix de vente.
 
 Pour la démonstration, demandez à trois personnes de reprendre chacune une partie de la tournée.

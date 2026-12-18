@@ -137,7 +137,7 @@ export default function ContactPage() {
           </div>
 
           <div className="mt-6 grid gap-4 text-sm md:grid-cols-2">
-            <Link href="/support" className="flex items-center gap-3 rounded-xl bg-blue-100/60 p-4 text-primary hover:bg-blue-100">
+            <Link href="/centre-aide" className="flex items-center gap-3 rounded-xl bg-blue-100/60 p-4 text-primary hover:bg-blue-100">
               <CircleHelp className="size-5 shrink-0" aria-hidden="true" />
               <span>
                 <span className="block font-semibold">Centre d’aide</span>

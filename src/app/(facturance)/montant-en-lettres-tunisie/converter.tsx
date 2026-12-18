@@ -32,8 +32,8 @@ export function Converter() {
   }
 
   return (
-    <section aria-label="Convertisseur" className="overflow-hidden rounded-2xl border border-blue-100 bg-white text-left shadow-lg">
-      <div className="p-5 sm:p-8">
+    <section aria-label="Convertisseur" className="grid overflow-hidden rounded-2xl border border-blue-100 bg-white text-left shadow-lg lg:min-h-[clamp(18rem,40dvh,24rem)] lg:grid-cols-2">
+      <div className="flex min-w-0 flex-col justify-center p-5 sm:p-8 lg:p-10">
         <label htmlFor="dinars" className="font-semibold">Montant en dinars tunisiens</label>
         <div className="mt-2 flex items-center rounded-lg border border-slate-300 focus-within:ring-2 focus-within:ring-primary">
           <input
@@ -60,7 +60,7 @@ export function Converter() {
             : "Utilisez une virgule ou un point pour séparer les dinars des millimes."}
         </p>
       </div>
-      <div className="bg-[#0b294d] p-5 text-white sm:p-8">
+      <div className="flex min-w-0 flex-col justify-center bg-[#0b294d] p-5 text-white sm:p-8 lg:p-10">
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm text-blue-100">
           <label htmlFor="words" className="font-semibold">Montant en lettres</label>
           <span className="tabular-nums">{amount !== null && money.format(amount / 1000) + " TND"}</span>

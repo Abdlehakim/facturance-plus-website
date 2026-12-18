@@ -4,7 +4,7 @@ import { buildBreadcrumbs } from "@/lib/seo";
 export function ToolBreadcrumbs({ name }: { name: string }) {
   const parents = [
     { name: "Accueil", href: "/" },
-    { name: "Outils gratuits", href: "/resources#outils-facturation" },
+    { name: "Outils gratuits", href: "/#outils-gratuits" },
   ];
   const breadcrumbs = buildBreadcrumbs(parents, name);
 

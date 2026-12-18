@@ -1,5 +1,6 @@
+import { ToolGuide, ToolSection } from "@/components/public-site/tool-guide";
 import Link from "next/link";
-import { ToolBreadcrumbs } from "@/components/public-site/tool-breadcrumbs";
+import { ToolHeader } from "@/components/public-site/tool-header";
 import { Button } from "@/components/ui/button";
 import { buildPageMetadata } from "@/lib/seo";
 import { CLIENT_SIGNUP_URL } from "@/lib/urls";
@@ -15,29 +16,23 @@ export const metadata = buildPageMetadata({
 
 export default function InvoiceGeneratorPage() {
   return (
-    <div className={styles.page}>
-      <div className="mx-auto max-w-7xl px-4 py-10 text-[#0b294d] sm:px-8 print:p-0">
-        <div className="mb-8 text-center print:hidden">
-          <ToolBreadcrumbs name="Générateur de facture" />
-          <h1 className="mt-3 text-balance text-4xl font-bold tracking-tight sm:text-5xl">
-            Générateur de facture gratuit en Tunisie
-          </h1>
-          <p className="mt-4 text-muted-foreground">
-            Créez gratuitement une facture en dinars tunisiens, sans inscription.
-            Saisissez vos articles et vos taux de TVA pour calculer le net à payer et enregistrer la facture en PDF.
-          </p>
-        </div>
-        <DocumentEditor invoice />
-      </div>
-      <section className="border-t border-blue-100 bg-white px-5 py-12 text-[#0b294d] print:hidden">
-        <div className="mx-auto max-w-3xl space-y-5 leading-7">
-          <h2 className="text-2xl font-bold">Comment préparer votre facture ?</h2>
+    <div className={styles.page + " homepage-sections"}>
+      <ToolHeader breadcrumb="Générateur de facture" title="Générateur de facture gratuit en Tunisie">
+        Créez gratuitement une facture en dinars tunisiens, sans inscription.
+        Saisissez vos articles et vos taux de TVA pour calculer le net à payer et enregistrer la facture en PDF.
+      </ToolHeader>
+      <section id="outil" className="mx-auto max-w-7xl px-4 pt-7 pb-10 text-[#0b294d] sm:px-8 print:p-0">
+        <DocumentEditor kind="invoice" />
+      </section>
+      <ToolGuide>
+        <ToolSection title="Comment préparer votre facture ?">
           <p>
-            Saisissez le numéro prévu dans votre série, les dates et les coordonnées des deux parties.
+            Saisissez le numéro prévu dans votre série, la date de la facture et les coordonnées des deux parties.
             Le générateur ne réserve aucun numéro et ne conserve pas d’historique.
             Vérifiez les <Link href="/blog/mentions-obligatoires-facture-tunisie" className="text-primary underline">mentions à faire figurer sur votre facture</Link> avant de l’envoyer.
           </p>
-          <h2 className="text-2xl font-bold">Comment le net à payer est-il calculé ?</h2>
+        </ToolSection>
+        <ToolSection title="Comment le net à payer est-il calculé ?">
           <p>
             Pour chaque ligne, le générateur multiplie la quantité par le prix unitaire HT et arrondit
             le résultat au millime. Il calcule ensuite la TVA de cette ligne au taux sélectionné,
@@ -54,7 +49,8 @@ export default function InvoiceGeneratorPage() {
             {" "}ou{" "}
             <Link href="/montant-en-lettres-tunisie" className="text-primary underline">écrire le net à payer en lettres</Link>.
           </p>
-          <h2 className="text-2xl font-bold">Comment enregistrer la facture en PDF ?</h2>
+        </ToolSection>
+        <ToolSection title="Comment enregistrer la facture en PDF ?">
           <p>
             Vérifiez l’aperçu puis cliquez sur « Imprimer ou enregistrer en PDF ».
             Sélectionnez « Enregistrer au format PDF » dans la fenêtre d’impression et choisissez le format A4.
@@ -66,7 +62,8 @@ export default function InvoiceGeneratorPage() {
             Vous préférez travailler hors ligne ? Téléchargez le{" "}
             <Link href="/modele-facture-tunisie" className="text-primary underline">modèle de facture Word ou Excel</Link>.
           </p>
-          <h2 className="text-2xl font-bold">Le logiciel de facturation est-il gratuit ?</h2>
+        </ToolSection>
+        <ToolSection title="Le logiciel de facturation est-il gratuit ?">
           <p>
             Ce générateur PDF est gratuit et sans inscription. Conservez une copie de chaque facture,
             car vous ne pourrez pas la retrouver ici. Pour consulter votre historique et suivre les
@@ -76,8 +73,8 @@ export default function InvoiceGeneratorPage() {
             <Link href="/pricing" className="text-primary underline">abonnement mensuel ou annuel</Link>.
           </p>
           <Button asChild><a href={CLIENT_SIGNUP_URL}>Essai gratuit de 3 jours sur PC</a></Button>
-        </div>
-      </section>
+        </ToolSection>
+      </ToolGuide>
     </div>
   );
 }

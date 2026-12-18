@@ -84,6 +84,8 @@ Si vous souhaitez aussi saisir les métrés sur place, faire approuver les attac
 
 ## Que vérifier dans Facturance Plus avant de choisir ?
 
+Pour préparer votre essai, [comparez les offres de facturation pour le BTP](/metiers/btp) en fonction de votre accès à Internet sur chantier.
+
 Le [logiciel de facturation Facturance Plus](/logiciel-facturation-tunisie) permet de préparer des devis et des factures et de suivre les règlements partiels ou complets. La [gestion commerciale](/logiciel-gestion-commerciale-tunisie) permet aussi de retrouver les achats, les dépenses et les règlements fournisseurs.
 
 Pour évaluer la partie facturation, apportez un décompte anonymisé et demandez à la personne qui émet vos factures de préparer le brouillon de mai. Elle doit pouvoir expliquer les 4 800 DT au client, retrouver la pièce d’avril et vérifier séparément si elle a été réglée.
