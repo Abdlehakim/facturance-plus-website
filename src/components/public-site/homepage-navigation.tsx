@@ -7,9 +7,11 @@ const homeSections = [
   ["accueil", "Accueil"],
   ["features", "Fonctionnalités"],
   ["pricing", "Tarifs"],
+  ["nos-clients", "Nos clients"],
   ["tarif-multi-entreprises", "Multi-entreprises et sur mesure"],
   ["demarrage", "Démarrage"],
   ["solutions", "Solutions"],
+  ["outils-gratuits", "Outils gratuits"],
   ["essai", "Essai gratuit"],
   ["pied-de-page", "Pied de page"],
 ] as const;

@@ -41,6 +41,7 @@ import Image from "next/image"
 import solutions from "./homepage-solutions.module.css"
 import trial from "./homepage-trial.module.css"
 import { SolutionIllustration, type SolutionKind } from "./solution-illustration"
+import { ToolIllustration } from "./tool-illustration"
 import Link from "next/link"
 
 import {
@@ -48,6 +49,7 @@ import {
   PricingComparison,
 } from "@/components/public-site/pricing-offers"
 import { HeroVideoDemo } from "@/components/public-site/hero-video-demo"
+import { HomepageClients } from "./nos-clients-page";
 import { HomepageFeaturesExplorer } from "@/components/public-site/homepage-features-explorer"
 import { Button } from "@/components/ui/button"
 import {
@@ -338,6 +340,37 @@ const homepageSolutions: {
     illustration: "stock",
   },
 ]
+
+const homepageTools = [
+  {
+    title: "Créer une facture PDF",
+    description: "Ajoutez vos articles et téléchargez une facture prête à envoyer.",
+    href: "/generateur-facture-tunisie",
+    kind: "invoice",
+    action: "Créer ma facture",
+  },
+  {
+    title: "Créer un devis PDF",
+    description: "Détaillez vos prestations et vos tarifs dans un devis personnalisé.",
+    href: "/modele-devis-tunisie",
+    kind: "quote",
+    action: "Préparer mon devis",
+  },
+  {
+    title: "Calculer la TVA",
+    description: "Retrouvez le montant de la TVA à partir d’un prix HT ou TTC.",
+    href: "/calcul-tva-tunisie",
+    kind: "tax",
+    action: "Ouvrir le calculateur",
+  },
+  {
+    title: "Écrire un montant en lettres",
+    description: "Convertissez vos chiffres en toutes lettres, en dinars et millimes tunisiens.",
+    href: "/montant-en-lettres-tunisie",
+    kind: "words",
+    action: "Convertir un montant",
+  },
+] as const
 
 export function FacturancePlusPage() {
   const heroBenefits = [
@@ -696,6 +729,8 @@ export function FacturancePlusPage() {
 
       <PricingComparison />
 
+      <HomepageClients />
+
       <HomepageBusinessOffers />
 
       <section id="demarrage" className="relative overflow-hidden bg-gradient-to-br from-[#eef6ff] via-white to-[#edf5ff]">
@@ -872,12 +907,26 @@ export function FacturancePlusPage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section id="outils-gratuits" className={`${solutions.section} ${solutions.toolsSection}`} aria-labelledby="tools-title">
+        <div className={solutions.container}>
+          <p className={solutions.eyebrow}>Outils gratuits</p>
+          <h2 id="tools-title">Préparez vos documents <span>et vos calculs</span></h2>
           <nav aria-label="Outils gratuits de facturation" className={solutions.tools}>
-            <strong>Outils gratuits</strong>
-            <Link href="/generateur-facture-tunisie">Créer une facture PDF</Link>
-            <Link href="/modele-devis-tunisie">Créer un devis PDF</Link>
-            <Link href="/calcul-tva-tunisie">Calculer la TVA</Link>
-            <Link href="/montant-en-lettres-tunisie">Écrire un montant en lettres</Link>
+            {homepageTools.map(({ title, description, href, kind, action }) => (
+              <Link key={href} href={href}>
+                <ToolIllustration kind={kind} />
+                <span className={solutions.toolBody}>
+                  <strong>{title}</strong>
+                  {description}
+                  <span className={solutions.toolAction}>
+                    {action} <ArrowRight size={17} aria-hidden="true" />
+                  </span>
+                </span>
+              </Link>
+            ))}
           </nav>
         </div>
       </section>

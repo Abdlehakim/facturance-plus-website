@@ -1,11 +1,16 @@
+import { Suspense } from "react";
+import { CLIENT_SIGNUP_URL } from "@/lib/urls";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ExternalLink, Globe, Info, Mail, MapPin, Phone, SearchX } from "lucide-react";
+import { ArrowRight, ExternalLink, Globe, Info, MapPin, SearchX } from "lucide-react";
+import { DirectoryEmail } from "./directory-email";
+import { DirectoryPhone } from "./directory-phone";
 import { buttonVariants } from "@/components/ui/button";
 import { DirectorySectorFilter } from "./directory-sector-filter";
 import { DirectoryCompanyLogo } from "./directory-company-logo";
 
 import { HomepageNavigation } from "./homepage-navigation";
+import { HomepageClientCarousel } from "./homepage-client-carousel";
 import styles from "./nos-clients-page.module.css";
 import {
   fetchPublicShowcase,
@@ -28,7 +33,7 @@ import {
  * the card, and every new image request rechecks server eligibility.
  *
  */
-function CompanyCard({ company }: { company: PublicShowcaseCard }) {
+function CompanyCard({ company, carousel = false }: { company: PublicShowcaseCard; carousel?: boolean }) {
   const locality = [company.postalCode, company.city].filter(Boolean).join(" ");
   const main = safeExternalUrl(company.websiteUrl);
   const additional = Array.from(new Set((company.websiteUrls ?? [])
@@ -36,7 +41,27 @@ function CompanyCard({ company }: { company: PublicShowcaseCard }) {
     .filter((url): url is string => url !== null && url !== main))).slice(0, 3);
 
   return (
-    <li className="flex w-full max-w-[320px] min-w-0 flex-col gap-4 rounded-[10px] border border-slate-200 bg-white p-5 text-sm text-[#173451] shadow-[0_8px_24px_rgba(11,41,77,0.055)] [overflow-wrap:anywhere]">
+    <li
+      data-scroll-local=""
+      className={`${styles.companyCard} flex flex-col gap-4 p-5 text-sm text-[#173451] [overflow-wrap:anywhere]`}
+    >
+      {carousel && (
+        <div className={styles.profileMotion} aria-hidden="true">
+          <svg viewBox="0 0 160 140" width="160" height="140" fill="none" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="80" cy="70" r="63" fill="#edf6ff" />
+            <rect x="24" y="32" width="112" height="76" rx="12" fill="white" stroke="#bddbff" strokeWidth="3" />
+            <g stroke="#0054a6" strokeWidth="4">
+              <path pathLength="1" d="M24 74V44Q24 32 36 32H124Q136 32 136 44V96Q136 108 124 108H36Q24 108 24 96V74" />
+              <path pathLength="1" d="M42 87V60L58 50V87M58 64H72V87M38 87H76M50 64V67M50 75V78" />
+              <path pathLength="1" d="M88 55H119M88 68H111M88 81H103" stroke="#4095ec" />
+            </g>
+            <g className={styles.profileCheck}>
+              <circle cx="127" cy="101" r="20" fill="#0054a6" stroke="white" strokeWidth="4" />
+              <path d="m119 101 5 5 11-12" stroke="white" strokeWidth="3.5" />
+            </g>
+          </svg>
+        </div>
+      )}
       <DirectoryCompanyLogo
         key={company.logoUrl ?? "none"}
         src={company.logoUrl}
@@ -62,32 +87,11 @@ function CompanyCard({ company }: { company: PublicShowcaseCard }) {
         </div>
       )}
       {!!company.phones?.length && (
-        <ul className="grid list-none gap-2 rounded-xl border border-slate-100 bg-[#f5f8fc] p-3">
-          {company.phones.map(phone => (
-            <li key={phone} className="flex items-center justify-between gap-2">
-              <bdi dir="ltr" className="font-medium">{phone}</bdi>
-              <a
-                href={"tel:" + phone.replace(/[(). -]/g, "")}
-                title={"Appeler le " + phone}
-                aria-label={"Appeler le " + phone}
-                className="grid size-9 shrink-0 cursor-pointer place-items-center rounded-[9px] bg-primary text-white transition-colors hover:bg-primary/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
-              >
-                <Phone className="size-4" aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <DirectoryPhone phones={company.phones} name={company.displayName} />
       )}
-      {company.email && (
-        <div className="flex items-center gap-3">
-          <Mail className="size-[18px] shrink-0 text-primary" aria-hidden="true" />
-          <a href={"mailto:" + company.email} className="min-w-0 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">
-            <bdi>{company.email}</bdi>
-          </a>
-        </div>
-      )}
+      {company.email && <DirectoryEmail email={company.email} />}
       {(main || additional.length > 0) && (
-        <div className="mt-auto flex flex-col gap-4">
+        <div className="flex flex-col gap-4">
           {main && (
             <a
               href={main}
@@ -196,8 +200,8 @@ export async function NosClientsPage({ page, sector }: { page: number; sector?: 
           className={styles.directory}
         >
           {index === 0 && (
-            <>
-              <header className="mx-auto max-w-3xl text-center">
+            <header className={styles.directoryHeader}>
+              <div className="max-w-3xl">
                 <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary">Nos clients</p>
                 <h1 id="directory-title" className="mt-2 text-3xl font-bold tracking-tight text-[#0b294d] sm:text-4xl lg:text-5xl">
                   Ils nous font confiance
@@ -205,11 +209,11 @@ export async function NosClientsPage({ page, sector }: { page: number; sector?: 
                 <p className="mt-3 text-base leading-relaxed text-muted-foreground">
                   Découvrez les entreprises qui ont choisi Facturance Plus pour accompagner leur activité.
                 </p>
-              </header>
+              </div>
               {result.status === "ok" && result.sectors.length > 0 && (
                 <DirectorySectorFilter sectors={result.sectors} sector={sector} />
               )}
-            </>
+            </header>
           )}
 
           {result.status === "unavailable" ? (
@@ -294,5 +298,49 @@ export async function NosClientsPage({ page, sector }: { page: number; sector?: 
         </section>
       ))}
     </div>
+  );
+}
+
+export function HomepageClients() {
+  return (
+    <section id="nos-clients" aria-labelledby="clients-title" className={styles.directory}>
+      <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-4 lg:grid lg:grid-cols-[minmax(0,1fr)_36%] lg:grid-rows-[1fr_auto_1fr] lg:gap-x-12">
+        <Suspense fallback={<HomepageClientCarousel cards={[]} />}>
+          <HomepageClientCards />
+        </Suspense>
+        <div className="order-first mb-4 max-w-md text-center lg:col-start-2 lg:row-start-2 lg:mb-0 lg:text-left">
+          <p className="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-primary">
+            <span aria-hidden="true" className="h-0.5 w-8 rounded-full bg-primary" />
+            Nos clients
+          </p>
+          <h2 id="clients-title" className="mt-4 text-3xl leading-[1.1] font-bold tracking-[-0.04em] text-balance text-[#0b294d] sm:text-4xl xl:text-[2.6rem]">
+            Faisons grandir votre entreprise <span className="text-primary">ensemble</span>
+          </h2>
+          <p className="mt-5 leading-7 text-pretty text-muted-foreground">
+            Avec Facturance Plus, passez moins de temps sur vos devis et vos factures et consacrez-en plus à vos clients.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+            <a href={CLIENT_SIGNUP_URL} className={buttonVariants({ className: "h-11 rounded-[10px] font-semibold" })}>
+              Démarrer l’essai gratuit <ArrowRight aria-hidden="true" />
+            </a>
+            <Link href="/nos-clients" className={buttonVariants({ variant: "outline", className: "h-11 rounded-[10px] border-blue-200 bg-white font-semibold text-primary hover:bg-blue-50" })}>
+              Voir tous les clients
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+async function HomepageClientCards() {
+  const result = await fetchPublicShowcase({ limit: SHOWCASE_PAGE_SIZE });
+  return (
+    <HomepageClientCarousel
+      cards={result.status === "ok"
+        ? result.companies.map(company => <CompanyCard key={company.slug} company={company} carousel />)
+        : []}
+      unavailable={result.status === "unavailable"}
+    />
   );
 }

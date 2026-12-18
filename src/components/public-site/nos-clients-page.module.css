@@ -11,16 +11,50 @@
   background: radial-gradient(ellipse at top, #e6f1ff, transparent 70%), #f7faff;
 }
 
-.directory:has(.filter) {
-  justify-content: flex-start;
+.directory:global(#nos-clients) {
+  background: radial-gradient(ellipse at 25% 45%, #dcecff, transparent 62%),
+    linear-gradient(110deg, #f1f7ff, #fff);
 }
 
-.filter {
+@media (min-width: 64rem) {
+  .directory:global(#nos-clients) {
+    padding-block: clamp(0.5rem, (100dvh - var(--home-header, 73px) - 37.625rem) / 2, 4rem);
+  }
+}
+
+.directoryHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, calc(960px + 3rem));
+  margin-inline: auto;
+  text-align: center;
+}
+
+@media (min-width: 64rem) {
+  .directoryHeader:has(.filter) {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 2rem;
+    text-align: left;
+  }
+
+  .directoryHeader > .filter {
+    flex: 0 0 320px;
+    margin: 0;
+  }
+}
+
+@media (min-width: 80rem) {
+  .directoryHeader:has(+ .companies > li:nth-child(4)) {
+    width: min(100%, calc(1280px + 4.5rem));
+  }
+}
+
+.filter, .phoneRow {
   position: relative;
   display: flex;
   align-items: center;
-  width: min(100%, 320px);
-  margin: 1.25rem auto 0;
   border: 1px solid #c4d8f1;
   border-radius: 10px;
   background: white;
@@ -29,11 +63,66 @@
   transition: border-color 150ms, box-shadow 150ms;
 }
 
-.filter:hover {
+.filter {
+  width: min(100%, 320px);
+  margin: 1.25rem auto 0;
+}
+
+.phoneRow {
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px;
+  color: #103359;
+  font-weight: 600;
+}
+
+.phoneRow:has(select:open) label svg {
+  transform: rotate(180deg);
+}
+
+@supports (appearance: base-select) {
+  .phoneRow select, .phoneRow select::picker(select) {
+    appearance: base-select;
+  }
+
+  .phoneRow select {
+    align-items: center;
+    border: 0;
+    padding-inline: 2rem 0;
+    background: transparent;
+  }
+
+  .phoneRow select::picker-icon {
+    display: none;
+  }
+
+  .phoneRow select::picker(select) {
+    margin-block: 8px;
+    padding: 6px;
+    border: 1px solid #d5e3f5;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 12px 32px rgb(11 41 77 / 15%);
+    color: #173451;
+  }
+
+  .phoneRow option {
+    padding: .625rem .75rem;
+    border-radius: 9px;
+    cursor: pointer;
+  }
+
+  .phoneRow option:is(:hover, :focus-visible, :checked) {
+    background: #eaf3ff;
+    color: #0054a6;
+  }
+}
+
+.filter:hover, .phoneRow:hover {
   border-color: #82afe4;
 }
 
-.filter:focus-within {
+.filter:focus-within, .phoneRow:focus-within {
   border-color: #0054a6;
   box-shadow: 0 0 0 3px rgb(0 84 166 / 14%);
 }
@@ -143,13 +232,104 @@
 }
 
 @media (scripting: none) {
-  .filter {
+  .filter, .phoneRow {
     display: none;
   }
 }
 
-.filter ~ .companies {
+.directoryHeader:has(.filter) + .companies {
   margin-top: 1.5rem;
+}
+
+.companyCard {
+  width: 100%;
+  min-width: 0;
+  max-width: 320px;
+  height: 34rem;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: white;
+  box-shadow: 0 8px 24px rgb(11 41 77 / 5.5%);
+}
+
+.companyCard > * {
+  flex-shrink: 0;
+}
+
+.profileMotion {
+  display: none;
+}
+
+.carouselCards > ul[inert] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .carouselCards > ul[inert] {
+    animation: cardDissolve 180ms ease-out;
+  }
+
+  .carouselCards > ul:not([inert]) > .companyCard {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .carouselCards > ul:not([inert]) .profileMotion {
+    display: grid;
+    place-items: center;
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background: white;
+    animation: cardDissolve 260ms ease-in-out 850ms forwards;
+  }
+
+  .companyCard:focus-within .profileMotion {
+    visibility: hidden;
+  }
+
+  .profileMotion path[pathLength] {
+    stroke-dasharray: 1;
+    animation: drawProfile 440ms ease-out 100ms both;
+  }
+
+  .profileMotion path:nth-child(2) { animation-delay: 190ms; }
+  .profileMotion path:nth-child(3) { animation-delay: 280ms; }
+
+  .profileCheck {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: confirmProfile 300ms cubic-bezier(.2, 1.6, .4, 1) 520ms both;
+  }
+
+  .carouselCards img[data-loading] {
+    border-radius: 10px;
+    background: linear-gradient(105deg, #eff5fc 35%, #fff 50%, #eff5fc 65%) 100% 0 / 250% 100%;
+    animation: logoShimmer 1.2s ease-in-out infinite;
+  }
+}
+
+@keyframes drawProfile {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes confirmProfile {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+@keyframes cardDissolve {
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
+}
+
+@keyframes logoShimmer {
+  to { background-position: 0 0; }
 }
 
 .companies {
@@ -210,7 +390,7 @@
     padding-block: 0.75rem;
   }
 
-  .filter ~ .companies {
+  .directoryHeader:has(.filter) + .companies {
     margin-top: 1rem;
   }
 
@@ -220,6 +400,9 @@
 
   .companies > li {
     --card-gap: clamp(0.4375rem, 4dvh - 1.125rem, 1rem);
+    --logo-height: clamp(3.25rem, 12dvh - 1.5rem, 4.5rem);
+    /* Match the compact logo and spacing while keeping a common card height. */
+    height: calc(18rem + var(--logo-height) + 10 * var(--card-gap));
     gap: var(--card-gap);
     padding-block: calc(var(--card-gap) + 0.25rem);
   }
@@ -229,17 +412,12 @@
   }
 
   .companies > li > h3 img {
-    height: clamp(3.25rem, 12dvh - 1.5rem, 4.5rem);
+    height: var(--logo-height);
   }
 
   .companies > li > p {
     line-height: 1.35;
     padding-bottom: var(--card-gap);
-  }
-
-  .companies > li > ul {
-    padding-block: 0.375rem;
-    gap: 0.25rem;
   }
 
   .companies > li > div:last-child {
@@ -258,9 +436,6 @@
 
   .companies > li {
     --card-gap: 0.375rem;
-  }
-
-  .companies > li > h3 img {
-    height: 2.75rem;
+    --logo-height: 2.75rem;
   }
 }
