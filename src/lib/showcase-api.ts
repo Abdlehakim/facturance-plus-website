@@ -15,6 +15,7 @@
  * disappears from the next render, which is the whole point of reading it
  * fresh every time.
  */
+import { connection } from "next/server";
 
 /**
  * The entire public surface of a customer company, as the API defines it.
@@ -264,6 +265,10 @@ export async function fetchPublicShowcase({
   offset?: number;
   sector?: string;
 } = {}): Promise<ShowcaseFetchResult> {
+  // Never at build time: the API address is not configured there, so a
+  // prerendered page would keep "momentanément indisponible" until the next build.
+  await connection();
+
   // Reject invalid ranges instead of aliasing arbitrarily many pages to one offset.
   if (
     !Number.isSafeInteger(limit) || limit < 1 || limit > PUBLIC_SHOWCASE_MAX_LIMIT ||
