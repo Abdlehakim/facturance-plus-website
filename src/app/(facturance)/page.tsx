@@ -4,6 +4,7 @@ import { HomepageBlog } from "@/components/public-site/homepage-blog";
 import { getStructuredPricingOffers } from "@/components/public-site/pricing-offers";
 import { FacturancePlusPage } from "@/components/public-site/public-pages";
 import { HomepageNavigation } from "@/components/public-site/homepage-navigation";
+import { HomepageReviews, loadHomepageReviews } from "@/components/public-site/homepage-reviews";
 import { productOverviewFeatures } from "@/lib/product-features";
 import { publicSiteConfig } from "@/lib/public-site-config";
 import { absoluteUrl, buildPageMetadata, SOCIAL_IMAGE } from "@/lib/seo";
@@ -120,13 +121,14 @@ function HomepageStructuredData() {
   );
 }
 
-export default function Page() {
+export default async function Page() {
+  const reviews = await loadHomepageReviews();
   return (
     <>
       <HomepageStructuredData />
       <div className="homepage-sections">
         <HomepageNavigation />
-        <FacturancePlusPage />
+        <FacturancePlusPage reviews={<HomepageReviews reviews={reviews} />} />
         <HomepageBlog />
       </div>
     </>

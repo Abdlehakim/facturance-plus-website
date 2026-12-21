@@ -342,7 +342,7 @@ const homepageSolutions: {
   },
 ]
 
-export function FacturancePlusPage() {
+export function FacturancePlusPage({ reviews }: { reviews?: React.ReactNode }) {
   const heroBenefits = [
     {
       title: "Simple",
@@ -702,6 +702,8 @@ export function FacturancePlusPage() {
       <HomepageClients />
 
       <HomepageBusinessOffers />
+
+      {reviews}
 
       <section id="demarrage" className="relative overflow-hidden bg-gradient-to-br from-[#eef6ff] via-white to-[#edf5ff]">
         <div

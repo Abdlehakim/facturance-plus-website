@@ -9,6 +9,7 @@ const homeSections = [
   ["pricing", "Tarifs"],
   ["nos-clients", "Nos clients"],
   ["tarif-multi-entreprises", "Multi-entreprises et sur mesure"],
+  ["avis-clients", "Avis clients"],
   ["demarrage", "Démarrage"],
   ["solutions", "Solutions"],
   ["outils-gratuits", "Outils gratuits"],
