@@ -1,5 +1,6 @@
 "use client";
 
+import { MessageSquare, MessageSquareText, Star } from "lucide-react";
 import { Children, useState, useSyncExternalStore, type ReactNode } from "react";
 
 const desktopQuery = "(min-width: 48rem)";
@@ -35,7 +36,27 @@ export function HomepageReviewsCarousel({ children }: { children: ReactNode }) {
   return (
     <>
       <div id="client-review-cards" aria-live="polite" className={`mt-8 grid gap-5 text-left ${layout}`}>
-        {visibleCards}
+        {cards.length > 0 ? visibleCards : (
+          <div className="flex flex-col items-center gap-4 px-4 pt-8 text-center sm:pt-10">
+            <div aria-hidden="true" className="relative size-28 rounded-full bg-blue-50/75 sm:size-32">
+              <MessageSquare
+                className="absolute top-[19%] left-[12%] size-[52%] fill-blue-100/60 text-blue-400"
+                strokeWidth={1.5}
+              />
+              <MessageSquareText
+                className="absolute top-[34%] left-[32%] size-[56%] -scale-x-100 fill-blue-50 text-blue-900"
+                strokeWidth={1.5}
+              />
+              <Star
+                className="absolute top-[7%] right-[6%] size-[24%] fill-blue-50 text-blue-900"
+                strokeWidth={1.75}
+              />
+            </div>
+            <p className="text-base font-medium text-muted-foreground sm:text-lg">
+              Aucun avis client pour le moment.
+            </p>
+          </div>
+        )}
       </div>
       {pageCount > 1 && (
         <div role="group" aria-label="Pages des avis clients" className="mt-5 flex flex-wrap justify-center">
