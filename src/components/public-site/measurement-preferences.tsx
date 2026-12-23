@@ -13,6 +13,7 @@ import {
 import { hasPublicMeasurement, updatePublicMeasurement } from "@/lib/public-measurement";
 
 const denied = { analytics: false, marketing: false };
+const accepted = { analytics: true, marketing: true };
 
 export function MeasurementPreferences() {
   const pathname = usePathname();
@@ -88,7 +89,8 @@ export function MeasurementPreferences() {
         </label>
         <div className="mt-4 flex flex-wrap gap-2">
           <Button type="button" variant="outline" onClick={() => save(denied)}>Tout refuser</Button>
-          <Button type="button" onClick={() => save(draft)}>Enregistrer</Button>
+          <Button type="button" variant="outline" onClick={() => save(draft)}>Enregistrer</Button>
+          <Button type="button" onClick={() => save(accepted)}>Tout accepter</Button>
         </div>
       </aside>
     </>

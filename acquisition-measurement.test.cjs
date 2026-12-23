@@ -27,7 +27,14 @@ function harness(config = {}) {
     createElement: () => ({}),
     head: { append: script => scripts.push(script) },
   };
-  const globals = { URL, URLSearchParams, location, document, window: target, process: { env: config } };
+  // Timers only run through flushTimers (the settle delay after the tag loaded,
+  // the hit windows); a hit window otherwise closes through the tag's event callback.
+  const timers = [];
+  const globals = {
+    URL, URLSearchParams, location, document, window: target, process: { env: config },
+    setTimeout: callback => timers.push(callback), clearTimeout: () => undefined,
+  };
+  const flushTimers = () => timers.splice(0).forEach(callback => callback());
   const consent = load("acquisition-consent");
   const tracker = load("public-measurement", { "./acquisition-consent": consent });
 
@@ -41,7 +48,7 @@ function harness(config = {}) {
     return exports;
   }
 
-  return { consent, tracker, target, location, document, writes, scripts, load };
+  return { consent, tracker, target, location, document, writes, scripts, load, flushTimers };
 }
 
 const all = { analytics: true, marketing: true };
@@ -70,22 +77,35 @@ test("provider flags and consent independently gate script loading", () => {
 });
 
 test("the public PageView initializes once and rerenders do not send duplicates", () => {
-  const { consent, tracker, target, location, scripts } = harness(enabled);
+  const { consent, tracker, target, location, scripts, flushTimers } = harness(enabled);
   consent.saveMeasurementConsent(all);
   tracker.updatePublicMeasurement(all, "/");
   tracker.updatePublicMeasurement(all, "/");
   assert.equal(scripts.length, 2);
+  assert.equal(target["ga-disable-G-TESTONLY"], true, "the tag's own hits are blocked from the start");
   const pixelEvents = [];
   target.fbq.callMethod = (...args) => pixelEvents.push(args);
   assert.equal(target.fbq.queue.filter(args => args[0] === "init").length, 1);
   for (const script of scripts) script.onload();
+  assert.equal(target.dataLayer.filter(args => args[1] === "page_view").length, 0,
+    "the tag's start-up hits are processed while the flag is still set");
+  flushTimers();
   tracker.updatePublicMeasurement(all, "/");
   assert.equal(pixelEvents.filter(args => args[2] === "PageView").length, 1);
-  assert.equal(target.dataLayer.filter(args => args[1] === "page_view").length, 1);
+  const pageViews = target.dataLayer.filter(args => args[1] === "page_view");
+  assert.equal(pageViews.length, 1);
+  assert.equal(target["ga-disable-G-TESTONLY"], false, "the flag is lifted while the explicit page_view is sent");
+  pageViews[0][2].event_callback();
+  assert.equal(target["ga-disable-G-TESTONLY"], true, "automatic hits are blocked again once the hit left");
   location.pathname = "/pricing";
   tracker.updatePublicMeasurement(all, "/pricing");
   assert.equal(pixelEvents.filter(args => args[2] === "ViewContent").length, 1);
-  assert.equal(target.dataLayer.filter(args => args[1] === "view_item").length, 1);
+  assert.equal(target.dataLayer.filter(args => args[1] === "page_view").length, 2);
+  const viewItems = target.dataLayer.filter(args => args[1] === "view_item");
+  assert.equal(viewItems.length, 1);
+  assert.equal(target["ga-disable-G-TESTONLY"], false, "page_view and view_item share one window");
+  viewItems[0][2].event_callback();
+  assert.equal(target["ga-disable-G-TESTONLY"], true);
   assert.equal(scripts.length, 2);
 });
 
@@ -163,13 +183,14 @@ test("GA4 waits for property review and only accepts consented campaign paramete
   off.tracker.updatePublicMeasurement({ analytics: true, marketing: false }, "/");
   assert.equal(off.scripts.length, 0);
 
-  const { consent, tracker, target, location, scripts } = harness(enabled);
+  const { consent, tracker, target, location, scripts, flushTimers } = harness(enabled);
   consent.saveMeasurementConsent(all);
   location.search = "?utm_source=campaign&utm_id=123456789012345";
   tracker.updatePublicMeasurement(all, "/");
   assert.equal(scripts.length, 1);
   assert.match(scripts[0].src, /googletagmanager/);
   scripts[0].onload();
+  flushTimers();
   const page = target.dataLayer.find(args => args[1] === "page_view");
   assert.equal(page[2].page_location, "https://facturance.com/?utm_source=campaign&utm_id=123456789012345");
   location.search = "?utm_source=campaign&fbclid=approved-looking-value";
@@ -203,7 +224,7 @@ test("withdrawing analytics consent removes the Google tag cookies", () => {
 });
 
 test("withdrawal before blocked or delayed script load still suppresses page events", () => {
-  const { consent, tracker, target, scripts } = harness(enabled);
+  const { consent, tracker, target, scripts, flushTimers } = harness(enabled);
   consent.saveMeasurementConsent(all);
   tracker.updatePublicMeasurement(all, "/");
   consent.saveMeasurementConsent(denied);
@@ -211,6 +232,7 @@ test("withdrawal before blocked or delayed script load still suppresses page eve
   const pixelEvents = [];
   target.fbq.callMethod = (...args) => pixelEvents.push(args);
   for (const script of scripts) script.onload();
+  flushTimers();
   assert.equal(pixelEvents.filter(args => args[2] === "PageView").length, 0);
   assert.equal(target.dataLayer.filter(args => args[1] === "page_view").length, 0);
 });

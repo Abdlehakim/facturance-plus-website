@@ -32,11 +32,41 @@ type MeasurementWindow = Window & {
   gtag?: (...args: unknown[]) => void;
 };
 
+// The tag honours the `ga-disable-<ID>` opt-out flag when it processes an
+// event, not when the hit leaves (queued hits are released up to several
+// seconds later). It processes its own start-up hits (a page view, a scroll
+// already at 90 %) shortly after it has loaded, so the explicit events start
+// once that moment has passed with the flag still set. The event callback
+// fires when the event was processed; the timer covers a tag that never answers.
+const TAG_SETTLE = 1000;
+const HIT_WINDOW = 2000;
+
 let pixel: Pixel | undefined;
 let metaReady = false;
 let googleReady = false;
 let metaPath: string | undefined;
 let googlePath: string | undefined;
+let googleHitWindows = 0;
+
+/**
+ * Hits the tag would send on its own (Enhanced measurement page views, history
+ * changes, scrolls) are dropped: the opt-out flag is lifted only while one of
+ * our explicit events is being sent, so every eligible page is counted once.
+ */
+function openGoogleHitWindow(target: MeasurementWindow) {
+  googleHitWindows += 1;
+  Reflect.set(target, "ga-disable-" + GA_ID, false);
+  let open = true;
+  const close = () => {
+    if (!open) return;
+    open = false;
+    clearTimeout(timer);
+    googleHitWindows -= 1;
+    if (googleHitWindows === 0) Reflect.set(target, "ga-disable-" + GA_ID, true);
+  };
+  const timer = setTimeout(close, HIT_WINDOW);
+  return { event_callback: close, event_timeout: HIT_WINDOW };
+}
 
 function loadScript(src: string, ready: () => void) {
   const script = document.createElement("script");
@@ -65,6 +95,7 @@ function initMeta(target: MeasurementWindow, onLoad: () => void) {
 
 function initGoogle(target: MeasurementWindow, onLoad: () => void) {
   if (target.gtag || target.dataLayer) return;
+  Reflect.set(target, "ga-disable-" + GA_ID, true);
   target.dataLayer = [];
   target.gtag = function () {
     // eslint-disable-next-line prefer-rest-params -- gtag queues arguments objects.
@@ -80,7 +111,7 @@ function initGoogle(target: MeasurementWindow, onLoad: () => void) {
     allow_ad_personalization_signals: false,
     ignore_referrer: true,
   });
-  loadScript("https://www.googletagmanager.com/gtag/js?id=" + GA_ID, onLoad);
+  loadScript("https://www.googletagmanager.com/gtag/js?id=" + GA_ID, () => setTimeout(onLoad, TAG_SETTLE));
 }
 
 function googlePageLocation(path: string, marketingConsent: boolean) {
@@ -128,22 +159,24 @@ export function updatePublicMeasurement(consent: MeasurementConsent, path: strin
       });
     }
 
-    if (GA_ENABLED) Reflect.set(target, "ga-disable-" + GA_ID, !googleAllowed);
+    if (GA_ENABLED && googleHitWindows === 0) Reflect.set(target, "ga-disable-" + GA_ID, true);
     if (!googleAllowed) googlePath = undefined;
     else {
       const track = () => {
         if (!gaLocation || location.pathname !== path || location.hash ||
           googlePageLocation(path, consent.marketing) !== gaLocation || googlePath === gaLocation) return;
         const fields = { page_location: gaLocation, page_referrer: "", send_to: GA_ID };
-        target.gtag?.("event", "page_view", fields);
+        const productPage = productPaths.has(path);
+        const settle = openGoogleHitWindow(target);
+        target.gtag?.("event", "page_view", productPage ? fields : { ...fields, ...settle });
         target.gtag?.("get", GA_ID, "client_id", (clientId: unknown) => {
           rememberGa4Client(GA_ID, clientId);
           target.gtag?.("get", GA_ID, "session_id", (sessionId: unknown) => {
             rememberGa4Client(GA_ID, clientId, sessionId);
           });
         });
-        if (productPaths.has(path)) target.gtag?.("event", "view_item", {
-          ...fields, items: [{ item_id: "facturance-plus", item_name: "Facturance Plus" }],
+        if (productPage) target.gtag?.("event", "view_item", {
+          ...fields, items: [{ item_id: "facturance-plus", item_name: "Facturance Plus" }], ...settle,
         });
         googlePath = gaLocation;
       };
