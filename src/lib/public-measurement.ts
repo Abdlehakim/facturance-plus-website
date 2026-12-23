@@ -1,10 +1,11 @@
-import { readMeasurementConsent, type MeasurementConsent } from "./acquisition-consent";
+import { readCampaign, readMeasurementConsent, rememberGa4Client, type MeasurementConsent } from "./acquisition-consent";
 
-const PIXEL_ID = "4420043298249905";
-const META_ENABLED = process.env.NEXT_PUBLIC_META_TRACKING_ENABLED === "true";
+const PIXEL_ID = process.env.NEXT_PUBLIC_META_PIXEL_ID ?? "4420043298249905";
+const META_ENABLED = PIXEL_ID === "4420043298249905" && process.env.NEXT_PUBLIC_META_TRACKING_ENABLED === "true";
 const META_PRODUCT_VIEWS = process.env.NEXT_PUBLIC_META_VIEW_CONTENT_ENABLED === "true";
 const GA_ID = process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID ?? "";
-const GA_ENABLED = process.env.NEXT_PUBLIC_GA4_ENABLED === "true" && /^G-[A-Z0-9]+$/.test(GA_ID);
+const GA_ENABLED = process.env.NEXT_PUBLIC_GA4_ENABLED === "true" &&
+  process.env.NEXT_PUBLIC_GA4_SETTINGS_VERIFIED === "true" && /^G-[A-Z0-9]+$/.test(GA_ID);
 
 export const hasPublicMeasurement = META_ENABLED || GA_ENABLED;
 
@@ -82,13 +83,30 @@ function initGoogle(target: MeasurementWindow, onLoad: () => void) {
   loadScript("https://www.googletagmanager.com/gtag/js?id=" + GA_ID, onLoad);
 }
 
+function googlePageLocation(path: string, marketingConsent: boolean) {
+  const page = new URL(path, location.origin);
+  if (!location.search) return page.href;
+  if (!marketingConsent) return undefined;
+
+  const campaign = readCampaign(location.search);
+  for (const [key, value] of new URLSearchParams(location.search)) {
+    // Only validated UTM values may be present when loading the vendor tag.
+    // First-party click IDs never travel in our GA4 URL or event parameters.
+    if (!key.startsWith("utm_") || campaign[key as keyof typeof campaign] !== value) return undefined;
+    page.searchParams.set(key, value);
+  }
+  return page.href;
+}
+
 export function updatePublicMeasurement(consent: MeasurementConsent, path: string) {
   const target = window as MeasurementWindow;
   const eligible = path === "/" || productPaths.has(path);
-  const safePage = eligible && location.pathname === path && !location.search && !location.hash;
+  const samePath = eligible && location.pathname === path && !location.hash;
+  const safePage = samePath && !location.search;
+  const gaLocation = samePath && consent.analytics ? googlePageLocation(path, consent.marketing) : undefined;
   const safeReferrer = !document.referrer || !/[?#]/.test(document.referrer);
   const metaAllowed = META_ENABLED && consent.marketing && safePage && safeReferrer;
-  const googleAllowed = GA_ENABLED && consent.analytics && safePage && safeReferrer;
+  const googleAllowed = GA_ENABLED && Boolean(gaLocation) && safeReferrer;
   const stillEligible = () => location.pathname === path && !location.search && !location.hash;
 
   try {
@@ -114,13 +132,20 @@ export function updatePublicMeasurement(consent: MeasurementConsent, path: strin
     if (!googleAllowed) googlePath = undefined;
     else {
       const track = () => {
-        if (!stillEligible() || googlePath === path) return;
-        const fields = { page_location: location.origin + path, page_referrer: "", send_to: GA_ID };
+        if (!gaLocation || location.pathname !== path || location.hash ||
+          googlePageLocation(path, consent.marketing) !== gaLocation || googlePath === gaLocation) return;
+        const fields = { page_location: gaLocation, page_referrer: "", send_to: GA_ID };
         target.gtag?.("event", "page_view", fields);
+        target.gtag?.("get", GA_ID, "client_id", (clientId: unknown) => {
+          rememberGa4Client(GA_ID, clientId);
+          target.gtag?.("get", GA_ID, "session_id", (sessionId: unknown) => {
+            rememberGa4Client(GA_ID, clientId, sessionId);
+          });
+        });
         if (productPaths.has(path)) target.gtag?.("event", "view_item", {
           ...fields, items: [{ item_id: "facturance-plus", item_name: "Facturance Plus" }],
         });
-        googlePath = path;
+        googlePath = gaLocation;
       };
       if (googleReady) track();
       else initGoogle(target, () => {

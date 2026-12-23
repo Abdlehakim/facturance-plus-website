@@ -27,7 +27,7 @@ function harness(config = {}) {
     createElement: () => ({}),
     head: { append: script => scripts.push(script) },
   };
-  const globals = { URLSearchParams, location, document, window: target, process: { env: config } };
+  const globals = { URL, URLSearchParams, location, document, window: target, process: { env: config } };
   const consent = load("acquisition-consent");
   const tracker = load("public-measurement", { "./acquisition-consent": consent });
 
@@ -50,6 +50,7 @@ const enabled = {
   NEXT_PUBLIC_META_TRACKING_ENABLED: "true",
   NEXT_PUBLIC_META_VIEW_CONTENT_ENABLED: "true",
   NEXT_PUBLIC_GA4_ENABLED: "true",
+  NEXT_PUBLIC_GA4_SETTINGS_VERIFIED: "true",
   NEXT_PUBLIC_GA4_MEASUREMENT_ID: "G-TESTONLY",
 };
 
@@ -93,13 +94,23 @@ test("campaigns move between Facturance hosts in a first-party cookie and are re
   consent.rememberCampaign("?utm_source=meta");
   assert.equal(writes.length, 0);
   consent.saveMeasurementConsent(all);
-  consent.rememberCampaign("?utm_source=meta&utm_campaign=essai-tnd&utm_content=person%40example.test&fbclid=unused");
+  document.referrer = "https://www.google.tn/search?q=person%40example.test";
+  consent.rememberCampaign("?utm_source=meta&utm_campaign=essai-tnd&utm_content=person%40example.test&fbclid=unused&utm_id=123456789012345");
+  document.referrer = "https://client.plus.facturance.com/signup?email=person%40example.test";
   consent.rememberCampaign("?utm_source=search&utm_campaign=facturation&utm_term=123456789");
   const [campaign] = document.cookie.split("; ").filter(value => value.startsWith("facturance_campaign="));
-  assert.deepEqual(JSON.parse(decodeURIComponent(campaign.split("=")[1])), {
-    first: { utm_source: "meta", utm_campaign: "essai-tnd" },
-    last: { utm_source: "search", utm_campaign: "facturation" },
+  const { first, last } = JSON.parse(decodeURIComponent(campaign.split("=")[1]));
+  const { captured_at: firstAt, ...firstLabels } = first;
+  const { captured_at: lastAt, ...lastLabels } = last;
+  assert.ok(Date.parse(firstAt) <= Date.parse(lastAt));
+  assert.deepEqual(firstLabels, {
+    utm_source: "meta", utm_campaign: "essai-tnd", utm_id: "123456789012345",
+    referrer: "https://www.google.tn", landing_page: "/",
   });
+  assert.deepEqual(lastLabels, { utm_source: "search", utm_campaign: "facturation", landing_page: "/" });
+  const beforeDirect = document.cookie;
+  consent.rememberCampaign("");
+  assert.equal(document.cookie, beforeDirect);
   assert.match(writes[2], /Path=\/; SameSite=Lax; Domain=facturance\.com; Secure/);
   consent.saveMeasurementConsent(denied);
   assert.doesNotMatch(document.cookie, /facturance_campaign/);
@@ -118,7 +129,7 @@ test("the compatibility redirect hands off the campaign by consented cookie only
   const deniedResponse = GET(new NextRequest(inbound));
   assert.equal(deniedResponse.headers.get("set-cookie"), null);
   const grantedResponse = GET(new NextRequest(inbound, {
-    headers: { cookie: "facturance_measurement=v1.01" },
+    headers: { cookie: "facturance_measurement=v2.01" },
   }));
   assert.equal(grantedResponse.headers.get("location"), "https://client.plus.facturance.com/signup?plan=starter");
   assert.equal(grantedResponse.headers.get("cache-control"), "private, no-store");
@@ -126,6 +137,44 @@ test("the compatibility redirect hands off the campaign by consented cookie only
   assert.match(cookie, /Domain=facturance\.com/i);
   assert.match(cookie, /Secure/);
   assert.doesNotMatch(cookie, /example\.test|utm_term/);
+});
+
+test("click capture and the Google identity handoff each require their own permission", () => {
+  const { consent, document } = harness({ NEXT_PUBLIC_ACQUISITION_CLICK_IDS: "gclid" });
+  const labels = "?gclid=GoogleCampaign_123456&fbclid=MetaCampaign_123456";
+  consent.rememberCampaign(labels);
+  consent.rememberGa4Client("G-TESTONLY", "123456.7890");
+  assert.equal(document.cookie, "");
+  consent.saveMeasurementConsent({ analytics: false, marketing: true });
+  consent.rememberCampaign(labels);
+  consent.rememberGa4Client("G-TESTONLY", "123456.7890");
+  assert.match(document.cookie, /gclid/);
+  assert.doesNotMatch(document.cookie, /fbclid|facturance_ga_client/);
+  consent.saveMeasurementConsent(all);
+  consent.rememberGa4Client("G-TESTONLY", "123456.7890", 1700000000);
+  assert.match(document.cookie, /facturance_ga_client=G-TESTONLY:123456\.7890:1700000000/);
+  consent.saveMeasurementConsent(denied);
+  assert.doesNotMatch(document.cookie, /facturance_ga_client|facturance_campaign/);
+});
+
+test("GA4 waits for property review and only accepts consented campaign parameters", () => {
+  const off = harness({ ...enabled, NEXT_PUBLIC_GA4_SETTINGS_VERIFIED: "false" });
+  off.consent.saveMeasurementConsent({ analytics: true, marketing: false });
+  off.tracker.updatePublicMeasurement({ analytics: true, marketing: false }, "/");
+  assert.equal(off.scripts.length, 0);
+
+  const { consent, tracker, target, location, scripts } = harness(enabled);
+  consent.saveMeasurementConsent(all);
+  location.search = "?utm_source=campaign&utm_id=123456789012345";
+  tracker.updatePublicMeasurement(all, "/");
+  assert.equal(scripts.length, 1);
+  assert.match(scripts[0].src, /googletagmanager/);
+  scripts[0].onload();
+  const page = target.dataLayer.find(args => args[1] === "page_view");
+  assert.equal(page[2].page_location, "https://facturance.com/?utm_source=campaign&utm_id=123456789012345");
+  location.search = "?utm_source=campaign&fbclid=approved-looking-value";
+  tracker.updatePublicMeasurement(all, "/");
+  assert.equal(target.dataLayer.filter(args => args[1] === "page_view").length, 1);
 });
 
 test("no tags are initialized on disallowed routes or URLs carrying parameters", () => {

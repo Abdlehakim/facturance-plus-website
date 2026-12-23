@@ -1100,10 +1100,10 @@ export function PrivacyPage() {
             Le portail client utilise un cookie d’authentification essentiel. Ce cookie est <strong>HttpOnly</strong>, est marqué <strong>Secure</strong> en production et utilise <strong>SameSite Strict</strong>. Il est nécessaire au maintien d’une session client connectée.
           </p>
           <p>
-            Avec votre accord, le site public peut utiliser Google Analytics pour mesurer son audience et Meta Pixel pour mesurer les campagnes publicitaires. Les préférences de mesure sont accessibles en bas de page. Vous pouvez modifier votre choix à tout moment.
+            Avec votre accord, le site public peut utiliser Google Analytics pour mesurer son audience et les inscriptions ou activations d’essai, et Meta Pixel pour mesurer les campagnes publicitaires. Les préférences de mesure sont accessibles en bas de page. Vous pouvez modifier votre choix à tout moment.
           </p>
           <p>
-            Si vous acceptez l’attribution publicitaire, nous conservons les références de campagne dans un cookie Facturance pour votre passage vers le portail client. Ces technologies sont facultatives et le compte client fonctionne sans elles.
+            Si vous acceptez l’attribution publicitaire, nous conservons les références de campagne et, lorsqu’ils sont autorisés, les identifiants de clic dans un cookie Facturance. Ces informations peuvent être associées à l’inscription si le compte est créé. Ces technologies sont facultatives et le compte client fonctionne sans elles.
           </p>
         </LegalSection>
 

@@ -2,8 +2,24 @@ export type MeasurementConsent = { analytics: boolean; marketing: boolean };
 
 export const CONSENT_COOKIE = "facturance_measurement";
 export const CAMPAIGN_COOKIE = "facturance_campaign";
-const CAMPAIGN_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const;
-type Campaign = Partial<Record<(typeof CAMPAIGN_KEYS)[number], string>>;
+const GA_CLIENT_COOKIE = "facturance_ga_client";
+const CAMPAIGN_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "utm_id"] as const;
+const CLICK_KEYS = ["fbclid", "gclid"] as const;
+const approvedClicks = (process.env.NEXT_PUBLIC_ACQUISITION_CLICK_IDS ?? "").split(",");
+const allowedCampaignKeys = [...CAMPAIGN_KEYS, ...CLICK_KEYS.filter(key => approvedClicks.includes(key))];
+type CampaignKey = (typeof allowedCampaignKeys)[number];
+type Campaign = Partial<Record<CampaignKey, string>>;
+type Touch = Campaign & { landing_page?: string; referrer?: string; captured_at?: string };
+const LANDING_PAGES = new Set([
+  "/", "/pricing", "/register", "/logiciel-facturation-tunisie",
+  "/logiciel-facturation-hors-ligne-tunisie",
+  "/logiciel-gestion-commerciale-tunisie", "/logiciel-gestion-stock-tunisie",
+]);
+const REFERRER_ORIGINS = new Set([
+  "https://www.google.com", "https://www.google.tn", "https://www.bing.com",
+  "https://www.facebook.com", "https://m.facebook.com", "https://l.facebook.com",
+  "https://www.instagram.com", "https://l.instagram.com", "https://www.linkedin.com",
+]);
 export const CAMPAIGN_AGE = 30 * 24 * 60 * 60;
 
 export function readCookieHeader(header: string, name: string): string | undefined {
@@ -27,7 +43,7 @@ function writeCookie(name: string, value: string, age: number) {
 }
 
 export function parseMeasurementConsent(cookie?: string): MeasurementConsent | null {
-  if (!cookie || !/^v1\.[01]{2}$/.test(cookie)) return null;
+  if (!cookie || !/^v2\.[01]{2}$/.test(cookie)) return null;
   return { analytics: cookie[3] === "1", marketing: cookie[4] === "1" };
 }
 
@@ -36,51 +52,103 @@ export function readMeasurementConsent(): MeasurementConsent | null {
 }
 
 export function saveMeasurementConsent(consent: MeasurementConsent) {
-  writeCookie(CONSENT_COOKIE, "v1." + Number(consent.analytics) + Number(consent.marketing), 180 * 24 * 60 * 60);
-  if (!consent.marketing) writeCookie(CAMPAIGN_COOKIE, "", 0);
+  writeCookie(CONSENT_COOKIE, "v2." + Number(consent.analytics) + Number(consent.marketing), 180 * 24 * 60 * 60);
+  if (!consent.marketing) {
+    writeCookie(CAMPAIGN_COOKIE, "", 0);
+    capturedLocation = undefined;
+  }
+  if (!consent.analytics) writeCookie(GA_CLIENT_COOKIE, "", 0);
+}
+
+export function rememberGa4Client(measurementId: string, clientId: unknown, sessionId?: unknown) {
+  if (!/^G-[A-Z0-9]{1,20}$/.test(measurementId) ||
+    typeof clientId !== "string" || !/^\d{1,20}\.\d{1,20}$/.test(clientId)) return;
+  try {
+    if (readMeasurementConsent()?.analytics) {
+      const session = typeof sessionId === "string" || typeof sessionId === "number" ? String(sessionId) : "";
+      const suffix = /^[1-9]\d{0,12}$/.test(session) ? ":" + session : "";
+      const value = measurementId + ":" + clientId;
+      if (!suffix && readCookieHeader(document.cookie, GA_CLIENT_COOKIE)?.startsWith(value + ":")) return;
+      writeCookie(GA_CLIENT_COOKIE, value + suffix, 30 * 60);
+    }
+  } catch {
+    // A blocked cookie must not affect the Google callback or site navigation.
+  }
 }
 
 export function readCampaign(query: string): Campaign {
   const params = new URLSearchParams(query);
-  return Object.fromEntries(CAMPAIGN_KEYS.flatMap(key => {
+  return Object.fromEntries(allowedCampaignKeys.flatMap<[CampaignKey, string]>(key => {
     const values = params.getAll(key);
     const value = values[0];
-    // Restrict storage to short campaign slugs. Reject emails, URLs, JWTs,
-    // UUIDs, opaque long hex strings, and standalone phone/number values.
-    if (values.length !== 1 || !value || !/^[a-z][a-z0-9_-]{0,47}$/i.test(value) ||
-        /^[a-f0-9-]{24,}$/i.test(value)) return [];
-    return [[key, value]];
+    if (values.length !== 1 || !value) return [];
+    if (key === "fbclid" || key === "gclid") {
+      return /^[A-Za-z0-9_-]{12,160}$/.test(value) ? [[key, value]] : [];
+    }
+    if (key === "utm_id" && /^\d{12,20}$/.test(value)) return [[key, value]];
+    // Reject emails, URLs, JWTs, UUIDs, and phone/number values in other UTM labels.
+    return /^[a-z][a-z0-9_-]{0,47}$/i.test(value) && !/^[a-f0-9-]{24,}$/i.test(value)
+      ? [[key, value]] : [];
   }));
 }
 
-function normalizeStoredCampaign(value: unknown): Campaign {
-  if (!value || typeof value !== "object") return {};
+function normalizeStoredTouch(value: unknown, now: Date): Touch | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const input = value as Record<string, unknown>;
   const params = new URLSearchParams();
-  for (const key of CAMPAIGN_KEYS) {
-    const label: unknown = (value as Record<string, unknown>)[key];
+  for (const key of allowedCampaignKeys) {
+    const label = input[key];
     if (typeof label === "string") params.set(key, label);
   }
-  return readCampaign(params.toString());
+  const touch: Touch = readCampaign(params.toString());
+  if (typeof input.referrer === "string" && REFERRER_ORIGINS.has(input.referrer)) touch.referrer = input.referrer;
+  if (Object.keys(touch).length === 0) return undefined;
+  if (typeof input.landing_page === "string" && LANDING_PAGES.has(input.landing_page)) {
+    touch.landing_page = input.landing_page;
+  }
+  if (typeof input.captured_at === "string" && input.captured_at.length === 24) {
+    const age = now.getTime() - Date.parse(input.captured_at);
+    if (age >= -300_000 && age <= CAMPAIGN_AGE * 1000) touch.captured_at = input.captured_at;
+    else return undefined;
+  }
+  return touch;
 }
 
-export function updateCampaign(query: string, stored?: string): string | undefined {
+export function updateCampaign(query: string, stored?: string, landingPage?: string, referrer?: string): string | undefined {
   const campaign = readCampaign(query);
-  if (Object.keys(campaign).length === 0) return;
-
-  let first: Campaign = campaign;
+  const now = new Date();
+  let first: Touch | undefined;
   if (stored && stored.length <= 2048) {
     try {
-      const previous = normalizeStoredCampaign(JSON.parse(decodeURIComponent(stored)).first);
-      if (Object.keys(previous).length > 0) first = previous;
+      first = normalizeStoredTouch(JSON.parse(decodeURIComponent(stored)).first, now);
     } catch {
       // A malformed first-party value does not affect the current visit.
     }
   }
-  return JSON.stringify({ first, last: campaign });
+
+  let origin: string | undefined;
+  if (referrer) {
+    try {
+      const candidate = new URL(referrer).origin;
+      if (REFERRER_ORIGINS.has(candidate)) origin = candidate;
+    } catch {
+      // Invalid referrers are ignored.
+    }
+  }
+  // Direct and internal visits do not replace a known campaign.
+  if (Object.keys(campaign).length === 0 && (first || !origin)) return undefined;
+  const last: Touch = { ...campaign, captured_at: now.toISOString() };
+  if (landingPage && LANDING_PAGES.has(landingPage)) last.landing_page = landingPage;
+  if (origin) last.referrer = origin;
+  return JSON.stringify({ first: first ?? last, last });
 }
 
+let capturedLocation: string | undefined;
+
 export function rememberCampaign(query: string) {
-  if (!readMeasurementConsent()?.marketing) return;
-  const campaign = updateCampaign(query, readCookieHeader(document.cookie, CAMPAIGN_COOKIE));
+  const current = location.pathname + query;
+  if (current === capturedLocation || !readMeasurementConsent()?.marketing) return;
+  capturedLocation = current;
+  const campaign = updateCampaign(query, readCookieHeader(document.cookie, CAMPAIGN_COOKIE), location.pathname, document.referrer);
   if (campaign) writeCookie(CAMPAIGN_COOKIE, encodeURIComponent(campaign), CAMPAIGN_AGE);
 }

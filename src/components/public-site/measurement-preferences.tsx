@@ -75,11 +75,11 @@ export function MeasurementPreferences() {
         className="fixed inset-x-4 bottom-4 z-50 rounded-xl border border-blue-100 bg-white p-4 text-sm text-slate-900 shadow-lg sm:right-auto sm:w-96"
       >
         <h2 id="measurement-preferences-heading" className="font-semibold">Préférences de mesure</h2>
-        <p className="mt-1 text-slate-600">La mesure d’audience et des campagnes est facultative.</p>
+        <p className="mt-1 text-slate-600">La mesure d’audience, des inscriptions et des campagnes est facultative.</p>
         <label className="mt-3 flex items-center gap-2">
           <input type="checkbox" checked={draft.analytics}
             onChange={event => setDraft({ ...draft, analytics: event.target.checked })} />
-          Mesure d’audience
+          Mesure d’audience et des inscriptions
         </label>
         <label className="mt-2 flex items-center gap-2">
           <input type="checkbox" checked={draft.marketing}

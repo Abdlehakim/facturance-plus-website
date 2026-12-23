@@ -20,7 +20,12 @@ export function GET(request: NextRequest) {
   const cookies = request.headers.get("cookie") ?? "";
 
   if (parseMeasurementConsent(readCookieHeader(cookies, CONSENT_COOKIE))?.marketing) {
-    const campaign = updateCampaign(request.nextUrl.search, readCookieHeader(cookies, CAMPAIGN_COOKIE));
+    const campaign = updateCampaign(
+      request.nextUrl.search,
+      readCookieHeader(cookies, CAMPAIGN_COOKIE),
+      "/register",
+      request.headers.get("referer") ?? undefined,
+    );
     if (campaign) response.cookies.set(CAMPAIGN_COOKIE, campaign, {
       domain: marketingCookieDomain(request.nextUrl),
       httpOnly: false,
