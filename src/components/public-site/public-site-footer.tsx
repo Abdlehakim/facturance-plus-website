@@ -1,5 +1,6 @@
 import Image from "next/image";
 import styles from "./homepage-footer.module.css";
+import { MeasurementPreferences } from "./measurement-preferences";
 import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import {
@@ -438,6 +439,7 @@ export function PublicSiteFooter() {
               />
               <span>en {publicSiteConfig.country}</span>
             </p>
+            <MeasurementPreferences />
           </div>
 
           <div className="flex items-center gap-4 lg:justify-center">

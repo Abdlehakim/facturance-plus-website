@@ -1100,10 +1100,10 @@ export function PrivacyPage() {
             Le portail client utilise un cookie d’authentification essentiel. Ce cookie est <strong>HttpOnly</strong>, est marqué <strong>Secure</strong> en production et utilise <strong>SameSite Strict</strong>. Il est nécessaire au maintien d’une session client connectée.
           </p>
           <p>
-            Le site public utilise également Meta Pixel à des fins de mesure d’audience, d’attribution et d’analyse des campagnes publicitaires. Meta peut utiliser des cookies ou des technologies similaires afin de mesurer les interactions avec le site et de relier certaines visites à des campagnes publicitaires.
+            Avec votre accord, le site public peut utiliser Google Analytics pour mesurer son audience et Meta Pixel pour mesurer les campagnes publicitaires. Les préférences de mesure sont accessibles en bas de page. Vous pouvez modifier votre choix à tout moment.
           </p>
           <p>
-            Ces technologies publicitaires ne sont pas nécessaires au fonctionnement du compte client ou de l’application Facturance Plus.
+            Si vous acceptez l’attribution publicitaire, nous conservons les références de campagne dans un cookie Facturance pour votre passage vers le portail client. Ces technologies sont facultatives et le compte client fonctionne sans elles.
           </p>
         </LegalSection>
 

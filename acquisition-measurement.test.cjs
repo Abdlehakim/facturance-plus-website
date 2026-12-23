@@ -1,0 +1,153 @@
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const test = require("node:test");
+const vm = require("node:vm");
+const ts = require("typescript");
+
+function harness(config = {}) {
+  const cookies = new Map();
+  const writes = [];
+  const scripts = [];
+  const target = {};
+  const location = new URL("https://facturance.com/");
+  const document = {
+    referrer: "",
+    get cookie() {
+      return Array.from(cookies.entries(), ([key, value]) => key + "=" + value).join("; ");
+    },
+    set cookie(value) {
+      writes.push(value);
+      const [entry] = value.split(";");
+      const index = entry.indexOf("=");
+      const key = entry.slice(0, index);
+      if (value.includes("Max-Age=0")) cookies.delete(key);
+      else cookies.set(key, entry.slice(index + 1));
+    },
+    createElement: () => ({}),
+    head: { append: script => scripts.push(script) },
+  };
+  const globals = { URLSearchParams, location, document, window: target, process: { env: config } };
+  const consent = load("acquisition-consent");
+  const tracker = load("public-measurement", { "./acquisition-consent": consent });
+
+  function load(name, modules = {}) {
+    const source = fs.readFileSync(path.join(__dirname, "src/lib", name + ".ts"), "utf8");
+    const compiled = ts.transpileModule(source, {
+      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+    });
+    const exports = {};
+    vm.runInNewContext(compiled.outputText, { ...globals, exports, require: key => modules[key] });
+    return exports;
+  }
+
+  return { consent, tracker, target, location, document, writes, scripts, load };
+}
+
+const all = { analytics: true, marketing: true };
+const denied = { analytics: false, marketing: false };
+const enabled = {
+  NEXT_PUBLIC_META_TRACKING_ENABLED: "true",
+  NEXT_PUBLIC_META_VIEW_CONTENT_ENABLED: "true",
+  NEXT_PUBLIC_GA4_ENABLED: "true",
+  NEXT_PUBLIC_GA4_MEASUREMENT_ID: "G-TESTONLY",
+};
+
+test("provider flags and consent independently gate script loading", () => {
+  const disabled = harness();
+  disabled.consent.saveMeasurementConsent(all);
+  disabled.tracker.updatePublicMeasurement(all, "/");
+  assert.equal(disabled.scripts.length, 0);
+
+  const active = harness(enabled);
+  active.tracker.updatePublicMeasurement(denied, "/");
+  assert.equal(active.scripts.length, 0);
+  active.consent.saveMeasurementConsent({ analytics: true, marketing: false });
+  active.tracker.updatePublicMeasurement(active.consent.readMeasurementConsent(), "/");
+  assert.equal(active.scripts.length, 1);
+  assert.match(active.scripts[0].src, /googletagmanager/);
+});
+
+test("the public PageView initializes once and rerenders do not send duplicates", () => {
+  const { consent, tracker, target, location, scripts } = harness(enabled);
+  consent.saveMeasurementConsent(all);
+  tracker.updatePublicMeasurement(all, "/");
+  tracker.updatePublicMeasurement(all, "/");
+  assert.equal(scripts.length, 2);
+  const pixelEvents = [];
+  target.fbq.callMethod = (...args) => pixelEvents.push(args);
+  assert.equal(target.fbq.queue.filter(args => args[0] === "init").length, 1);
+  for (const script of scripts) script.onload();
+  tracker.updatePublicMeasurement(all, "/");
+  assert.equal(pixelEvents.filter(args => args[2] === "PageView").length, 1);
+  assert.equal(target.dataLayer.filter(args => args[1] === "page_view").length, 1);
+  location.pathname = "/pricing";
+  tracker.updatePublicMeasurement(all, "/pricing");
+  assert.equal(pixelEvents.filter(args => args[2] === "ViewContent").length, 1);
+  assert.equal(target.dataLayer.filter(args => args[1] === "view_item").length, 1);
+  assert.equal(scripts.length, 2);
+});
+
+test("campaigns move between Facturance hosts in a first-party cookie and are removed on withdrawal", () => {
+  const { consent, writes, document } = harness();
+  consent.rememberCampaign("?utm_source=meta");
+  assert.equal(writes.length, 0);
+  consent.saveMeasurementConsent(all);
+  consent.rememberCampaign("?utm_source=meta&utm_campaign=essai-tnd&utm_content=person%40example.test&fbclid=unused");
+  consent.rememberCampaign("?utm_source=search&utm_campaign=facturation&utm_term=123456789");
+  const [campaign] = document.cookie.split("; ").filter(value => value.startsWith("facturance_campaign="));
+  assert.deepEqual(JSON.parse(decodeURIComponent(campaign.split("=")[1])), {
+    first: { utm_source: "meta", utm_campaign: "essai-tnd" },
+    last: { utm_source: "search", utm_campaign: "facturation" },
+  });
+  assert.match(writes[2], /Path=\/; SameSite=Lax; Domain=facturance\.com; Secure/);
+  consent.saveMeasurementConsent(denied);
+  assert.doesNotMatch(document.cookie, /facturance_campaign/);
+});
+
+test("the compatibility redirect hands off the campaign by consented cookie only", () => {
+  const { consent, load } = harness();
+  const { NextRequest } = require("next/server");
+  const { GET } = load("../app/(auth)/register/route", {
+    "next/server": require("next/server"),
+    "@/lib/acquisition-consent": consent,
+    "@/lib/plans": load("plans"),
+    "@/lib/urls": { CLIENT_SIGNUP_URL: "https://client.plus.facturance.com/signup" },
+  });
+  const inbound = "https://facturance.com/register?plan=starter&utm_source=meta&utm_medium=cpc&utm_term=no%40example.test";
+  const deniedResponse = GET(new NextRequest(inbound));
+  assert.equal(deniedResponse.headers.get("set-cookie"), null);
+  const grantedResponse = GET(new NextRequest(inbound, {
+    headers: { cookie: "facturance_measurement=v1.01" },
+  }));
+  assert.equal(grantedResponse.headers.get("location"), "https://client.plus.facturance.com/signup?plan=starter");
+  assert.equal(grantedResponse.headers.get("cache-control"), "private, no-store");
+  const cookie = grantedResponse.headers.get("set-cookie");
+  assert.match(cookie, /Domain=facturance\.com/i);
+  assert.match(cookie, /Secure/);
+  assert.doesNotMatch(cookie, /example\.test|utm_term/);
+});
+
+test("no tags are initialized on disallowed routes or URLs carrying parameters", () => {
+  const { consent, tracker, location, scripts } = harness(enabled);
+  consent.saveMeasurementConsent(all);
+  location.search = "?email=person%40example.test";
+  tracker.updatePublicMeasurement(all, "/");
+  location.search = "";
+  location.pathname = "/generateur-facture-tunisie";
+  tracker.updatePublicMeasurement(all, location.pathname);
+  assert.equal(scripts.length, 0);
+});
+
+test("withdrawal before blocked or delayed script load still suppresses page events", () => {
+  const { consent, tracker, target, scripts } = harness(enabled);
+  consent.saveMeasurementConsent(all);
+  tracker.updatePublicMeasurement(all, "/");
+  consent.saveMeasurementConsent(denied);
+  tracker.updatePublicMeasurement(denied, "/");
+  const pixelEvents = [];
+  target.fbq.callMethod = (...args) => pixelEvents.push(args);
+  for (const script of scripts) script.onload();
+  assert.equal(pixelEvents.filter(args => args[2] === "PageView").length, 0);
+  assert.equal(target.dataLayer.filter(args => args[1] === "page_view").length, 0);
+});
