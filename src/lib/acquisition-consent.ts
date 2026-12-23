@@ -57,7 +57,24 @@ export function saveMeasurementConsent(consent: MeasurementConsent) {
     writeCookie(CAMPAIGN_COOKIE, "", 0);
     capturedLocation = undefined;
   }
-  if (!consent.analytics) writeCookie(GA_CLIENT_COOKIE, "", 0);
+  if (!consent.analytics) {
+    writeCookie(GA_CLIENT_COOKIE, "", 0);
+    removeGoogleCookies();
+  }
+}
+
+/**
+ * Withdrawal removes the identifiers the Google tag stored (`_ga` and the
+ * per-stream `_ga_<id>` cookie). The tag writes them for the whole site
+ * domain, so both the shared domain and the host-only forms are expired.
+ */
+function removeGoogleCookies() {
+  for (const entry of document.cookie.split(";")) {
+    const name = entry.trim().split("=")[0];
+    if (name !== "_ga" && !name.startsWith("_ga_")) continue;
+    writeCookie(name, "", 0);
+    document.cookie = name + "=; Max-Age=0; Path=/";
+  }
 }
 
 export function rememberGa4Client(measurementId: string, clientId: unknown, sessionId?: unknown) {

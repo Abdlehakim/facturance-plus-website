@@ -188,6 +188,20 @@ test("no tags are initialized on disallowed routes or URLs carrying parameters",
   assert.equal(scripts.length, 0);
 });
 
+test("withdrawing analytics consent removes the Google tag cookies", () => {
+  const { consent, document, writes } = harness(enabled);
+  consent.saveMeasurementConsent(all);
+  document.cookie = "_ga=GA1.1.1234.5678; Path=/";
+  document.cookie = "_ga_TESTONLY=GS2.1.s1234; Path=/";
+  document.cookie = "_gid_unrelated=keep; Path=/";
+  consent.saveMeasurementConsent({ analytics: false, marketing: true });
+  assert.doesNotMatch(document.cookie, /_ga=|_ga_TESTONLY/);
+  assert.match(document.cookie, /_gid_unrelated=keep/);
+  assert.match(document.cookie, /facturance_measurement=v2\.01/);
+  assert.ok(writes.some(value => /^_ga_TESTONLY=; Max-Age=0; Path=\/; SameSite=Lax; Domain=facturance\.com/.test(value)));
+  assert.ok(writes.some(value => value === "_ga=; Max-Age=0; Path=/"));
+});
+
 test("withdrawal before blocked or delayed script load still suppresses page events", () => {
   const { consent, tracker, target, scripts } = harness(enabled);
   consent.saveMeasurementConsent(all);
