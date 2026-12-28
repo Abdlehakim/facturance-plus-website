@@ -3,11 +3,17 @@
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { calculateVat, money, parseMillimes } from "@/lib/website-vat";
+import { plainAmount, useCopyValue } from "./copy-value";
 
 type Mode = "margin" | "price" | "withholding";
 const field = "mt-2 block min-h-11 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-base font-normal outline-primary";
 const percent = new Intl.NumberFormat("fr-FR", { maximumFractionDigits: 3 });
-const tnd = (millimes: number) => money.format(millimes / 1000) + " TND";
+// Each value comes with the text its copy icon puts on the clipboard.
+const tnd = (millimes: number): [string, string] => [money.format(millimes / 1000) + " TND", plainAmount(millimes)];
+const pct = (value: number): [string, string] => {
+  const text = percent.format(value);
+  return [text + " %", text.replace(/\s/g, "")];
+};
 
 // Non-negative integer inputs. Round the ratio once, half up, without losing
 // precision on large amounts multiplied by a rate with three decimal places.
@@ -24,32 +30,33 @@ export function BusinessCalculator({ mode }: { mode: Mode }) {
   const [base, setBase] = useState("");
   const [onSale, setOnSale] = useState(false);
   const [vat, setVat] = useState(19);
+  const { copyIcon, copyMessage } = useCopyValue();
   const a = parseMillimes(first);
   const b = parseMillimes(second);
   const basis = base.trim() ? parseMillimes(base) : a;
   const badFirst = !!first.trim() && (a === null || (!withholding && a === 0));
   const badSecond = !!second.trim() && (b === null || (withholding && b > 100000) || (price && onSale && b >= 100000));
   const badBase = withholding && !!base.trim() && basis === null;
-  const results: [string, string][] = [];
+  const results: [label: string, value: string, copy?: string][] = [];
   let error = "";
 
   if (!badFirst && !badSecond && !badBase && a !== null && b !== null && basis !== null) {
     if (withholding) {
       const retained = roundedProduct(basis, b, 100000);
       if (retained > a) error = "La retenue dépasse le règlement. Vérifiez la base et le taux.";
-      else results.push(["Base de calcul", tnd(basis)], ["Retenue à la source", tnd(retained)], ["Net à verser", tnd(a - retained)]);
+      else results.push(["Base de calcul", ...tnd(basis)], ["Retenue à la source", ...tnd(retained)], ["Net à verser", ...tnd(a - retained)]);
     } else if (price) {
       const ht = onSale ? roundedProduct(a, 100000, 100000 - b) : a + roundedProduct(a, b, 100000);
       if (ht >= 1_000_000_000_000) error = "Le prix HT doit rester inférieur à un milliard de dinars.";
       else {
         const totals = calculateVat(ht, vat, false);
-        results.push(["Marge unitaire", tnd(ht - a)], ["Prix de vente HT", tnd(ht)], ["TVA (" + vat + " %)", tnd(totals.vat)], ["Prix de vente TTC", tnd(totals.ttc)]);
+        results.push(["Marge unitaire", ...tnd(ht - a)], ["Prix de vente HT", ...tnd(ht)], ["TVA (" + vat + " %)", ...tnd(totals.vat)], ["Prix de vente TTC", ...tnd(totals.ttc)]);
       }
     } else {
       const margin = b - a;
-      results.push(["Taux de marge", percent.format(margin / a * 100) + " %"],
-        ["Taux de marque", b === 0 ? "Non défini" : percent.format(margin / b * 100) + " %"],
-        [margin < 0 ? "Perte unitaire" : "Marge unitaire", tnd(Math.abs(margin))]);
+      results.push(["Taux de marge", ...pct(margin / a * 100)],
+        b === 0 ? ["Taux de marque", "Non défini"] : ["Taux de marque", ...pct(margin / b * 100)],
+        [margin < 0 ? "Perte unitaire" : "Marge unitaire", ...tnd(Math.abs(margin))]);
     }
   }
 
@@ -96,14 +103,21 @@ export function BusinessCalculator({ mode }: { mode: Mode }) {
         <div aria-live="polite" aria-atomic="true">
           {results.length ? (
             <dl className="space-y-4 tabular-nums [overflow-wrap:anywhere]">
-              {results.map(([label, value], index) => (
-                <div key={label} className={index === results.length - 1 ? "border-t border-white/20 pt-5 text-xl font-bold" : "flex flex-wrap justify-between gap-2"}>
-                  <dt>{label}</dt><dd>{value}</dd>
-                </div>
-              ))}
+              {results.map(([label, value, copy], index) => {
+                const last = index === results.length - 1;
+                return (
+                  <div key={label} className={last ? "border-t border-white/20 pt-5 text-xl font-bold" : "flex flex-wrap justify-between gap-2"}>
+                    <dt>{label}</dt>
+                    <dd className={last ? "flex flex-wrap items-center justify-between gap-2" : "flex items-center gap-1"}>
+                      {value}{copy && copyIcon(label, "Copier : " + label, copy)}
+                    </dd>
+                  </div>
+                );
+              })}
             </dl>
           ) : <p>{error || "Complétez les champs pour afficher le résultat."}</p>}
         </div>
+        <span role="status" className="sr-only">{copyMessage}</span>
       </div>
     </div>
   );

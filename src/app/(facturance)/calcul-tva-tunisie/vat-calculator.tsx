@@ -4,6 +4,7 @@ import { useState } from "react";
 import { RotateCcw } from "lucide-react";
 
 import { calculateVat, money, parseMillimes } from "@/lib/website-vat";
+import { plainAmount, useCopyValue } from "../_calculators/copy-value";
 
 const option = "flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-lg border border-blue-100 text-sm font-semibold has-checked:border-primary has-checked:bg-primary has-checked:text-white has-focus-visible:ring-2 has-focus-visible:ring-primary has-focus-visible:ring-offset-2";
 
@@ -11,6 +12,7 @@ export function VatCalculator() {
   const [mode, setMode] = useState("HT");
   const [input, setInput] = useState("100");
   const [rate, setRate] = useState(19);
+  const { copyIcon, copyMessage } = useCopyValue();
   const amount = parseMillimes(input);
   const invalid = amount === null && input.trim() !== "";
   const result = amount === null ? null : calculateVat(amount, rate, mode === "TTC");
@@ -72,19 +74,27 @@ export function VatCalculator() {
         <dl aria-live="polite" aria-atomic="true" className="space-y-4 tabular-nums">
           <div className="flex flex-wrap justify-between gap-2">
             <dt>{mode === "HT" ? "Hors taxes" : "Toutes taxes comprises"}</dt>
-            <dd>{amount === null ? "—" : money.format(amount / 1000) + " TND"}</dd>
+            <dd className="flex items-center gap-1">
+              {amount === null ? "—" : money.format(amount / 1000) + " TND"}
+              {amount !== null && copyIcon("amount", mode === "HT" ? "Copier le montant hors taxes" : "Copier le montant toutes taxes comprises", plainAmount(amount))}
+            </dd>
           </div>
           <div className="flex flex-wrap justify-between gap-2">
             <dt>TVA ({rate} %)</dt>
-            <dd>{result ? money.format(result.vat / 1000) + " TND" : "—"}</dd>
+            <dd className="flex items-center gap-1">
+              {result ? money.format(result.vat / 1000) + " TND" : "—"}
+              {result && copyIcon("vat", "Copier le montant de la TVA", plainAmount(result.vat))}
+            </dd>
           </div>
           <div className="border-t border-white/20 pt-5">
             <dt className="text-sm font-semibold text-blue-100">Total {mode === "HT" ? "TTC" : "HT"}</dt>
-            <dd className="mt-1 text-2xl font-bold sm:text-3xl">
+            <dd className="mt-1 flex flex-wrap items-center justify-between gap-2 text-2xl font-bold sm:text-3xl">
               {result ? money.format((mode === "HT" ? result.ttc : result.ht) / 1000) + " TND" : "—"}
+              {result && copyIcon("total", mode === "HT" ? "Copier le total TTC" : "Copier le total HT", plainAmount(mode === "HT" ? result.ttc : result.ht))}
             </dd>
           </div>
         </dl>
+        <span role="status" className="sr-only">{copyMessage}</span>
       </div>
     </div>
   );
