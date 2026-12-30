@@ -17,6 +17,8 @@ import matter from "gray-matter";
  */
 
 const CONTENT_DIR = path.join(process.cwd(), "src", "content", "blog");
+const CLOUDINARY_WEBP_COVER =
+  /^https:\/\/res\.cloudinary\.com\/j3zhi4du\/image\/upload\/f_webp\/v\d+\/[a-z0-9-]+\.webp$/;
 
 /** Front matter. Record updatedAt only for substantive editorial revisions. */
 export type BlogArticleMeta = {
@@ -103,8 +105,14 @@ function parseMeta(data: Record<string, unknown>, file: string): BlogArticleMeta
   let image = data.image;
   if (image === "cloudinary" && /^[a-z0-9-]+$/.test(data.slug as string)) {
     image = `https://res.cloudinary.com/j3zhi4du/image/upload/f_jpg,q_auto,w_1200/${data.slug}.jpg`;
-  } else if (image !== undefined && (typeof image !== "string" || !/^\/(?!\/)/.test(image))) {
-    throw new Error(`Article "${file}": "image" doit être un chemin local ou "cloudinary".`);
+  } else if (
+    image !== undefined &&
+    (typeof image !== "string" ||
+      (!/^\/(?!\/)[^\\\r\n\t]*$/.test(image) && !CLOUDINARY_WEBP_COVER.test(image)))
+  ) {
+    throw new Error(
+      `Article "${file}": "image" doit être un chemin local, "cloudinary" ou une URL WebP Cloudinary autorisée.`,
+    );
   }
 
   return {

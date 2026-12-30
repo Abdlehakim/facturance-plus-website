@@ -14,9 +14,13 @@
  * yes/yes/no/no rather than a single blanket verdict.
  */
 
+import { plans } from "@/components/public-site/pricing-data";
+
+const desktopPlan = plans[0];
+
 /** The date the vendor pages were consulted. */
 export const CHECKED_AT = "1er octobre 2026";
-export const REVIEW_DATES = `Comparatif initial du ${CHECKED_AT}. Fiche Clic2Up actualisée le 17 décembre 2026.`;
+export const REVIEW_DATES = `Comparatif initial du ${CHECKED_AT}. Fiche Clic2Up actualisée le 17 décembre 2026. Tarifs de Clic2Up, Finco, Hesabi, Swifto et Swiver consultés le 29 décembre 2026.`;
 
 export type Verdict = "yes" | "no" | "partial" | "unknown";
 
@@ -121,8 +125,7 @@ export const products: ComparedProduct[] = [
     website: "https://facturance.com",
     focus:
       "Facturation et gestion commerciale, avec une application Windows utilisable hors ligne en plus de l’accès par navigateur.",
-    pricing:
-      "25 à 40 DT par entreprise et par mois selon le mode, remise supplémentaire à partir de trois entreprises",
+    pricing: `Desktop à ${desktopPlan.monthlyPrice} par mois ou ${desktopPlan.annualTotal} par an, par entreprise. Autres tarifs pour la version Web et la synchronisation.`,
     trial: "3 jours",
     values: {
       web: "yes",
@@ -223,7 +226,7 @@ export const products: ComparedProduct[] = [
     focus:
       "Plateforme de gestion plus large, incluant comptabilité et paie en plus de la facturation.",
     pricing:
-      "390 DT par an (Starter), 790 DT par an (Pro), 2 490 DT par an (Cabinet)",
+      "390 DT HT par an (Starter), 790 DT HT par an (Pro), 2 490 DT HT par an (Cabinet)",
     trial: "14 jours, sans carte bancaire",
     values: {
       web: "yes",
@@ -259,7 +262,10 @@ export const products: ComparedProduct[] = [
       "Le dépôt sur TTN suppose un enrôlement et des accès propres à l’entreprise",
       "Pas d’application de bureau mentionnée sur les pages consultées",
     ],
-    sources: [{ label: "Site officiel", url: "https://hesabi.tn/" }],
+    sources: [
+      { label: "Site officiel", url: "https://hesabi.tn/" },
+      { label: "Tarifs", url: "https://hesabi.tn/tarifs" },
+    ],
   },
   {
     id: "iberis",
@@ -313,7 +319,7 @@ export const products: ComparedProduct[] = [
     website: "https://finco.tn",
     focus:
       "Facturation en ligne avec application mobile, orientée simplicité d’usage.",
-    pricing: "Offre Découverte gratuite, Pro à 49 DT TTC par mois",
+    pricing: "Découverte gratuite (20 factures par mois), offre gratuite pour les auto-entrepreneurs, Pro à 49 DT TTC par mois",
     trial: "14 jours, sans carte bancaire",
     values: {
       web: "yes",
@@ -350,7 +356,10 @@ export const products: ComparedProduct[] = [
       "Tarif Pro annoncé en TTC, à comparer avec les tarifs HT des autres éditeurs",
       "Détail technique de la facturation électronique peu documenté publiquement",
     ],
-    sources: [{ label: "Site officiel", url: "https://finco.tn/" }],
+    sources: [
+      { label: "Site officiel", url: "https://finco.tn/" },
+      { label: "Tarifs", url: "https://finco.tn/tarifs" },
+    ],
   },
   {
     id: "clic2up",
@@ -358,7 +367,7 @@ export const products: ComparedProduct[] = [
     website: "https://clic2up.com",
     focus:
       "Facturation en ligne, achats, stock, trésorerie et paie, avec un espace dédié au comptable.",
-    pricing: "Dès janvier 2027, Starter à 9 DT HT par mois et PRO à 19 DT HT par mois",
+    pricing: "Dès janvier 2027, Starter à 9 DT HT par mois ou 100 DT HT par an, PRO à 19 DT HT par mois ou 200 DT HT par an",
     trial: "Accès gratuit jusqu’au 31 décembre 2026",
     values: {
       web: "yes",
@@ -392,7 +401,10 @@ export const products: ComparedProduct[] = [
       "Starter limite à 10 le nombre total de factures de vente, de factures d’achat et de notes d’honoraires par mois. PRO supprime ce plafond.",
       "La tenue de la comptabilité générale passe par l’espace cabinet du comptable.",
     ],
-    sources: [{ label: "Site officiel", url: "https://clic2up.com/" }],
+    sources: [
+      { label: "Site officiel", url: "https://clic2up.com/" },
+      { label: "Tarifs", url: "https://clic2up.com/pricing/" },
+    ],
   },
   {
     id: "swifto",
@@ -401,8 +413,8 @@ export const products: ComparedProduct[] = [
     focus:
       "ERP en ligne couvrant vente, achat, stock, finance, RH et CRM pour des structures plus larges.",
     pricing:
-      "59,9 DT HT par mois (Premium), 270 DT HT par mois (Diamond), offre sur devis",
-    trial: "14 jours, sans carte bancaire",
+      "59,9 DT HT par mois (Premium), 270 DT HT par mois (Diamant), offre sur devis",
+    trial: "Démo Diamant de 14 jours sur des données de démonstration, sans carte bancaire",
     values: {
       web: "yes",
       windows: "unknown",
@@ -435,6 +447,9 @@ export const products: ComparedProduct[] = [
       "Tarif d’entrée nettement plus élevé que les solutions de facturation seule",
       "Périmètre probablement surdimensionné pour une TPE",
     ],
-    sources: [{ label: "Site officiel", url: "https://www.swifto.io/" }],
+    sources: [
+      { label: "Site officiel", url: "https://www.swifto.io/" },
+      { label: "Tarifs", url: "https://www.swifto.io/tarifs.html" },
+    ],
   },
 ];

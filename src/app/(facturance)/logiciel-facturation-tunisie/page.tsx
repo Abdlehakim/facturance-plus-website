@@ -43,7 +43,7 @@ const LAST_REVIEWED_LABEL = "octobre 2026";
 const desktopPlan = plans[0];
 const PAGE_TITLE = "Logiciel de facturation en Tunisie pour TPE et PME";
 const PAGE_DESCRIPTION =
-  `Créez vos devis et factures et suivez les paiements sur Windows ou en ligne. Version PC à ${desktopPlan.monthlyPrice} par mois ou ${desktopPlan.annualTotal} par an. Essai gratuit de 3 jours sur PC.`;
+  `Créez vos devis et factures et suivez les règlements. Facturez hors ligne sur Windows ou travaillez en ligne. Offre PC à ${desktopPlan.monthlyPrice}/mois, essai de 3 jours.`;
 
 export const metadata: Metadata = buildPageMetadata({
   title: PAGE_TITLE,
@@ -699,9 +699,12 @@ export default function LogicielFacturationTunisiePage() {
             <a href={CLIENT_SIGNUP_URL}>Essai gratuit de 3 jours sur PC</a>
           </Button>
           <Button asChild variant="outline" className="h-11 px-6">
-            <Link href="/generateur-facture-tunisie">Créer une facture PDF sans inscription</Link>
+            <a href="#tarifs-title">Voir les tarifs</a>
           </Button>
         </div>
+        <Link href="/generateur-facture-tunisie" className="mt-3 inline-block text-sm font-semibold text-primary hover:underline">
+          Créer une facture PDF sans inscription
+        </Link>
       </header>
 
       <nav aria-label="Accès rapide au guide" className="mt-8 flex flex-wrap gap-x-6 gap-y-3 border-y border-blue-100 py-4 text-sm font-semibold text-primary [&_a:hover]:underline">

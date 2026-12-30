@@ -26,7 +26,7 @@ const PATH = "/logiciel-gestion-commerciale-tunisie";
 export const metadata: Metadata = buildPageMetadata({
   title: "Logiciel de gestion commerciale en Tunisie",
   description:
-    "Du devis à l’encaissement, suivez vos ventes avec Facturance Plus. Retrouvez vos clients, fournisseurs, stocks et paiements dans le même espace.",
+    "Suivez ventes, achats, stock par dépôt et règlements dans Facturance Plus. Gérez plusieurs entreprises sur Windows ou en ligne. Consultez les tarifs.",
   path: PATH,
 });
 
@@ -289,9 +289,12 @@ export default function LogicielGestionCommercialeTunisiePage() {
             <a href={CLIENT_SIGNUP_URL}>Démarrer l’essai gratuit</a>
           </Button>
           <Button asChild variant="outline" className="h-11 px-6">
-            <Link href="/features">Découvrir les fonctionnalités</Link>
+            <Link href="/pricing">Voir les tarifs</Link>
           </Button>
         </div>
+        <Link href="/features" className="mt-3 inline-block text-sm font-semibold text-primary hover:underline">
+          Découvrir les fonctionnalités
+        </Link>
       </header>
 
       <section className="mt-14" aria-labelledby="definition-title">

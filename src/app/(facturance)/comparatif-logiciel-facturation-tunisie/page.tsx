@@ -20,7 +20,7 @@ const PATH = "/comparatif-logiciel-facturation-tunisie";
 export const metadata: Metadata = buildPageMetadata({
   title: `${products.length} logiciels de facturation en Tunisie comparés en 2026`,
   description:
-    "Comparez Facturance Plus, Swiver, Clic2Up et les autres solutions selon leurs tarifs, le travail hors ligne, la gestion du stock et la facture électronique.",
+    "Comparez les tarifs et fonctions de Facturance Plus, Swiver, Finco, Clic2Up et d’autres logiciels en Tunisie : stock, mode hors ligne et facture électronique.",
   path: PATH,
 });
 
@@ -186,6 +186,9 @@ export default function ComparatifLogicielFacturationTunisiePage() {
         <a href="#electronique-title">Facturation électronique</a>
         <a href="#besoin-title">Choisir selon votre activité</a>
         <a href="#sources-title">Sources</a>
+        <a href="/modeles/grille-comparaison-logiciels.pdf" download>
+          Télécharger la grille d’essai (PDF)
+        </a>
       </nav>
 
       <section className="mt-14" aria-labelledby="methode-title">

@@ -9,9 +9,9 @@ import { amountInWords } from "./amount-in-words";
 import { Converter } from "./converter";
 
 export const metadata = buildPageMetadata({
-  title: "Montant en lettres – Dinars tunisiens et millimes",
+  title: "Montant en lettres : convertisseur de dinars et millimes",
   description:
-    "Convertissez gratuitement un montant en dinars tunisiens et millimes en toutes lettres. Copiez le résultat en français sur votre facture, devis ou chèque.",
+    "Écrivez un montant en dinars tunisiens et millimes en toutes lettres. Convertissez et copiez le résultat en français pour un chèque, un devis ou une facture.",
   path: "/montant-en-lettres-tunisie",
 });
 
@@ -26,6 +26,9 @@ export default function AmountInWordsPage() {
         <p className="mt-4 text-sm text-muted-foreground">
           La conversion est gratuite et se fait dans votre navigateur.
         </p>
+        <Link href="/logiciel-facturation-tunisie" className="mt-3 self-center text-sm font-semibold text-primary underline">
+          Découvrir le logiciel de facturation
+        </Link>
       </section>
       <ToolGuide>
         <ToolSection title="Comment saisir les millimes ?">
@@ -64,9 +67,6 @@ export default function AmountInWordsPage() {
           </p>
           <div className="flex flex-wrap items-center gap-4">
             <Button asChild><a href={CLIENT_SIGNUP_URL}>Essayer Facturance Plus</a></Button>
-            <Link href="/logiciel-facturation-tunisie" className="text-primary underline">
-              Découvrir le logiciel de facturation
-            </Link>
           </div>
         </ToolSection>
       </ToolGuide>

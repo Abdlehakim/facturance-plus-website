@@ -10,6 +10,13 @@ const nextConfig: NextConfig = {
         pathname: "/j3zhi4du/image/upload/f_jpg,q_auto,w_1200/*.jpg",
         search: "",
       },
+      {
+        protocol: "https",
+        hostname: "res.cloudinary.com",
+        port: "",
+        pathname: "/j3zhi4du/image/upload/f_webp/v*/*.webp",
+        search: "",
+      },
     ],
   },
   // Emits .next/standalone with server.js and only the traced dependencies,

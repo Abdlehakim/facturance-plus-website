@@ -53,6 +53,8 @@ Classez chaque condition dans l’une des trois catégories suivantes. **Vérifi
 
 ## Une grille de comparaison sur 20 à utiliser pendant la démonstration
 
+[Télécharger la grille d’essai (PDF)](/modeles/grille-comparaison-logiciels.pdf)
+
 Pour chaque essai, attribuez **2 points** si la personne concernée réussit seule, **1 point** si elle doit demander de l’aide ou ressaisir une information et **0 point** si elle ne parvient pas au résultat. Si vous n’avez pas encore fait l’essai, laissez la case vide et reportez le calcul du total.
 
 Multipliez chaque note par le coefficient indiqué. Les coefficients ci-dessous correspondent aux priorités de la PME de Sfax. Vous pouvez les redistribuer avant les démonstrations en gardant une somme de dix.
