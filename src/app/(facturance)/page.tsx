@@ -127,7 +127,7 @@ export default async function Page() {
     <>
       <HomepageStructuredData />
       <div className="homepage-sections">
-        <HomepageNavigation />
+        <HomepageNavigation variant="homeHero" />
         <FacturancePlusPage reviews={<HomepageReviews reviews={reviews} />} />
         <HomepageBlog />
       </div>

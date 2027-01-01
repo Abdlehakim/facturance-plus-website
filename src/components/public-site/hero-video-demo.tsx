@@ -5,8 +5,8 @@ import { createPortal } from "react-dom";
 import { Play, X } from "lucide-react";
 
 /**
- * The demo trigger that sits over the hero screenshot, and the overlay it
- * opens.
+ * The demo trigger - one compact pill, a small play disc and its label, placed
+ * by the hero under the monitor's screen - and the overlay it opens.
  *
  * The iframe is mounted only while the overlay is open, so the homepage loads
  * nothing from YouTube until someone asks for the video, and closing the
@@ -28,9 +28,9 @@ const EMBED_URL = `https://www.youtube-nocookie.com/embed/${VIDEO_ID}?autoplay=1
 
 export function HeroVideoDemo({
   /**
-   * Position of the trigger inside its nearest positioned ancestor. The hero
-   * places it over the monitor on desktop and over the in-flow image on
-   * smaller screens, so the coordinates belong to the caller.
+   * Position of the trigger's centre inside its nearest positioned ancestor.
+   * The hero places it on the monitor's stand on desktop and under the in-flow
+   * image on smaller screens, so the coordinates belong to the caller.
    */
   triggerClassName = "left-1/2 top-[38%]",
 }: {
@@ -83,26 +83,24 @@ export function HeroVideoDemo({
         type="button"
         onClick={() => setIsOpen(true)}
         aria-label="Voir la présentation vidéo de Facturance Plus"
-        className={`group pointer-events-auto absolute z-20 flex -translate-x-1/2 -translate-y-1/2 cursor-pointer flex-col items-center gap-3 rounded-2xl p-2 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300 ${triggerClassName}`}
+        className={`group pointer-events-auto absolute z-20 flex -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-full border border-white/20 bg-[#0b294d]/85 py-1.5 pl-1.5 pr-4 text-xs font-semibold text-white shadow-[0_8px_24px_rgba(2,18,39,0.22)] backdrop-blur transition-colors duration-200 hover:bg-[#0b294d]/95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sky-300 motion-reduce:transition-none sm:text-[0.8125rem] 3xl:gap-3.5 3xl:py-[0.4375rem] 3xl:pl-2 3xl:pr-6 3xl:text-base ${triggerClassName}`}
       >
         <span className="relative inline-grid place-items-center">
           {/* Decorative only, and never the click target. */}
           <span
-            className="pointer-events-none absolute inset-0 animate-[facturance-play-pulse_2.8s_ease-out_infinite] rounded-full bg-sky-300/45 motion-reduce:hidden"
+            className="pointer-events-none absolute inset-0 animate-[facturance-play-pulse_3.2s_ease-out_infinite] rounded-full bg-sky-300/40 motion-reduce:hidden"
             aria-hidden="true"
           />
 
-          <span className="relative grid size-15 place-items-center rounded-full bg-primary text-white shadow-[0_14px_34px_rgba(2,18,39,0.45),0_0_26px_rgba(56,189,248,0.3)] ring-[3px] ring-white/35 transition duration-200 group-hover:scale-105 group-hover:shadow-[0_18px_40px_rgba(2,18,39,0.5),0_0_32px_rgba(56,189,248,0.45)] group-active:scale-[0.97] motion-reduce:transition-none motion-reduce:group-hover:scale-100 sm:size-17 lg:size-19">
+          <span className="relative grid size-9 place-items-center rounded-full border border-white/35 bg-[rgba(0,83,153,0.88)] text-white transition duration-200 group-hover:scale-105 group-active:scale-[0.97] motion-reduce:transition-none motion-reduce:group-hover:scale-100 sm:size-10 3xl:size-11">
             <Play
-              className="ml-[2px] size-4 fill-current sm:size-7"
+              className="ml-[2px] size-3.5 fill-current sm:size-4 3xl:size-[1.125rem]"
               aria-hidden="true"
             />
           </span>
         </span>
 
-        <span className="whitespace-nowrap rounded-full border border-white/15 bg-[#0b294d]/92 px-4 py-1.5 text-xs font-semibold text-white shadow-[0_8px_20px_rgba(2,18,39,0.35)] backdrop-blur transition-colors duration-200 group-hover:bg-[#0b294d] motion-reduce:transition-none sm:px-5 sm:py-2 sm:text-sm">
-          Voir Facturance Plus en 1 minute
-        </span>
+        Voir Facturance Plus en 1 minute
       </button>
 
       {isOpen &&

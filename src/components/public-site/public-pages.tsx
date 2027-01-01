@@ -14,9 +14,10 @@ import {
   Building2,
   Check,
   CheckCircle2,
-  CirclePlay,
+  CircleCheck,
   CreditCard,
   Download,
+  LayoutGrid,
   ExternalLink,
   FileLock2,
   FileText,
@@ -154,71 +155,73 @@ const bulletListClassName =
   "grid gap-2 pl-5 marker:text-primary [&>li]:list-disc"
 
 /*
- * The three widgets the hero shows at every width. Position, width and delay
- * come from the caller so the desktop layer and the narrower mobile layer can
- * place the same markup differently without duplicating it.
+ * The five widgets around the hero monitor. Position, width and delay come
+ * from the caller; every one is anchored to the photograph's own box, so it
+ * follows the monitor as the photograph resizes.
  */
 
 type HeroWidgetProps = {
-  /** Position utilities, e.g. "left-[49%] top-[11%]". */
+  /** Position utilities, e.g. "right-[60.8%] top-[9%]". */
   className: string;
-  /** Width utilities; mobile passes a narrower value. */
+  /** Width utilities. */
   width: string;
   delay: string;
 };
+
+const heroWidgetCardClassName =
+  "rounded-2xl border border-white/60 bg-white/95 shadow-[0_8px_24px_rgba(2,18,39,0.14)]";
 
 /** A miniature invoice drawn in markup, with a PDF tag clipped to its corner. */
 function HeroFactureWidget({ className, width, delay }: HeroWidgetProps) {
   return (
     <div
-      className={`absolute animate-[facturance-hero-float_5.5s_ease-in-out_infinite] motion-reduce:animate-none ${className}`}
+      className={`absolute animate-[facturance-hero-float_6.5s_ease-in-out_infinite] motion-reduce:animate-none ${className}`}
       style={{ animationDelay: delay }}
     >
       <div
-        className={`relative rounded-xl border border-white/70 bg-white/97 px-2.5 pb-4 pt-3 backdrop-blur-sm sm:px-3 sm:pb-5 sm:pt-3.5 shadow-[0_10px_30px_rgba(0,20,60,0.2),0_0_22px_rgba(60,180,255,0.12)] ${width}`}
+        className={`relative px-2.5 pb-3 pt-2.5 3xl:px-3.5 3xl:pb-4 3xl:pt-3.5 ${heroWidgetCardClassName} ${width}`}
       >
-        <p className="text-[0.6rem] font-bold uppercase tracking-[0.14em] text-[#1d4ed8]">
+        <p className="text-[0.5625rem] font-bold uppercase tracking-[0.14em] text-[#1d4ed8] 3xl:text-[0.6875rem]">
           Facture
         </p>
 
-        <span className="mt-3 block space-y-1.5">
+        <span className="mt-2 block space-y-1 3xl:mt-3 3xl:space-y-1.5">
           <span className="block h-1 w-full rounded-full bg-[#dbeafe]" />
           <span className="block h-1 w-3/4 rounded-full bg-[#e6effb]" />
           <span className="block h-1 w-full rounded-full bg-[#dbeafe]" />
           <span className="block h-1 w-2/3 rounded-full bg-[#e6effb]" />
           <span className="block h-1 w-5/6 rounded-full bg-[#dbeafe]" />
-          <span className="block h-1 w-1/2 rounded-full bg-[#e6effb]" />
         </span>
 
-        <span className="mt-3 block h-px w-full bg-[#e8f0fb]" />
+        <span className="mt-2 block h-px w-full bg-[#e8f0fb] 3xl:mt-3" />
 
-        <span className="mt-2.5 flex items-center justify-between">
+        <span className="mt-2 flex items-center justify-between">
           <span className="block h-1 w-1/3 rounded-full bg-[#e6effb]" />
           <span className="block h-1.5 w-2/5 rounded-full bg-[#bfdbfe]" />
         </span>
       </div>
 
-      <span className="absolute -bottom-1.5 -right-1.5 rounded-md bg-[#e03127] px-1.5 py-0.5 sm:-bottom-2 sm:-right-2 text-[0.55rem] font-bold tracking-wide text-white shadow-[0_6px_14px_rgba(224,49,39,0.42)]">
+      <span className="absolute -bottom-1.5 -right-1.5 rounded-[5px] bg-[#e03127] px-1 py-px text-[0.5rem] font-bold tracking-wide text-white 3xl:-bottom-2 3xl:-right-2 3xl:px-1.5 3xl:py-0.5 3xl:text-[0.625rem] shadow-[0_4px_10px_rgba(224,49,39,0.3)]">
         PDF
       </span>
     </div>
   );
 }
 
-/** Wide and short, the icon carried bare rather than inside a tile. */
+/** Stacked where the gap beside the monitor is narrow, a row once it widens. */
 function HeroClientsWidget({ className, width, delay }: HeroWidgetProps) {
   return (
     <div
-      className={`absolute flex items-center gap-2 rounded-2xl border border-white/70 bg-white/97 backdrop-blur-sm px-2.5 py-3 sm:gap-2.5 sm:px-3 sm:py-4 shadow-[0_8px_26px_rgba(0,20,60,0.16),0_0_18px_rgba(60,180,255,0.1)] animate-[facturance-hero-float_6s_ease-in-out_infinite] motion-reduce:animate-none ${width} ${className}`}
+      className={`absolute flex flex-col items-center gap-1 px-2 py-2.5 text-center 2xl:flex-row 2xl:gap-2 2xl:px-2.5 2xl:text-left 3xl:gap-3 3xl:px-4 3xl:py-4 ${heroWidgetCardClassName} animate-[facturance-hero-float_7s_ease-in-out_infinite] motion-reduce:animate-none ${width} ${className}`}
       style={{ animationDelay: delay }}
     >
-      <UserRound className="size-4 shrink-0 text-[#1d4ed8] sm:size-8" />
+      <UserRound className="size-5 shrink-0 text-[#1d4ed8] 2xl:size-6 3xl:size-8" />
 
       <span className="min-w-0">
-        <span className="block text-[0.8125rem] font-bold leading-[1.05rem] text-[#0b294d]">
+        <span className="block text-xs font-bold leading-4 text-[#0b294d] 3xl:text-[0.9375rem] 3xl:leading-5">
           Clients
         </span>
-        <span className="mt-0.5 block text-[0.6875rem] leading-[0.9rem] text-[#0b294d]/60">
+        <span className="mt-0.5 block text-[0.625rem] leading-[0.8rem] text-[#0b294d]/60 3xl:text-[0.8125rem] 3xl:leading-4">
           Gestion centralisée
         </span>
       </span>
@@ -230,16 +233,16 @@ function HeroClientsWidget({ className, width, delay }: HeroWidgetProps) {
 function HeroStockWidget({ className, width, delay }: HeroWidgetProps) {
   return (
     <div
-      className={`absolute flex flex-col items-center gap-1 rounded-2xl border border-white/70 bg-white/97 backdrop-blur-sm px-2 py-3 text-center sm:gap-1.5 sm:px-3 sm:py-3.5 shadow-[0_10px_30px_rgba(0,20,60,0.2),0_0_22px_rgba(60,180,255,0.12)] animate-[facturance-hero-float_5s_ease-in-out_infinite] motion-reduce:animate-none ${width} ${className}`}
+      className={`absolute flex flex-col items-center gap-1 px-2 py-2.5 text-center 3xl:gap-1.5 3xl:py-4 ${heroWidgetCardClassName} animate-[facturance-hero-float_6s_ease-in-out_infinite] motion-reduce:animate-none ${width} ${className}`}
       style={{ animationDelay: delay }}
     >
-      <Package className="size-5 text-[#0b7285] sm:size-7" />
+      <Package className="size-5 text-[#0b7285] 3xl:size-7" />
 
-      <span className="text-[0.8125rem] font-bold leading-4 text-[#0b294d]">
+      <span className="text-xs font-bold leading-4 text-[#0b294d] 3xl:text-[0.9375rem] 3xl:leading-5">
         Stock
       </span>
 
-      <span className="inline-flex items-center gap-1 text-[0.625rem] leading-3 text-[#0b294d]/60">
+      <span className="inline-flex items-center gap-1 text-[0.625rem] leading-3 text-[#0b294d]/60 3xl:text-[0.8125rem] 3xl:leading-4">
         Suivi
         <Check className="size-3 text-emerald-600" />
       </span>
@@ -247,28 +250,25 @@ function HeroStockWidget({ className, width, delay }: HeroWidgetProps) {
   );
 }
 
-/** The taller analytics tile, led by a bar chart drawn in markup. */
+/** The analytics tile: a bar chart drawn in markup beside its label. */
 function HeroRapportsWidget({ className, width, delay }: HeroWidgetProps) {
   return (
     <div
-      className={`absolute flex flex-col justify-between rounded-2xl border border-white/70 bg-white/97 backdrop-blur-sm px-3 py-3 shadow-[0_10px_30px_rgba(0,20,60,0.2),0_0_22px_rgba(60,180,255,0.12)] sm:px-3.5 sm:py-4 animate-[facturance-hero-float_6.5s_ease-in-out_infinite] motion-reduce:animate-none ${width} ${className}`}
+      className={`absolute flex items-center gap-2.5 px-3 py-2 3xl:gap-3 3xl:px-4 3xl:py-3 ${heroWidgetCardClassName} animate-[facturance-hero-float_7.5s_ease-in-out_infinite] motion-reduce:animate-none ${width} ${className}`}
       style={{ animationDelay: delay }}
     >
-      <span className="flex items-end justify-between">
-        <span className="flex items-end gap-1">
-          <span className="block h-2.5 w-1 rounded-sm bg-[#bfdbfe] sm:h-3 sm:w-1.5" />
-          <span className="block h-4 w-1 rounded-sm bg-[#60a5fa] sm:h-5 sm:w-1.5" />
-          <span className="block h-5 w-1 rounded-sm bg-[#1d4ed8] sm:h-7 sm:w-1.5" />
-        </span>
-
-        <TrendingUp className="size-3.5 text-emerald-600 sm:size-4" />
+      <span className="flex shrink-0 items-end gap-[3px]">
+        <span className="block h-2.5 w-1 rounded-sm bg-[#bfdbfe]" />
+        <span className="block h-4 w-1 rounded-sm bg-[#60a5fa]" />
+        <span className="block h-6 w-1 rounded-sm bg-[#1d4ed8] 3xl:h-7 3xl:w-1.5" />
       </span>
 
-      <span className="mt-3 block">
-        <span className="block text-[0.8125rem] font-bold leading-[1.05rem] text-[#0b294d]">
+      <span className="min-w-0 flex-1">
+        <span className="flex items-center justify-between gap-1.5 text-xs font-bold leading-4 text-[#0b294d] 3xl:text-[0.9375rem] 3xl:leading-5">
           Rapports
+          <TrendingUp className="size-3.5 shrink-0 text-emerald-600" />
         </span>
-        <span className="mt-0.5 block text-[0.6875rem] leading-[0.9rem] text-[#0b294d]/60">
+        <span className="mt-0.5 block whitespace-nowrap text-[0.625rem] leading-[0.8rem] text-[#0b294d]/60 3xl:text-[0.8125rem] 3xl:leading-4">
           Vue globale
         </span>
       </span>
@@ -276,22 +276,22 @@ function HeroRapportsWidget({ className, width, delay }: HeroWidgetProps) {
   );
 }
 
-/** A status tile, shorter than Rapports. */
+/** A status tile, the payment icon beside its label. */
 function HeroPaiementsWidget({ className, width, delay }: HeroWidgetProps) {
   return (
     <div
-      className={`absolute flex flex-col justify-between rounded-2xl border border-white/70 bg-white/97 backdrop-blur-sm px-3 py-3 shadow-[0_8px_26px_rgba(0,20,60,0.16),0_0_18px_rgba(60,180,255,0.1)] sm:px-3.5 sm:py-4 animate-[facturance-hero-float_5.8s_ease-in-out_infinite] motion-reduce:animate-none ${width} ${className}`}
+      className={`absolute flex items-center gap-2.5 px-2.5 py-2 3xl:gap-3.5 3xl:px-4 3xl:py-3.5 ${heroWidgetCardClassName} animate-[facturance-hero-float_6.8s_ease-in-out_infinite] motion-reduce:animate-none ${width} ${className}`}
       style={{ animationDelay: delay }}
     >
-      <span className="grid size-7 place-items-center rounded-xl bg-indigo-500/10 text-[#2b3a8c] sm:size-9">
-        <CreditCard className="size-4 sm:size-5" />
+      <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-indigo-500/10 text-[#2b3a8c] 3xl:size-10">
+        <CreditCard className="size-4 3xl:size-5" />
       </span>
 
-      <span className="mt-3 block">
-        <span className="block text-[0.8125rem] font-bold leading-[1.05rem] text-[#0b294d]">
+      <span className="min-w-0">
+        <span className="block text-xs font-bold leading-4 text-[#0b294d] 3xl:text-[0.9375rem] 3xl:leading-5">
           Paiements
         </span>
-        <span className="mt-0.5 inline-flex items-center gap-1 text-[0.6875rem] leading-[0.9rem] text-[#0b294d]/60">
+        <span className="mt-0.5 inline-flex items-center gap-1 text-[0.625rem] leading-[0.8rem] text-[#0b294d]/60 3xl:mt-1.5 3xl:text-[0.8125rem] 3xl:leading-4">
           Suivi
           <Check className="size-3 text-emerald-600" />
         </span>
@@ -420,140 +420,98 @@ export function FacturancePlusPage({ reviews }: { reviews?: React.ReactNode }) {
         {/*
           A box on the right whose aspect matches the photograph, so nothing is
           cropped and the monitor keeps a fixed share of the viewport at every
-          width: the box takes 70% of the hero and the monitor is 54% of the
-          photograph, which puts it at ~38% of the viewport starting at ~58% -
-          the proportion of the reference composition.
+          width: the box takes 75% of the hero and the monitor spans 40% to
+          94.5% of the photograph, which starts it at ~55% of the viewport,
+          clear of the copy.
 
           Sizing the image to the hero's height instead, as a full-height cover
           layer did, made its scale depend on that height: the monitor grew and
           walked its left edge into the copy on narrower desktops.
 
           Below xl the same element returns to the document flow after the
-          copy, which is why it is first in the DOM with `order-last`.
+          copy, and leaves room under itself for the video control.
         */}
-        <div className="relative order-2 mt-6 aspect-[9/7] w-full sm:mt-8 sm:aspect-[1672/941] xl:absolute xl:right-[1.5%] xl:top-1/2 xl:order-none xl:mt-0 xl:aspect-[1672/941] xl:w-[72%] xl:-translate-y-[60%]">
+        <div className="relative order-2 mb-16 mt-6 aspect-[9/7] w-full sm:mt-8 sm:aspect-[1824/862] xl:absolute xl:right-[0.5%] xl:top-1/2 xl:order-none xl:mb-0 xl:mt-0 xl:w-[75%] xl:-translate-y-[56%]">
           <Image
-            src="/facturance-plus-hero.webp"
+            src="/facturance-plus-banner.webp"
             alt="Facturance Plus affiché sur un écran de bureau : logiciel de facturation et de gestion commerciale"
             fill
             priority
-            sizes="(min-width: 1280px) 70vw, 100vw"
-            className="object-cover object-right sm:object-center"
+            sizes="(min-width: 1280px) 75vw, 100vw"
+            className="object-cover object-[94%_center] sm:object-center"
           />
 
           {/*
-            Below xl the widgets sit inside the image box and ring the monitor
-            the way the mobile reference does, overlapping its bezel but never
-            its screen. Percentages are of the box, so they scale with it.
+            The photograph does not span the hero, so on desktop its edges melt
+            into the navy panel instead of cutting against it. The left wash
+            ends before the shelves, well before the monitor at 40%, so the
+            office and the interface keep the image's own brightness.
           */}
           <div
-            className="pointer-events-none absolute inset-0 z-20 hidden min-[360px]:block xl:hidden"
+            className="pointer-events-none absolute inset-0 z-10 hidden bg-[linear-gradient(90deg,rgba(3,27,53,1)_0%,rgba(3,27,53,0.82)_9%,rgba(3,27,53,0.38)_21%,rgba(3,27,53,0)_32%)] xl:block"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-x-0 top-0 z-10 hidden h-12 bg-gradient-to-b from-[#031b35] to-transparent xl:block"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 z-10 hidden h-16 bg-gradient-to-t from-[#031b35] to-transparent xl:block"
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-y-0 right-0 z-10 hidden w-6 bg-gradient-to-l from-[#031b35] to-transparent xl:block"
+            aria-hidden="true"
+          />
+
+          {/*
+            Five widgets with deliberately different silhouettes, placed around
+            the monitor and never on its screen. Percentages are of this box:
+            the left trio ends just before the bezel at 40%, Rapports sits above
+            the upper-right corner (bezel top at 17%) and Paiements under the
+            lower-right one (bezel bottom at 81%). Shown from md, where the box
+            is tall enough to hold three cards beside the monitor. Decorative:
+            the capability bar below states the same capabilities for assistive
+            technology.
+          */}
+          <div
+            className="pointer-events-none absolute inset-0 z-20 hidden md:block"
             aria-hidden="true"
           >
             <HeroFactureWidget
-              className="left-[2.5%] top-[2%]"
-              width="w-[4rem] min-[375px]:w-[4.5rem] sm:w-[6.25rem]"
+              className="right-[60.8%] top-[9%] 3xl:right-[62.4%]"
+              width="w-20 3xl:w-[6.25rem]"
               delay="0s"
             />
 
-            <HeroRapportsWidget
-              className="right-[2.5%] top-[4%]"
-              width="min-h-[5rem] w-[4.125rem] min-[375px]:min-h-[5.25rem] min-[375px]:w-[4.5rem] sm:min-h-[7.75rem] sm:w-[7rem]"
-              delay="3.4s"
-            />
-
             <HeroClientsWidget
-              className="bottom-[12%] left-[2.5%]"
-              width="w-[5rem] min-[375px]:w-[5.625rem] sm:w-[8.5rem]"
+              className="right-[60.8%] top-[41%] 3xl:right-[61.9%]"
+              width="w-[5.25rem] 2xl:w-[7rem] 3xl:w-[8.75rem]"
               delay="1.3s"
             />
 
-            <HeroPaiementsWidget
-              className="bottom-[6%] right-[2.5%]"
-              width="min-h-[4.75rem] w-[4.625rem] min-[375px]:min-h-[5.25rem] min-[375px]:w-[5.25rem] sm:min-h-[7.25rem] sm:w-[7rem]"
-              delay="2s"
+            <HeroStockWidget
+              className="right-[60.8%] top-[67%] 3xl:right-[62.4%]"
+              width="w-[4.75rem] 3xl:w-24"
+              delay="2.6s"
             />
 
-            <HeroStockWidget
-              className="bottom-[1%] left-[32%]"
-              width="w-[3.5rem] min-[375px]:w-[3.875rem] sm:w-[5.75rem]"
-              delay="2.6s"
+            <HeroRapportsWidget
+              className="right-[5.5%] top-[1%] 2xl:top-[3%]"
+              width="w-32 3xl:w-40"
+              delay="3.4s"
+            />
+
+            <HeroPaiementsWidget
+              className="right-[4.5%] top-[84%]"
+              width="w-[7.75rem] 3xl:w-[9.75rem]"
+              delay="2s"
             />
           </div>
 
-          <HeroVideoDemo triggerClassName="z-30 left-1/2 top-[46%] sm:top-[44%] xl:left-[67%] xl:top-[45%]" />
-
-          {/* The photograph does not span the hero, so its edges melt into
-              the navy panel instead of cutting against it. */}
-          <div
-            className="pointer-events-none absolute inset-x-0 top-0 hidden h-20 bg-gradient-to-b from-[#031b35] to-transparent xl:block"
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-20 bg-gradient-to-t from-[#031b35] to-transparent xl:block"
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute inset-y-0 right-0 hidden w-10 bg-gradient-to-l from-[#031b35] to-transparent xl:block"
-            aria-hidden="true"
-          />
-        </div>
-
-        {/*
-          Navy wash blending the photograph into the flat left panel. Fully
-          opaque under the copy, clear well before the monitor so the interface
-          keeps the image's own brightness.
-        */}
-        <div
-          className="pointer-events-none absolute inset-0 z-20 hidden bg-[linear-gradient(90deg,rgba(3,27,53,1)_0%,rgba(3,27,53,0.98)_36%,rgba(3,27,53,0.92)_44%,rgba(3,27,53,0.45)_49%,rgba(3,27,53,0.08)_53%,rgba(3,27,53,0)_57%)] xl:block"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-20 hidden h-40 bg-gradient-to-t from-[#031b35]/70 to-transparent xl:block"
-          aria-hidden="true"
-        />
-
-        <div
-          className="pointer-events-none absolute inset-0 z-40 hidden xl:block"
-          aria-hidden="true"
-        >
-          {/*
-            Five widgets with deliberately different silhouettes - a document,
-            a wide card, a square, and two taller dashboard tiles - so the group
-            reads as a product surface rather than five copies of one component.
-            Decorative: the capability bar below states the same capabilities
-            for assistive technology.
-          */}
-
-          <HeroFactureWidget
-            className="left-[49%] top-[11%]"
-            width="w-[6.25rem]"
-            delay="0s"
-          />
-
-          <HeroClientsWidget
-            className="left-[48.5%] top-[45%]"
-            width="w-[8.5rem]"
-            delay="1.3s"
-          />
-
-          <HeroStockWidget
-            className="left-[49%] top-[62%] [@media(max-height:680px)]:hidden"
-            width="w-[5.75rem]"
-            delay="2.6s"
-          />
-
-          <HeroRapportsWidget
-            className="right-16 top-[10%] 2xl:right-20"
-            width="min-h-[7.75rem] w-[7rem]"
-            delay="3.4s"
-          />
-
-          <HeroPaiementsWidget
-            className="right-16 top-[42%] 2xl:right-20"
-            width="min-h-[7.25rem] w-[7rem]"
-            delay="2s"
-          />
+          {/* Under the photograph below xl; on the monitor's stand, under
+              the screen and clear of Paiements, on desktop. Never over the screen. */}
+          <HeroVideoDemo triggerClassName="z-30 left-1/2 top-[calc(100%+2rem)] xl:left-[65.5%] xl:top-[90%] 3xl:left-[67.3%] 3xl:top-[89%]" />
         </div>
 
         {/*
@@ -562,12 +520,12 @@ export function FacturancePlusPage({ reviews }: { reviews?: React.ReactNode }) {
           for the widgets between it and the monitor.
         */}
         <div className="contents xl:pointer-events-none xl:relative xl:z-30 xl:mx-auto xl:flex xl:w-full xl:max-w-[120rem] xl:flex-col xl:justify-center xl:px-[4%] xl:py-[clamp(1rem,3svh,3.5rem)] xl:min-h-[calc(100svh-var(--home-header))]">
-          <div className="pointer-events-auto order-1 flex w-full min-w-0 max-w-xl flex-col gap-6 px-5 pt-10 sm:px-8 sm:pt-12 xl:order-none xl:max-w-[min(43vw,34rem)] xl:gap-4 xl:flex-1 xl:justify-center xl:px-0 xl:pt-0 2xl:max-w-[38.75rem]">
+          <div className="pointer-events-auto order-1 flex w-full min-w-0 max-w-xl flex-col gap-6 px-5 pt-10 sm:px-8 sm:pt-12 xl:order-none xl:max-w-[min(43vw,34rem)] xl:gap-4 2xl:max-w-[38.75rem] 3xl:max-w-[40.5vw] 3xl:gap-[clamp(1rem,1.25vw,1.5rem)] xl:flex-1 xl:justify-center xl:px-0 xl:pt-0">
             <div className="min-w-0">
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-blue-200">
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-blue-200 3xl:text-[clamp(0.75rem,0.78vw,0.9375rem)]">
                 Facturance Plus pour les TPE et PME en Tunisie
               </p>
-              <h1 className="mt-4 text-[1.875rem] font-bold leading-[1.1] tracking-[-0.01em] min-[390px]:text-[2.25rem] sm:text-[2.25rem] lg:text-[2.3rem] lg:leading-[1.08] lg:tracking-tight 2xl:text-[2.6rem]">
+              <h1 className="mt-4 text-[1.875rem] font-bold leading-[1.1] tracking-[-0.01em] min-[390px]:text-[2.25rem] sm:text-[2.25rem] lg:text-[2.3rem] lg:leading-[1.08] lg:tracking-tight 2xl:text-[2.6rem] 3xl:text-[clamp(2.6rem,2.71vw,3.25rem)]">
                 <span className="text-white tracking-[0.015em]">
                   Votre logiciel de facturation et de gestion commerciale
                 </span>{" "}
@@ -575,7 +533,7 @@ export function FacturancePlusPage({ reviews }: { reviews?: React.ReactNode }) {
                   sur Windows et en ligne.
                 </span>
               </h1>
-              <p className="mt-4 text-base leading-7 text-blue-50/85 sm:leading-7 xl:leading-6">
+              <p className="mt-4 text-base leading-7 text-blue-50/85 sm:leading-7 3xl:mt-[clamp(1rem,1.5vw,1.75rem)] xl:leading-6 3xl:max-w-[34.6em] 3xl:text-[clamp(1rem,1.02vw,1.22rem)] 3xl:leading-[1.55]">
                 Préparez vos devis, émettez vos factures en dinars tunisiens et suivez les règlements de chaque client. Consultez vos stocks par dépôt.
               </p>
             </div>
@@ -586,14 +544,14 @@ export function FacturancePlusPage({ reviews }: { reviews?: React.ReactNode }) {
                   key={title}
                   className="flex min-w-0 flex-col items-start gap-2 sm:flex-row sm:gap-3"
                 >
-                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 text-sky-200 sm:size-11">
-                    <Icon className="size-5" aria-hidden="true" />
+                  <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-white/10 text-sky-200 sm:size-11 3xl:size-[3.375rem]">
+                    <Icon className="size-5 3xl:size-6" aria-hidden="true" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-sm font-semibold text-white sm:text-base">
+                    <span className="block text-sm font-semibold text-white sm:text-base 3xl:text-[clamp(1rem,1.04vw,1.25rem)]">
                       {title}
                     </span>
-                    <span className="mt-1 block text-xs leading-5 text-blue-100/75 sm:text-sm">
+                    <span className="mt-1 block text-xs leading-5 text-blue-100/75 sm:text-sm 3xl:text-[clamp(0.875rem,0.91vw,1.09rem)] 3xl:leading-[1.45]">
                       {description}
                     </span>
                   </span>
@@ -602,27 +560,18 @@ export function FacturancePlusPage({ reviews }: { reviews?: React.ReactNode }) {
             </ul>
 
             <div className="min-w-0">
-              <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-stretch sm:gap-4">
+              <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-stretch sm:gap-3 xl:gap-4 3xl:gap-[1.125rem]">
                 <Button
                   asChild
                   size="lg"
-                  className="group h-15 w-full justify-start gap-3 rounded-xl border border-white/70 bg-white px-4 py-2 text-[#0b294d] shadow-[0_10px_26px_rgba(2,18,39,0.22),0_0_22px_rgba(56,189,248,0.14)] transition duration-200 hover:-translate-y-0.5 hover:border-primary hover:bg-primary hover:text-white hover:shadow-[0_16px_36px_rgba(2,18,39,0.36),0_0_30px_rgba(56,189,248,0.3)] focus-visible:ring-sky-300 active:translate-y-0 active:border-primary active:bg-primary active:text-white motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto sm:px-5 [&_svg]:size-4"
+                  className="group h-15 w-full justify-between gap-4 rounded-xl border border-sky-200/70 bg-[linear-gradient(180deg,#8fdcff_0%,#4fc0f8_100%)] px-6 py-2 text-[#06223f] shadow-[0_10px_26px_rgba(2,18,39,0.24),0_0_24px_rgba(56,189,248,0.28)] transition duration-200 hover:-translate-y-0.5 hover:border-sky-100 hover:bg-[linear-gradient(180deg,#a5e4ff_0%,#67cbfa_100%)] hover:text-[#06223f] hover:shadow-[0_16px_34px_rgba(2,18,39,0.32),0_0_30px_rgba(56,189,248,0.4)] focus-visible:ring-sky-300 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto sm:px-4 xl:px-5 3xl:h-[4.1875rem] 3xl:px-7 [&_svg]:size-5"
                 >
                   <a href={CLIENT_SIGNUP_URL}>
-                    <Download
-                      className="shrink-0 stroke-[2.2] text-primary transition-colors duration-200 group-hover:text-white group-active:text-white motion-reduce:transition-none"
-                      aria-hidden="true"
-                    />
-                    <span className="flex flex-col items-start gap-0.5 text-left">
-                      <span className="whitespace-nowrap text-sm font-bold leading-5">
-                        Démarrer l’essai gratuit
-                      </span>
-                      <span className="text-xs font-medium leading-4 text-[#0b294d]/70 transition-colors duration-200 group-hover:text-blue-50/85 group-active:text-blue-50/85 motion-reduce:transition-none">
-                        3 jours d’essai gratuit
-                      </span>
+                    <span className="whitespace-nowrap text-sm font-bold leading-5 3xl:text-[clamp(0.9375rem,0.94vw,1.125rem)]">
+                      Démarrer l’essai gratuit
                     </span>
                     <ArrowRight
-                      className="ml-auto shrink-0 text-[#0b294d]/55 transition-colors duration-200 group-hover:text-white/80 group-active:text-white/80 motion-reduce:transition-none sm:hidden"
+                      className="shrink-0 stroke-[2.2] transition-transform duration-200 group-hover:translate-x-0.5 motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
                       aria-hidden="true"
                     />
                   </a>
@@ -632,58 +581,61 @@ export function FacturancePlusPage({ reviews }: { reviews?: React.ReactNode }) {
                   asChild
                   size="lg"
                   variant="outline"
-                  className="group h-15 w-full justify-start gap-3 rounded-xl border border-sky-400/60 bg-primary px-4 py-2 text-white lg:border-white/35 lg:bg-white/[0.08] shadow-[0_8px_22px_rgba(2,18,39,0.2)] backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-sky-300/70 hover:bg-primary/90 hover:text-white hover:shadow-[0_14px_32px_rgba(2,18,39,0.3),0_0_26px_rgba(56,189,248,0.28)] focus-visible:ring-sky-300 active:translate-y-0 active:border-sky-300/70 active:bg-primary/90 active:text-white motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto sm:px-5 [&_svg]:size-4"
+                  className="group h-15 w-full justify-start gap-3 rounded-xl border border-white/25 bg-[#0a2848]/70 px-6 py-2 text-white shadow-[0_8px_22px_rgba(2,18,39,0.2)] backdrop-blur-sm transition duration-200 hover:-translate-y-0.5 hover:border-sky-300/60 hover:bg-[#0d3359]/85 hover:text-white hover:shadow-[0_14px_32px_rgba(2,18,39,0.3)] focus-visible:ring-sky-300 active:translate-y-0 motion-reduce:transition-none motion-reduce:hover:translate-y-0 sm:w-auto sm:px-4 xl:px-5 3xl:h-[4.1875rem] 3xl:px-7 [&_svg]:size-5"
                 >
                   <a href="#features">
-                    <CirclePlay
-                      className="shrink-0 text-sky-300 transition-colors duration-200 group-hover:text-white group-active:text-white motion-reduce:transition-none"
+                    <LayoutGrid
+                      className="shrink-0 text-sky-300 transition-colors duration-200 group-hover:text-white motion-reduce:transition-none"
                       aria-hidden="true"
                     />
-                    <span className="whitespace-nowrap text-sm font-semibold leading-5">
+                    <span className="whitespace-nowrap text-sm font-semibold leading-5 3xl:text-[clamp(0.9375rem,0.94vw,1.125rem)]">
                       Découvrir les fonctionnalités
                     </span>
-                    <ArrowRight
-                      className="ml-auto shrink-0 text-sky-200/80 transition-colors duration-200 group-hover:text-white group-active:text-white motion-reduce:transition-none sm:hidden"
-                      aria-hidden="true"
-                    />
                   </a>
                 </Button>
               </div>
 
-              <p className="mt-4 flex items-center justify-center gap-2 text-sm text-blue-100/80 lg:mt-3 lg:justify-start">
-                <ShieldCheck className="size-4 shrink-0" aria-hidden="true" />
-                Aucune carte bancaire requise
+              <p className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-sm text-blue-100/80 lg:mt-3 lg:justify-start 3xl:mt-[clamp(0.875rem,1.2vw,1.5rem)] 3xl:text-[clamp(0.875rem,0.84vw,1rem)]">
+                <span className="inline-flex items-center gap-2">
+                  <CircleCheck className="size-4 shrink-0 text-sky-300 3xl:size-5" aria-hidden="true" />
+                  3 jours d’essai gratuit
+                </span>
+                <span className="hidden h-4 w-px bg-white/20 sm:block" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2">
+                  <ShieldCheck className="size-4 shrink-0 text-sky-300 3xl:size-5" aria-hidden="true" />
+                  Aucune carte bancaire requise
+                </span>
               </p>
             </div>
           </div>
 
-          <div className="pointer-events-auto order-3 mx-5 mt-8 overflow-hidden rounded-2xl border border-white/15 bg-[#06223f]/80 shadow-[0_18px_44px_rgba(2,12,26,0.4)] backdrop-blur-sm sm:mx-8 lg:mt-12 xl:order-none xl:mx-0 xl:mt-5">
+          <div className="pointer-events-auto order-3 mx-5 mt-8 overflow-hidden rounded-2xl border border-white/10 bg-[#06223f]/70 shadow-[0_10px_28px_rgba(2,12,26,0.22)] backdrop-blur-sm sm:mx-8 lg:mt-12 xl:order-none xl:mx-0 xl:mt-5">
             <ul className="grid grid-cols-2 lg:grid-cols-4">
               {heroCapabilities.map(
                 ({ title, detail, icon: Icon, iconClassName }, index) => (
                   <li
                     key={title}
-                    className="relative flex min-w-0 items-center gap-3 px-3 py-4 sm:gap-4 sm:px-6 sm:py-5 lg:px-7 lg:py-6 xl:gap-3 xl:px-4 xl:py-3 2xl:px-6"
+                    className="relative flex min-w-0 items-center gap-3 px-3 py-3.5 sm:gap-4 sm:px-6 sm:py-4 lg:px-7 lg:py-5 xl:gap-3 xl:px-4 xl:py-2.5 2xl:px-6 3xl:gap-4 3xl:px-8 3xl:py-3.5"
                   >
                     {index > 0 ? (
                       <span
-                        className="pointer-events-none absolute bottom-3 left-0 top-3 hidden w-px bg-white/15 lg:block"
+                        className="pointer-events-none absolute bottom-3 left-0 top-3 hidden w-px bg-white/10 lg:block"
                         aria-hidden="true"
                       />
                     ) : null}
 
                     <span
-                      className={`grid size-11 shrink-0 place-items-center rounded-full sm:size-14 xl:size-11 2xl:size-12 ${iconClassName}`}
+                      className={`grid size-10 shrink-0 place-items-center rounded-full sm:size-12 xl:size-10 2xl:size-11 3xl:size-14 ${iconClassName}`}
                     >
-                      <Icon className="size-5 sm:size-4" aria-hidden="true" />
+                      <Icon className="size-5 sm:size-4 3xl:size-5" aria-hidden="true" />
                     </span>
 
                     <span className="min-w-0">
-                      <span className="block text-sm font-bold leading-5 text-white sm:text-base">
+                      <span className="block text-sm font-bold leading-5 text-white sm:text-base 3xl:text-[clamp(1rem,1.04vw,1.25rem)] 3xl:leading-6">
                         {title}
                       </span>
 
-                      <span className="mt-1 block text-xs leading-4 text-blue-100/80 sm:text-sm sm:leading-5">
+                      <span className="mt-1 block text-xs leading-4 text-blue-100/80 sm:text-sm sm:leading-5 3xl:text-[clamp(0.875rem,0.9vw,1.0625rem)]">
                         {detail}
                       </span>
                     </span>

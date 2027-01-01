@@ -26,7 +26,9 @@ const pricingSections = [
   ["pied-de-page", "Pied de page"],
 ] as const;
 
-export function HomepageNavigation({ directoryRows, pricing = false, blogRows, customSections, navigationLabel, reading = false, onActiveChange }: {
+export function HomepageNavigation({ directoryRows, pricing = false, blogRows, customSections, navigationLabel, reading = false, onActiveChange, variant }: {
+  /** The thinner, lighter rail of the main homepage; every other page keeps the default. */
+  variant?: "homeHero";
   navigationLabel?: string;
   reading?: boolean;
   onActiveChange?: (id: string) => void;
@@ -151,10 +153,11 @@ export function HomepageNavigation({ directoryRows, pricing = false, blogRows, c
   if (reading) return null;
 
   const next = sections[active + 1];
+  const slim = variant === "homeHero";
   return (
     <nav
       aria-label={navigationLabel ?? (blogRows !== undefined ? "Sections du blog" : pricing ? "Sections des tarifs" : directory ? "Sections de l’annuaire" : "Sections de la page d’accueil")}
-      className="fixed max-h-[calc(100svh-var(--home-header)-1rem)] right-1 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center rounded-full border border-slate-200 bg-white/95 py-2 shadow-md xl:flex 2xl:right-4 [@media(max-height:420px)]:hidden"
+      className={`fixed max-h-[calc(100svh-var(--home-header)-1rem)] right-1 top-1/2 z-40 hidden -translate-y-1/2 flex-col items-center rounded-full border xl:flex 2xl:right-4 [@media(max-height:420px)]:hidden ${slim ? "border-slate-200/70 bg-white/85 py-1 shadow-sm backdrop-blur-sm" : "border-slate-200 bg-white/95 py-2 shadow-md"}`}
     >
       {sections.map(([id, label], index) => (
         <a
@@ -162,19 +165,19 @@ export function HomepageNavigation({ directoryRows, pricing = false, blogRows, c
           href={`#${id}`}
           aria-label={label}
           aria-current={active === index ? "location" : undefined}
-          className="group relative grid min-h-0 size-8 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-primary"
+          className={`group relative grid min-h-0 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-primary ${slim ? "h-7 w-[30px]" : "size-8"}`}
         >
-          <span aria-hidden="true" className="size-2.5 rounded-full border border-slate-400 motion-safe:transition-all group-hover:border-primary group-aria-[current=location]:scale-125 group-aria-[current=location]:border-primary group-aria-[current=location]:bg-primary" />
+          <span aria-hidden="true" className={`${slim ? "size-2 group-aria-[current=location]:size-2.5" : "size-2.5"} rounded-full border border-slate-400 motion-safe:transition-all group-hover:border-primary group-aria-[current=location]:scale-125 group-aria-[current=location]:border-primary group-aria-[current=location]:bg-primary`} />
           <span aria-hidden="true" className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-[#0b294d] px-3 py-1.5 text-xs font-medium text-white opacity-0 motion-safe:transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
             {label}
           </span>
         </a>
       ))}
       {next ? (
-        <a href={`#${next[0]}`} aria-label={`Section suivante · ${next[1]}`} className="grid min-h-0 size-8 place-items-center rounded-full text-primary hover:bg-blue-50">
+        <a href={`#${next[0]}`} aria-label={`Section suivante · ${next[1]}`} className={`grid min-h-0 place-items-center rounded-full text-primary hover:bg-blue-50 ${slim ? "h-7 w-[30px]" : "size-8"}`}>
           <ChevronDown aria-hidden="true" className="size-4" />
         </a>
-      ) : <span className="size-8" aria-hidden="true" />}
+      ) : <span className={slim ? "h-7 w-[30px]" : "size-8"} aria-hidden="true" />}
     </nav>
   );
 }
